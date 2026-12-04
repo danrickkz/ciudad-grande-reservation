@@ -1,5 +1,5 @@
 <?php
-// Streams a reservation's valid ID, selfie or payment proof to a signed-in admin.  ?id=N&kind=validId|selfie|payment
+// Streams a reservation's valid ID, selfie or payment proof or official receipt to a signed-in admin.  ?id=N&kind=validId|selfie|payment|receipt
 declare(strict_types=1);
 require __DIR__ . '/../../config.php';
 require __DIR__ . '/../../auth.php';
@@ -9,7 +9,7 @@ if (!current_admin()) {
     exit;
 }
 $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
-$column = ['validId' => 'valid_id_path', 'selfie' => 'selfie_path', 'payment' => 'payment_proof_path'][$_GET['kind'] ?? ''] ?? null;
+$column = ['validId' => 'valid_id_path', 'selfie' => 'selfie_path', 'payment' => 'payment_proof_path', 'receipt' => 'receipt_path'][$_GET['kind'] ?? ''] ?? null;
 if (!$id || !$column) {
     http_response_code(404);
     exit;

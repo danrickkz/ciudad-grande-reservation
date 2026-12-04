@@ -1,6 +1,6 @@
 <?php
 // One reservation in full: details, payment, valid ID + selfie (via /admin/file); approve / reject while pending, mark paid once approved.  ?id=N
-// Admins and staff can also add the proof of payment by hand (/admin/reservations/payment). Auditors see it read-only plus the Audit panel.
+// Admins and staff can also add the proof of payment by hand (/admin/reservations/payment), and upload the official receipt once paid (/admin/reservations/receipt). Auditors see it read-only plus the Audit panel.
 declare(strict_types=1);
 require ROOT . '/app/config.php';
 require ROOT . '/app/auth.php';
@@ -10,8 +10,8 @@ $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
 $r = null;
 if ($id) {
     require ROOT . '/app/db.php';
-    $st = $conn->prepare('SELECT r.*, pa.full_name AS payment_added_by_name, au.full_name AS audited_by_name FROM reservations r
-        LEFT JOIN admins pa ON pa.id = r.payment_added_by LEFT JOIN admins au ON au.id = r.audited_by WHERE r.id = ?');
+    $st = $conn->prepare('SELECT r.*, pa.full_name AS payment_added_by_name, au.full_name AS audited_by_name, ra.full_name AS receipt_added_by_name FROM reservations r
+        LEFT JOIN admins pa ON pa.id = r.payment_added_by LEFT JOIN admins au ON au.id = r.audited_by LEFT JOIN admins ra ON ra.id = r.receipt_added_by WHERE r.id = ?');
     $st->bind_param('i', $id);
     $st->execute();
     $r = $st->get_result()->fetch_assoc();
@@ -64,6 +64,9 @@ $payment = [
 ];
 // Manual proof of payment: approved or paid, still no proof, not free, and not an auditor
 $canAddProof = !$auditor && in_array($r['status'], ['approved', 'paid'], true) && !$r['payment_proof_path'] && (float)$r['total_amount'] > 0;
+// Official receipt (OR): uploaded by admins and staff once paid; shown afterwards even if the status changes
+$canAddReceipt = !$auditor && $r['status'] === 'paid';
+$showReceipt = $canAddReceipt || $r['receipt_path'];
 // Audit panel: shown for approved / paid reservations, or when there is audit history
 $audits = $conn->prepare('SELECT a.*, ad.full_name AS auditor_name FROM reservation_audits a LEFT JOIN admins ad ON ad.id = a.auditor_id
     WHERE a.reservation_id = ? ORDER BY a.created_at DESC, a.id DESC');
@@ -91,14 +94,15 @@ $editValue = function (string $k, $x) use ($hourText, $pesoText): string {
         'total_amount', 'reservation_fee' => $pesoText((float)$x),
         'payment_due_at', 'paid_at' => date('M j, Y g:i A', strtotime($x)),
         'payment_method' => PAYMENT_METHOD_LABELS[$x] ?? $x,
-        'payment_proof_path' => 'file …' . substr(pathinfo((string)$x, PATHINFO_FILENAME), -6) . '.' . pathinfo((string)$x, PATHINFO_EXTENSION),
+        'payment_proof_path', 'receipt_path' => 'file …' . substr(pathinfo((string)$x, PATHINFO_FILENAME), -6) . '.' . pathinfo((string)$x, PATHINFO_EXTENSION),
         default => (string)$x,
     };
 };
 const EDIT_FIELD_LABELS = ['full_name' => 'Name', 'email' => 'Email', 'contact_no' => 'Contact no.', 'address' => 'Address', 'resident_status' => 'Resident status',
     'amenity' => 'Amenity', 'reservation_date' => 'Date', 'start_time' => 'Start', 'duration_hours' => 'Hours', 'purpose' => 'Purpose', 'purpose_other' => 'Purpose (other)',
     'total_amount' => 'Total', 'reservation_fee' => 'Reservation fee', 'status' => 'Status', 'payment_due_at' => 'Pay by', 'payment_method' => 'Payment method',
-    'payment_account_name' => 'Account name', 'payment_reference' => 'Payment reference', 'paid_at' => 'Paid on', 'payment_proof_path' => 'Proof of payment'];
+    'payment_account_name' => 'Account name', 'payment_reference' => 'Payment reference', 'paid_at' => 'Paid on', 'payment_proof_path' => 'Proof of payment',
+    'receipt_number' => 'OR number', 'receipt_path' => 'Official receipt'];
 $files = [['validId', 'Valid ID', $r['valid_id_path']], ['selfie', 'Selfie', $r['selfie_path']]];
 ?>
   <main class="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-7">
@@ -235,6 +239,43 @@ $files = [['validId', 'Valid ID', $r['valid_id_path']], ['selfie', 'Selfie', $r[
           <button class="h-10 rounded-xl bg-linear-to-br from-blue-600 to-blue-400 px-5 text-sm font-semibold active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">Add proof of payment</button>
         </div>
       </form>
+    </section>
+    <?php endif ?>
+
+    <?php if ($showReceipt): $src = url('/admin/file') . '?id=' . (int)$r['id'] . '&kind=receipt'; ?>
+    <section aria-labelledby="receipt-h" class="space-y-3">
+      <h2 id="receipt-h" class="font-semibold text-white">Official receipt</h2>
+      <?php if ($r['receipt_path']): ?>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <dl class="rounded-2xl border border-white/10 bg-[#262626] px-5 py-2 text-sm">
+          <?php foreach ([['OR number', '<span class="font-mono">' . e($r['receipt_number']) . '</span>'], ['Uploaded by', e($r['receipt_added_by_name'] ?? 'Removed user')], ['Uploaded', $when($r['receipt_added_at'])]] as [$k, $v]): ?>
+          <div class="flex justify-between gap-4 border-b border-white/10 py-3 last:border-b-0"><dt class="text-neutral-400"><?= $k ?></dt><dd class="text-right font-semibold text-white"><?= $v ?></dd></div>
+          <?php endforeach ?>
+        </dl>
+        <figure class="overflow-hidden rounded-2xl border border-white/10 bg-[#262626]">
+          <?php if (str_ends_with($r['receipt_path'], '.pdf')): ?>
+          <a href="<?= e($src) ?>" target="_blank" rel="noopener" class="grid h-72 place-items-center text-sm font-semibold text-blue-300 hover:underline">Open PDF</a>
+          <?php else: ?>
+          <a href="<?= e($src) ?>" target="_blank" rel="noopener" class="block bg-[#1f1f1f]"><img src="<?= e($src) ?>" alt="<?= e("Official receipt for {$r['full_name']}") ?>" class="h-72 w-full object-contain" loading="lazy"></a>
+          <?php endif ?>
+          <figcaption class="border-t border-white/10 px-4 py-2.5 text-xs text-neutral-400">Official receipt</figcaption>
+        </figure>
+      </div>
+      <?php endif ?>
+      <?php if ($canAddReceipt): ?>
+      <form method="post" action="<?= url('/admin/reservations/receipt') ?>" enctype="multipart/form-data" class="space-y-4 rounded-2xl border border-white/10 bg-[#262626] p-5 sm:p-6"
+            data-confirm-title="<?= $r['receipt_path'] ? 'Replace the official receipt?' : 'Upload this official receipt?' ?>" data-confirm="It will be saved under your name and shown in the edit history." data-confirm-label="<?= $r['receipt_path'] ? 'Replace' : 'Upload' ?>">
+        <p class="text-sm text-neutral-400"><?= $r['receipt_path'] ? 'Uploaded the wrong file? Upload the correct one. The current file is kept on the server.' : 'The payment is confirmed. Upload the official receipt (OR) issued for this reservation.' ?></p>
+        <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
+        <label class="flex max-w-xs flex-col gap-1 text-xs font-medium text-neutral-400">OR number
+          <input name="or_number" required maxlength="60" pattern="[A-Za-z0-9 \-]{1,60}" autocomplete="off" value="<?= e($r['receipt_number'] ?? '') ?>" class="h-10 rounded-xl border border-white/10 bg-white/5 px-3 font-mono text-sm text-white focus-visible:outline-2 focus-visible:outline-blue-400">
+        </label>
+        <?php $proofRequired = true; $proofName = 'receipt'; $proofLabel = 'Official receipt'; require __DIR__ . '/_proof-dropzone.php'; ?>
+        <div class="flex justify-end">
+          <button class="h-10 rounded-xl bg-linear-to-br from-blue-600 to-blue-400 px-5 text-sm font-semibold active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"><?= $r['receipt_path'] ? 'Replace receipt' : 'Upload receipt' ?></button>
+        </div>
+      </form>
+      <?php endif ?>
     </section>
     <?php endif ?>
 

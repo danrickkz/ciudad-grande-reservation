@@ -18,6 +18,7 @@ return [
     '/admin/reservations/all'    => 'resources/views/admin/all.php',
     '/admin/reservations/view'   => 'resources/views/admin/view.php',
     '/admin/reservations/payment' => 'app/Http/admin/payment-proof.php', // admin adds proof of payment by hand
+    '/admin/reservations/receipt' => 'app/Http/admin/receipt.php',       // admin uploads the official receipt once paid
     '/admin/reservations/edit'   => 'resources/views/admin/edit.php',     // admins and auditors edit details / status
     '/admin/audit'               => 'resources/views/admin/audit.php',    // auditors (and admins, read-only)
     '/admin/audit/action'        => 'app/Http/admin/audit-action.php',
