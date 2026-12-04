@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Full-screen menu</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-[#141414] text-neutral-300">
+
+  <!-- Page header -->
+  <header class="flex h-16 items-center px-6">
+    <a href="#" class="flex items-center gap-2.5 font-semibold text-white">
+      <span class="size-4 rounded-md bg-linear-to-br from-blue-600 to-blue-400"></span>
+      Northwind
+    </a>
+  </header>
+
+  <!-- Placeholder page content -->
+  <main class="mx-auto max-w-2xl px-6 py-16">
+    <h1 class="text-4xl font-semibold tracking-tight text-white">Page content</h1>
+    <p class="mt-4 text-lg/8 text-neutral-400">Open the menu in the top right. The overlay wipes down over the page, then the links lift in one after another.</p>
+  </main>
+
+  <!-- Menu button: stays above the overlay so it can turn into "Close" -->
+  <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-overlay"
+    class="group fixed right-5 top-3 z-50 flex h-10 items-center gap-2.5 rounded-full bg-white/10 px-4 text-sm font-semibold text-white transition-colors duration-300 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 aria-expanded:bg-white/20">
+    <span id="menu-label">Menu</span>
+    <span class="relative h-2.5 w-4" aria-hidden="true">
+      <i class="absolute inset-x-0 top-0.5 h-0.5 rounded-full bg-current transition-transform duration-[600ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none group-aria-expanded:translate-y-[3px] group-aria-expanded:rotate-45"></i>
+      <i class="absolute inset-x-0 top-[7px] h-0.5 rounded-full bg-current transition-transform duration-[600ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none group-aria-expanded:-translate-y-[3px] group-aria-expanded:-rotate-45"></i>
+    </span>
+  </button>
+
+  <!-- Overlay: clip-path wipe down, 640ms -->
+  <div id="menu-overlay" inert role="dialog" aria-label="Main menu"
+    class="group/menu fixed inset-0 z-40 grid content-center gap-1 bg-linear-to-br from-blue-600 to-blue-400 px-8 pb-6 pt-20 [clip-path:inset(0_0_100%_0)] transition-[clip-path] duration-[640ms] ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none data-[open=true]:[clip-path:inset(0_0_0_0)] sm:px-16">
+
+    <!-- Links: each slides up out of its own mask, 60ms apart, after a 160ms delay -->
+    <a href="#work" class="block overflow-hidden py-1">
+      <span style="--i:0" class="flex translate-y-[110%] items-baseline gap-4 text-6xl font-semibold tracking-tighter text-white transition-transform duration-[560ms] ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none group-data-[open=true]/menu:translate-y-0 group-data-[open=true]/menu:delay-[calc(var(--i)*60ms+160ms)] sm:text-8xl">
+        <em class="text-sm font-medium not-italic tracking-wider opacity-70">01</em>Work
+      </span>
+    </a>
+    <a href="#studio" class="block overflow-hidden py-1">
+      <span style="--i:1" class="flex translate-y-[110%] items-baseline gap-4 text-6xl font-semibold tracking-tighter text-white transition-transform duration-[560ms] ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none group-data-[open=true]/menu:translate-y-0 group-data-[open=true]/menu:delay-[calc(var(--i)*60ms+160ms)] sm:text-8xl">
+        <em class="text-sm font-medium not-italic tracking-wider opacity-70">02</em>Studio
+      </span>
+    </a>
+    <a href="#journal" class="block overflow-hidden py-1">
+      <span style="--i:2" class="flex translate-y-[110%] items-baseline gap-4 text-6xl font-semibold tracking-tighter text-white transition-transform duration-[560ms] ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none group-data-[open=true]/menu:translate-y-0 group-data-[open=true]/menu:delay-[calc(var(--i)*60ms+160ms)] sm:text-8xl">
+        <em class="text-sm font-medium not-italic tracking-wider opacity-70">03</em>Journal
+      </span>
+    </a>
+    <a href="#contact" class="block overflow-hidden py-1">
+      <span style="--i:3" class="flex translate-y-[110%] items-baseline gap-4 text-6xl font-semibold tracking-tighter text-white transition-transform duration-[560ms] ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none group-data-[open=true]/menu:translate-y-0 group-data-[open=true]/menu:delay-[calc(var(--i)*60ms+160ms)] sm:text-8xl">
+        <em class="text-sm font-medium not-italic tracking-wider opacity-70">04</em>Contact
+      </span>
+    </a>
+  </div>
+
+  <script>
+    const btn = document.getElementById('menu-btn');
+    const label = document.getElementById('menu-label');
+    const overlay = document.getElementById('menu-overlay');
+
+    function setOpen(open) {
+      overlay.dataset.open = open;
+      overlay.inert = !open;                       // links can't be tabbed to while closed
+      btn.setAttribute('aria-expanded', open);
+      label.textContent = open ? 'Close' : 'Menu';
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    btn.addEventListener('click', () => setOpen(overlay.dataset.open !== 'true'));
+    overlay.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', e => e.key === 'Escape' && setOpen(false));
+  </script>
+</body>
+</html>

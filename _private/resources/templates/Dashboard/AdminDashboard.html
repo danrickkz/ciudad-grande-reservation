@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hotel bookings</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen bg-[#141414] text-neutral-300">
+
+  <!-- Top bar -->
+  <header class="flex h-16 items-center gap-3 border-b border-white/10 bg-[#262626] px-4 sm:px-7">
+    <div class="flex items-center gap-2.5 font-semibold text-white">
+      <span class="grid size-8 place-items-center rounded-[10px] bg-linear-to-br from-blue-600 to-blue-400">
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M2 14h20M2 18v2M22 18v2M6 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>
+      </span>
+      <span class="hidden sm:inline">Harborview Hotel</span>
+    </div>
+
+    <div class="ml-auto flex items-center gap-1.5">
+      <button id="prev" type="button" aria-label="Previous week" class="grid size-8 place-items-center rounded-[10px] bg-white/5 hover:bg-white/10"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <b id="range" class="min-w-32 text-center text-sm font-semibold text-white sm:min-w-40"></b>
+      <button id="next" type="button" aria-label="Next week" class="grid size-8 place-items-center rounded-[10px] bg-white/5 hover:bg-white/10"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button id="today" type="button" class="ml-1 hidden h-8 rounded-full border border-blue-400/40 bg-blue-500/15 px-3.5 text-xs font-semibold text-blue-300 hover:bg-blue-500/25 sm:block">Today</button>
+    </div>
+
+    <button id="new" type="button" class="inline-flex h-10 items-center gap-2 rounded-xl bg-linear-to-br from-blue-600 to-blue-400 px-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:px-4">
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+      <span class="hidden sm:inline">New booking</span>
+    </button>
+    <span class="hidden size-8 place-items-center rounded-full bg-blue-500/20 text-xs font-semibold text-blue-300 sm:grid">MR</span>
+  </header>
+
+  <main class="mx-auto max-w-7xl space-y-3.5 px-4 py-5 sm:px-7">
+
+    <!-- KPI cards -->
+    <section class="grid grid-cols-2 gap-3.5 lg:grid-cols-4" aria-label="Key numbers">
+      <div class="flex flex-col items-start gap-2 rounded-2xl border border-white/10 bg-[#262626] p-4">
+        <p class="text-xs font-medium text-neutral-400">Occupancy tonight</p>
+        <p id="k-occ" class="text-3xl font-semibold tabular-nums tracking-tight text-white"></p>
+        <span id="k-occ-c" class="rounded-full bg-blue-500/15 px-2.5 py-0.5 text-xs font-semibold text-blue-300"></span>
+      </div>
+      <div class="flex flex-col items-start gap-2 rounded-2xl border border-white/10 bg-[#262626] p-4">
+        <p class="text-xs font-medium text-neutral-400">Next 7 days</p>
+        <p id="k-week" class="text-3xl font-semibold tabular-nums tracking-tight text-white"></p>
+        <span id="k-week-c" class="rounded-full bg-green-500/15 px-2.5 py-0.5 text-xs font-semibold text-green-400"></span>
+      </div>
+      <div class="flex flex-col items-start gap-2 rounded-2xl border border-white/10 bg-[#262626] p-4">
+        <p class="text-xs font-medium text-neutral-400">Arrivals today</p>
+        <p id="k-arr" class="text-3xl font-semibold tabular-nums tracking-tight text-white"></p>
+        <span id="k-arr-c" class="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-semibold text-neutral-400"></span>
+      </div>
+      <div class="flex flex-col items-start gap-2 rounded-2xl border border-white/10 bg-[#262626] p-4">
+        <p class="text-xs font-medium text-neutral-400">Avg daily rate</p>
+        <p class="text-3xl font-semibold tabular-nums tracking-tight text-white">$214</p>
+        <span class="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-semibold text-neutral-400">per night</span>
+      </div>
+    </section>
+
+    <div class="grid gap-3.5 lg:grid-cols-[minmax(0,1fr)_18rem]">
+
+      <!-- Calendar -->
+      <section class="min-w-0 rounded-2xl border border-white/10 bg-[#262626] px-3.5 pb-3.5 pt-2.5" aria-label="Room calendar">
+        <div class="overflow-x-auto" tabindex="0">
+          <div class="min-w-[40rem]">
+            <div class="grid h-11 grid-cols-[5rem_1fr] items-center">
+              <span></span>
+              <div id="days" class="grid grid-cols-14"></div>
+            </div>
+            <div class="relative">
+              <div id="shade" class="pointer-events-none absolute inset-y-0 left-20 right-0"></div>
+              <div id="rows" class="relative"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Arrivals -->
+      <aside class="flex flex-col rounded-2xl border border-white/10 bg-[#262626] p-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-semibold text-white">Arrivals today</h2>
+          <span id="a-count" class="rounded-full bg-blue-500/15 px-2.5 py-0.5 text-xs font-semibold text-blue-300"></span>
+        </div>
+        <div id="arrivals" class="mt-1"></div>
+        <p class="mb-2 mt-auto pt-4 text-xs font-semibold text-neutral-500">Rooms tonight</p>
+        <div id="dots" class="grid grid-cols-8 gap-1.5"></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" role="status" class="pointer-events-none fixed bottom-5 right-5 z-50 flex max-w-sm translate-y-3 items-center gap-2.5 rounded-xl bg-white px-4 py-3 text-sm font-medium text-neutral-900 opacity-0 shadow-xl transition duration-500 ease-[cubic-bezier(.22,1,.36,1)] data-[on=true]:translate-y-0 data-[on=true]:opacity-100 motion-reduce:transition-none">
+    <i class="grid size-5 shrink-0 place-items-center rounded-full bg-green-500 text-white"><svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>
+    <span id="toast-text"></span>
+  </div>
+
+  <script>
+    const $ = s => document.querySelector(s);
+    const ADR = 214, COLS = 14, TODAY_COL = 3;
+    const rooms = [['101', 'Queen'], ['102', 'Queen'], ['201', 'King'], ['202', 'King'], ['203', 'Twin'], ['301', 'Suite'], ['302', 'Suite'], ['305', 'King']];
+
+    // Bookings use days relative to today: s = start day (0 = today), n = nights
+    let bookings = [
+      [0,-3,3,'Isabel Cruz'], [0,0,3,'Kwame Mensah','2:00 PM'], [1,-2,4,'Hana Kim'], [1,5,3,'Tomas Lindqvist'],
+      [2,-1,2,'Priya Nair'], [2,1,4,'Luis Ortega'], [3,0,2,'Aiko Tan','3:30 PM'], [3,3,3,'Rafael Santos'],
+      [4,-3,4,'Elena Petrova'], [4,3,3,'Daniel Okafor'], [5,0,4,'Sam Whitfield','4:15 PM'], [5,6,4,'Jia Wen'],
+      [6,-2,2,'Carlos Mendoza'], [6,2,4,'Ana Lim'], [7,-3,2,'Rafael Santos'], [7,7,2,'Maya Reyes'],
+    ].map(([r, s, n, name, time], id) => ({ id, r, s, n, name, time }));
+
+    const newNames = ['Noor Haddad', 'Lena Fischer', 'Oscar Bell', 'Mei Tanaka', 'Zoe Adams', 'Ivan Petrov'];
+    let shift = 0;                 // days the view is moved from "today at column 3"
+    const checkedIn = new Set();   // arrivals who have checked in
+    let freshId = null, animId = null;
+
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const at = d => { const x = new Date(today); x.setDate(x.getDate() + d); return x; };
+    const fmt = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    const initials = n => n.split(' ').map(w => w[0]).join('');
+
+    const barStyle = {
+      done: 'bg-white/5 text-neutral-500 ring-1 ring-white/10',
+      live: 'bg-blue-600 text-white shadow-md shadow-blue-600/25',
+      '':   'bg-blue-500/15 text-blue-300 ring-1 ring-blue-400/40',
+      fresh:'bg-linear-to-br from-blue-600 to-blue-400 text-white shadow-lg shadow-blue-600/30',
+    };
+    function status(b) {
+      if (b.id === freshId) return 'fresh';
+      if (b.s + b.n <= 0) return 'done';
+      if (b.s < 0 || (b.s === 0 && checkedIn.has(b.id))) return 'live';
+      return '';
+    }
+
+    // Count-up for the 7-day number
+    function roll(el, to) {
+      const from = parseFloat(el.dataset.v ?? to); el.dataset.v = to;
+      if (from === to) { el.textContent = to + '%'; return; }
+      const t0 = performance.now();
+      const step = t => {
+        const k = Math.min(1, (t - t0) / 700);
+        el.textContent = Math.round(from + (to - from) * (1 - (1 - k) ** 3)) + '%';
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    function render() {
+      const w0 = shift - TODAY_COL;                       // first day shown, relative to today
+      $('#range').textContent = `${fmt(at(w0))} – ${fmt(at(w0 + COLS - 1))}, ${at(w0 + COLS - 1).getFullYear()}`;
+
+      // Day headers + weekend/today shading
+      let heads = '', shade = '';
+      for (let c = 0; c < COLS; c++) {
+        const d = w0 + c, date = at(d), isToday = d === 0, wkend = [0, 6].includes(date.getDay());
+        heads += `<span class="flex flex-col items-center gap-0.5 text-[11px] text-neutral-500">${date.toLocaleDateString('en-US', { weekday: 'short' })}
+          <b class="grid size-6.5 place-items-center rounded-full text-[13px] font-semibold ${isToday ? 'bg-blue-600 text-white' : 'text-neutral-200'}">${date.getDate()}</b></span>`;
+        if (isToday || wkend) shade += `<i class="absolute inset-y-0 ${isToday ? 'bg-blue-500/10' : 'bg-white/[.03]'}" style="left:${c / COLS * 100}%;width:${100 / COLS}%"></i>`;
+      }
+      $('#days').innerHTML = heads;
+      $('#shade').innerHTML = shade;
+
+      // Room rows with reservation bars (clipped to the visible window)
+      $('#rows').innerHTML = rooms.map(([no, type], r) => {
+        const bars = bookings.filter(b => b.r === r && b.s < w0 + COLS && b.s + b.n > w0).map(b => {
+          const from = Math.max(b.s, w0), to = Math.min(b.s + b.n, w0 + COLS);
+          return `<div data-id="${b.id}" title="${b.name}, ${fmt(at(b.s))} – ${fmt(at(b.s + b.n))}"
+            class="absolute inset-y-1.5 flex origin-left items-center gap-1.5 overflow-hidden whitespace-nowrap rounded-lg px-2.5 text-xs font-semibold transition-[transform,background-color,color] duration-[700ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${barStyle[status(b)]}"
+            style="left:calc(${(from - w0) / COLS * 100}% + 2px);width:calc(${(to - from) / COLS * 100}% - 4px)">
+            <span class="truncate">${b.name}</span><small class="font-medium opacity-80">${b.n}n</small></div>`;
+        }).join('');
+        return `<div class="grid h-14 grid-cols-[5rem_1fr] border-t border-white/10">
+          <div class="flex flex-col justify-center"><b class="text-[13px] font-semibold text-white">${no}</b><small class="text-xs text-neutral-500">${type}</small></div>
+          <div class="relative" style="background-image:linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:calc(100%/${COLS}) 100%">${bars}</div></div>`;
+      }).join('');
+
+      // The newly added bar grows in from its left edge
+      if (animId !== null) {
+        const el = $(`[data-id="${animId}"]`);
+        if (el) { el.style.transform = 'scaleX(0)'; void el.offsetWidth; el.style.transform = 'scaleX(1)'; }
+        animId = null;
+      }
+
+      // KPIs, all worked out from the bookings
+      const tonight = bookings.filter(b => b.s <= 0 && b.s + b.n > 0);
+      const nights7 = bookings.reduce((t, b) => t + Math.max(0, Math.min(b.s + b.n, 7) - Math.max(b.s, 0)), 0);
+      const arrivals = bookings.filter(b => b.s === 0);
+      $('#k-occ').textContent = Math.round(tonight.length / rooms.length * 100) + '%';
+      $('#k-occ-c').textContent = `${tonight.length} of ${rooms.length} rooms`;
+      roll($('#k-week'), Math.round(nights7 / (rooms.length * 7) * 100));
+      $('#k-week-c').textContent = `${nights7} of ${rooms.length * 7} room-nights`;
+      $('#k-arr').textContent = arrivals.length;
+      $('#k-arr-c').textContent = `${bookings.filter(b => b.s + b.n === 0).length} departing`;
+
+      // Arrivals panel
+      const avatar = ['bg-blue-500/20 text-blue-300', 'bg-blue-400/30 text-blue-200', 'bg-white/10 text-neutral-300'];
+      $('#arrivals').innerHTML = arrivals.map((b, i) => `
+        <div class="flex items-center gap-2.5 border-b border-white/10 py-3">
+          <span class="grid size-8 shrink-0 place-items-center rounded-full text-[11px] font-semibold ${avatar[i % 3]}">${initials(b.name)}</span>
+          <div class="min-w-0 flex-1"><b class="block truncate text-sm font-semibold text-white">${b.name}</b>
+            <small class="block text-xs text-neutral-500">Room ${rooms[b.r][0]} · ${rooms[b.r][1]} · ${b.time ?? ''}</small></div>
+          ${checkedIn.has(b.id)
+            ? '<span class="w-20 rounded-full bg-green-500/15 py-1 text-center text-xs font-semibold text-green-400">In house</span>'
+            : `<button type="button" data-checkin="${b.id}" class="h-7 w-20 rounded-lg border border-blue-400/40 bg-blue-500/15 text-xs font-semibold text-blue-300 transition hover:bg-blue-500/25 active:scale-95">Check in</button>`}
+        </div>`).join('');
+      $('#a-count').textContent = `${arrivals.filter(b => !checkedIn.has(b.id)).length} expected`;
+      $('#dots').innerHTML = rooms.map((_, r) =>
+        `<i class="aspect-square rounded-md ${tonight.some(b => b.r === r) ? 'bg-blue-600' : 'bg-white/10'}"></i>`).join('');
+    }
+
+    let toastTimer;
+    function say(msg) {
+      $('#toast-text').textContent = msg;
+      $('#toast').dataset.on = 'true';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $('#toast').dataset.on = 'false', 2800);
+    }
+
+    // New booking: find the first free 3-night gap in the visible days (from tomorrow on)
+    function addBooking() {
+      const len = 3, lo = Math.max(shift - TODAY_COL, 1), hi = shift - TODAY_COL + COLS - len;
+      for (let s = lo; s <= hi; s++)
+        for (let r = 0; r < rooms.length; r++) {
+          if (bookings.some(b => b.r === r && b.s < s + len && s < b.s + b.n)) continue;
+          const name = newNames[bookings.length % newNames.length];
+          const b = { id: bookings.length, r, s, n: len, name };
+          bookings.push(b);
+          freshId = animId = b.id;
+          render();
+          say(`New booking: ${name}, room ${rooms[r][0]}, ${fmt(at(s))} – ${fmt(at(s + len))} · $${len * ADR}`);
+          // save the booking to your backend here
+          return;
+        }
+      say('No free 3-night gap in this view');
+    }
+
+    $('#new').addEventListener('click', addBooking);
+    $('#prev').addEventListener('click', () => { shift -= 7; freshId = null; render(); });
+    $('#next').addEventListener('click', () => { shift += 7; freshId = null; render(); });
+    $('#today').addEventListener('click', () => { shift = 0; freshId = null; render(); });
+
+    $('#arrivals').addEventListener('click', e => {
+      const btn = e.target.closest('[data-checkin]');
+      if (!btn) return;
+      const b = bookings[btn.dataset.checkin];
+      checkedIn.add(b.id);
+      render();
+      say(`${b.name} checked in · room ${rooms[b.r][0]}`);
+    });
+
+    render();
+  </script>
+</body>
+</html>

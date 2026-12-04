@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hero with booking picker</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      /* Time slots rise in; the delay is set per slot (80ms apart) */
+      --animate-slot-in: slot-in 500ms cubic-bezier(.22, 1, .36, 1) both;
+      @keyframes slot-in {
+        from { opacity: 0; transform: translateY(8px); }
+        to   { opacity: 1; transform: none; }
+      }
+      /* One small pop when Confirm becomes available */
+      --animate-wake: wake 500ms cubic-bezier(.22, 1, .36, 1);
+      @keyframes wake {
+        0%   { transform: scale(.96); }
+        50%  { transform: scale(1.04); }
+        100% { transform: scale(1); }
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#141414] text-neutral-300">
+
+  <section class="mx-auto grid min-h-screen max-w-6xl items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:gap-16">
+
+    <!-- Headline -->
+    <div>
+      <h1 class="text-5xl font-semibold tracking-tighter text-white sm:text-6xl">Book a time that works for you</h1>
+      <p class="mt-6 max-w-md text-lg/8 text-neutral-400">Pick a day, choose a slot and you're set. We'll send a calendar invite with the call link.</p>
+      <p class="mt-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-sm font-medium text-neutral-300">
+        <svg class="size-4 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        30 min, video call
+      </p>
+    </div>
+
+    <!-- Booking card -->
+    <div class="w-full max-w-md justify-self-center rounded-2xl border border-white/10 bg-[#262626] p-5 shadow-2xl shadow-black/40 lg:justify-self-end">
+      <p id="month" class="text-base font-semibold text-white"></p>
+
+      <div class="mt-4 grid grid-cols-5 gap-1.5 text-center text-xs font-semibold text-neutral-500" aria-hidden="true">
+        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span>
+      </div>
+      <div id="days" class="mt-2 grid grid-cols-5 gap-1.5" role="group" aria-label="Choose a day"></div>
+
+      <div id="slots" class="mt-5 grid grid-cols-3 gap-2" role="group" aria-label="Choose a time">
+        <button type="button" data-time="9:30 am"  style="--i:0" class="slot h-11 rounded-full border border-white/10 bg-white/5 text-sm font-semibold text-neutral-200 transition-colors hover:border-blue-400/50 hover:bg-blue-500/10 aria-pressed:border-blue-500 aria-pressed:bg-blue-500/15 aria-pressed:text-blue-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">9:30 am</button>
+        <button type="button" data-time="11:00 am" style="--i:1" class="slot h-11 rounded-full border border-white/10 bg-white/5 text-sm font-semibold text-neutral-200 transition-colors hover:border-blue-400/50 hover:bg-blue-500/10 aria-pressed:border-blue-500 aria-pressed:bg-blue-500/15 aria-pressed:text-blue-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">11:00 am</button>
+        <button type="button" data-time="2:30 pm"  style="--i:2" class="slot h-11 rounded-full border border-white/10 bg-white/5 text-sm font-semibold text-neutral-200 transition-colors hover:border-blue-400/50 hover:bg-blue-500/10 aria-pressed:border-blue-500 aria-pressed:bg-blue-500/15 aria-pressed:text-blue-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">2:30 pm</button>
+      </div>
+
+      <!-- Confirm: idle (asleep) -> ready (awake) -> done -->
+      <button id="confirm" type="button" data-state="idle" aria-disabled="true"
+        class="group mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-semibold transition-all duration-300 motion-reduce:transition-none
+               data-[state=idle]:cursor-not-allowed data-[state=idle]:bg-white/10 data-[state=idle]:text-neutral-500
+               data-[state=ready]:cursor-pointer data-[state=ready]:bg-linear-to-br data-[state=ready]:from-blue-600 data-[state=ready]:to-blue-400 data-[state=ready]:text-white data-[state=ready]:shadow-lg data-[state=ready]:shadow-blue-600/30 data-[state=ready]:active:scale-95
+               data-[state=done]:bg-green-600 data-[state=done]:text-white
+               focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">
+        <span class="group-data-[state=done]:hidden">Confirm booking</span>
+        <span class="hidden items-center gap-2 group-data-[state=done]:inline-flex">
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          Booked
+        </span>
+      </button>
+
+      <p id="status" class="mt-3 min-h-5 text-center text-sm text-neutral-400" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <script>
+    const daysEl = document.getElementById('days');
+    const monthEl = document.getElementById('month');
+    const slotsEl = document.getElementById('slots');
+    const slots = [...slotsEl.querySelectorAll('.slot')];
+    const confirmBtn = document.getElementById('confirm');
+    const statusEl = document.getElementById('status');
+
+    const dayClass = 'h-12 rounded-lg text-sm font-semibold text-neutral-200 transition duration-300 hover:bg-blue-500/15 hover:text-blue-300 ' +
+      'disabled:cursor-default disabled:text-neutral-600 disabled:hover:bg-transparent ' +
+      'aria-pressed:scale-110 aria-pressed:bg-blue-600 aria-pressed:text-white aria-pressed:hover:bg-blue-600 ' +
+      'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-400 motion-reduce:transition-none';
+
+    // Build two weeks of weekdays, starting from this week's Monday
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const monday = new Date(today);
+    monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+
+    const dates = [];
+    for (let w = 0; w < 2; w++)
+      for (let d = 0; d < 5; d++) {
+        const date = new Date(monday);
+        date.setDate(monday.getDate() + w * 7 + d);
+        dates.push(date);
+      }
+
+    const monthFmt = new Intl.DateTimeFormat('en-US', { month: 'long' });
+    const first = dates[0], last = dates[dates.length - 1];
+    monthEl.textContent = first.getMonth() === last.getMonth()
+      ? `${monthFmt.format(first)} ${first.getFullYear()}`
+      : `${monthFmt.format(first)} – ${monthFmt.format(last)} ${last.getFullYear()}`;
+
+    daysEl.innerHTML = dates.map((date, i) => `
+      <button type="button" data-i="${i}" class="${dayClass}" aria-pressed="false" ${date < today ? 'disabled' : ''}>${date.getDate()}</button>
+    `).join('');
+    const dayBtns = [...daysEl.querySelectorAll('button')];
+
+    let selectedDate = null;
+    let selectedTime = null;
+
+    // Re-run the staggered entrance on the time slots (80ms apart, set via --i)
+    function staggerSlots() {
+      slots.forEach(s => {
+        s.classList.remove('animate-slot-in', 'motion-reduce:animate-none');
+        s.style.animationDelay = `calc(var(--i) * 80ms)`;
+      });
+      void slotsEl.offsetWidth; // restart the animation
+      slots.forEach(s => s.classList.add('animate-slot-in', 'motion-reduce:animate-none'));
+    }
+
+    function setState(state) {
+      const wasIdle = confirmBtn.dataset.state === 'idle';
+      confirmBtn.dataset.state = state;
+      confirmBtn.setAttribute('aria-disabled', state === 'idle');
+      if (state === 'ready' && wasIdle) {
+        confirmBtn.classList.add('animate-wake');
+        confirmBtn.addEventListener('animationend', () => confirmBtn.classList.remove('animate-wake'), { once: true });
+      }
+    }
+
+    function pickDay(btn) {
+      selectedDate = dates[btn.dataset.i];
+      selectedTime = null;
+      dayBtns.forEach(b => b.setAttribute('aria-pressed', b === btn));
+      slots.forEach(s => s.setAttribute('aria-pressed', 'false'));
+      statusEl.textContent = '';
+      setState('idle');
+      staggerSlots();
+    }
+
+    function pickSlot(btn) {
+      selectedTime = btn.dataset.time;
+      slots.forEach(s => s.setAttribute('aria-pressed', s === btn));
+      statusEl.textContent = '';
+      setState('ready'); // wakes the Confirm button
+    }
+
+    dayBtns.forEach(b => b.addEventListener('click', () => pickDay(b)));
+    slots.forEach(s => s.addEventListener('click', () => pickSlot(s)));
+
+    confirmBtn.addEventListener('click', () => {
+      if (confirmBtn.dataset.state !== 'ready') return;
+      setState('done');
+      const when = selectedDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      statusEl.textContent = `Booked for ${when} at ${selectedTime}.`;
+      // send the booking to your backend here
+    });
+
+    // Start with the first available day selected and its slots showing
+    pickDay(dayBtns.find(b => !b.disabled));
+  </script>
+</body>
+</html>

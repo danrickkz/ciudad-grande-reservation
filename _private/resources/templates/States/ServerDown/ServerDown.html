@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>503 – All of our servers are busy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+
+<style type="text/tailwindcss">
+  @theme {
+    --color-page: var(--bg);
+    --color-copy: var(--text-soft);
+    --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+</style>
+
+<style>
+  :root {
+    --bg: #1771C4;
+    --bg-digits: rgba(8, 40, 100, .14);
+    --text: #FFFFFF;
+    --text-soft: #D3EAFF;
+    --btn-bg: #FFFFFF;
+    --btn-text: #1771C4;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #145FA3; --bg-digits: rgba(4, 24, 70, .22); }
+  }
+  :root[data-theme="dark"] { --bg: #145FA3; --bg-digits: rgba(4, 24, 70, .22); }
+
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+
+  .stage {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    min-height: calc(100svh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    padding: 2rem 1.5rem;
+    background: var(--bg);
+  }
+
+  .digits {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: min(46vw, 90vh);
+    line-height: 1;
+    letter-spacing: -.02em;
+    color: var(--bg-digits);
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .refresh {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  .refresh:hover { background: #EAF4FF; }
+  .refresh:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+</style>
+</head>
+
+<body class="font-sans">
+  <main class="stage">
+    <div class="digits" aria-hidden="true">503</div>
+
+    <section class="relative z-10 flex max-w-xl flex-col items-center text-center">
+      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">All of our servers are busy</h1>
+      <p class="mt-7 text-lg leading-[1.8] text-copy sm:text-xl sm:leading-[1.7]">
+        We cannot handle your request right now, please wait for a couple of minutes and refresh the page. Our team is already working on this issue.
+      </p>
+      <button type="button" class="refresh mt-10 cursor-pointer rounded-[4px] px-7 py-3.5 text-base font-semibold transition-colors" onclick="location.reload()">
+        Refresh the page
+      </button>
+    </section>
+  </main>
+</body>
+</html>

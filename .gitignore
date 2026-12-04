@@ -1,0 +1,12 @@
+# Credentials / secrets
+.git-credentials
+**/.git-credentials
+_private/secrets.php
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+
+# Dependencies
+_private/vendor/

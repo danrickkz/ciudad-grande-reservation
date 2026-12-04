@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Color-scheme.css
+   Modern Organic Minimalism: Sage Green × Off White × Terracotta
+   Warm, natural, contemporary.
+
+   Ratio (60-30-10)
+   60% Primary   Sage Green   #9CAF88  brand, nav, hero sections
+   30% Secondary Off White    #F7F5EF  content surfaces, forms, modals
+   10% Accent    Terracotta   #C47A55  CTAs, highlights, key actions
+
+   Design rules
+   1. Avoid pure black. Use Forest Green (--color-forest) for text.
+   2. Use terracotta sparingly: actions and important highlights only.
+   3. Don't set small text in sage on off-white (insufficient contrast).
+   4. Use white cards selectively; warm off-white stays dominant.
+   5. Keep border colors consistent: Sand Beige or subtle sage shades.
+   6. Keep shadows subtle; no heavy black shadows.
+   ========================================================================== */
+
+:root {
+  /* ---------- 1. Primary palette (60-30-10) ---------- */
+  --color-primary: #9CAF88;      /* Sage Green: 60% */
+  --color-secondary: #F7F5EF;    /* Off White: 30% */
+  --color-accent: #C47A55;       /* Terracotta: 10% */
+
+  /* ---------- 2. Extended palette ---------- */
+  --color-forest: #26372A;           /* Primary text */
+  --color-deep-sage: #718568;        /* Secondary buttons */
+  --color-light-sage: #DCE4D5;       /* Subtle backgrounds */
+  --color-pale-sage: #EEF1E9;        /* Alternate sections */
+  --color-warm-white: #F7F5EF;       /* Main surfaces */
+  --color-sand: #E9E3D6;             /* Borders and dividers */
+  --color-terracotta: #C47A55;       /* Accent buttons */
+  --color-dark-terracotta: #A85F40;  /* Hover states */
+  --color-muted-brown: #806A59;      /* Secondary text */
+
+  /* Supporting neutrals used by the UI guide */
+  --color-white: #FFFFFF;
+  --color-body-text: #4F5C4C;
+  --color-input-border: #D9DFD2;
+
+  /* ---------- 3. Semantic UI tokens ---------- */
+  /* Surfaces */
+  --bg-page: var(--color-warm-white);
+  --bg-nav: var(--color-primary);
+  --bg-sidebar: var(--color-forest);
+  --bg-card: var(--color-white);
+  --bg-section-alt: var(--color-pale-sage);
+  --bg-subtle: var(--color-light-sage);
+  --bg-nav-selected: var(--color-pale-sage);
+  --bg-input: var(--color-white);
+
+  /* Text */
+  --text-heading: var(--color-forest);
+  --text-body: var(--color-body-text);
+  --text-muted: var(--color-muted-brown);
+  --text-on-primary-btn: var(--color-white);
+  --text-on-secondary-btn: var(--color-white);
+  --text-on-sidebar: var(--color-pale-sage);
+  --text-on-nav: var(--color-forest);
+
+  /* Buttons */
+  --btn-primary-bg: var(--color-terracotta);
+  --btn-primary-bg-hover: var(--color-dark-terracotta);
+  --btn-secondary-bg: var(--color-deep-sage);
+  --btn-secondary-text: var(--color-white);
+
+  /* Borders */
+  --border-input: var(--color-input-border);
+  --border-divider: var(--color-sand);
+  --border-focus: var(--color-deep-sage);
+
+  /* Subtle, warm shadows (no heavy black) */
+  --shadow-sm: 0 1px 2px rgba(38, 55, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(38, 55, 42, 0.08);
+  --shadow-lg: 0 10px 28px rgba(38, 55, 42, 0.10);
+}
+
+/* ==========================================================================
+   Base application
+   ========================================================================== */
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-heading);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border-divider);
+}
+
+::selection {
+  background: var(--color-light-sage);
+  color: var(--color-forest);
+}
+
+/* ---------- Layout surfaces ---------- */
+
+.navbar {
+  background-color: var(--bg-nav);
+  color: var(--text-on-nav);
+}
+
+.navbar a.is-selected,
+.navbar a[aria-current="page"] {
+  background-color: var(--bg-nav-selected);
+  color: var(--color-forest);
+}
+
+.sidebar {
+  background-color: var(--bg-sidebar);
+  color: var(--text-on-sidebar);
+}
+
+.section-alt {
+  background-color: var(--bg-section-alt);
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-divider);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--text-on-primary-btn);
+  border: 1px solid transparent;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--btn-primary-bg-hover);
+}
+
+.btn-secondary {
+  background-color: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  border: 1px solid transparent;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background-color: var(--color-forest);
+}
+
+/* ---------- Forms ---------- */
+
+input,
+select,
+textarea {
+  background-color: var(--bg-input);
+  color: var(--text-heading);
+  border: 1px solid var(--border-input);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 1px;
+}
+
+/* ---------- Links and focus ---------- */
+
+a {
+  color: var(--color-dark-terracotta);
+}
+
+a:hover {
+  color: var(--color-terracotta);
+}
+
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}

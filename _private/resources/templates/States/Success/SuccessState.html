@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Booking confirmed</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      /* The check is a path with pathLength="1": the dash offset runs 1 -> 0 to draw it */
+      --animate-draw: draw 650ms cubic-bezier(.32, .72, 0, 1) 240ms both;
+      @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+      /* A ring that expands and fades behind the check */
+      --animate-ring: ring 900ms cubic-bezier(.32, .72, 0, 1) 200ms both;
+      @keyframes ring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+
+      /* Content rises in; summary rows set their own delay via --d */
+      --animate-rise: rise 520ms cubic-bezier(.22, 1, .36, 1) both;
+      @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    }
+  </style>
+</head>
+<body class="grid min-h-screen place-items-center bg-[#141414] p-4 text-neutral-300">
+
+  <!-- data-play flips false -> true to replay every animation -->
+  <section id="card" data-play="false" aria-live="polite"
+    class="group w-full max-w-xl rounded-2xl border border-white/10 bg-[#262626] px-5 pb-6 pt-8 shadow-2xl shadow-black/40 sm:px-9 sm:pb-8 sm:pt-10">
+
+    <div class="flex flex-col items-center text-center">
+
+      <!-- Check -->
+      <div class="relative mb-5 grid size-[76px] place-items-center rounded-full bg-green-500/15 text-green-500">
+        <span class="absolute inset-0 rounded-full opacity-0 ring-2 ring-green-500/40 motion-safe:group-data-[play=true]:animate-ring"></span>
+        <svg class="size-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path pathLength="1" d="M20 6 9 17l-5-5" class="[stroke-dasharray:1] motion-safe:group-data-[play=true]:animate-draw" />
+        </svg>
+      </div>
+
+      <h1 class="text-3xl font-semibold tracking-tight text-white motion-safe:group-data-[play=true]:animate-rise [animation-delay:300ms]">You're booked in</h1>
+      <p class="mt-2 max-w-sm text-neutral-400 motion-safe:group-data-[play=true]:animate-rise [animation-delay:360ms]">A confirmation is on its way to isabel@fernway.co.</p>
+
+      <!-- Summary (filled by script) -->
+      <dl id="summary" class="mt-7 w-full rounded-xl border border-white/10 bg-white/5 px-5 py-1 text-left"></dl>
+
+      <!-- Next actions -->
+      <div class="mt-6 flex w-full flex-col gap-2.5 sm:flex-row motion-safe:group-data-[play=true]:animate-rise [animation-delay:760ms]">
+        <button id="cal" type="button" data-added="false"
+          class="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-linear-to-br from-blue-600 to-blue-400 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition active:scale-95 data-[added=true]:bg-none data-[added=true]:bg-green-600 data-[added=true]:shadow-green-600/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Add to calendar</span>
+        </button>
+        <button id="invite" type="button"
+          class="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#1f1f1f] text-sm font-semibold text-neutral-200 transition hover:bg-black/30 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+          <span>Invite a friend</span>
+        </button>
+      </div>
+
+      <button id="again" type="button" class="mt-4 text-sm font-semibold text-blue-400 hover:underline motion-safe:group-data-[play=true]:animate-rise [animation-delay:820ms]">Book another class</button>
+    </div>
+  </section>
+
+  <script>
+    const $ = s => document.querySelector(s);
+    const card = $('#card');
+
+    // Sample bookings: day = days from today
+    const bookings = [
+      { cls: 'Reformer Pilates', coach: 'Noor Haddad', day: 5, from: '07:30', to: '08:20', where: 'Studio 2, Harbour Street', cred: '1 used, 4 left', ref: 'BF-20418' },
+      { cls: 'Yin Yoga',         coach: 'Ana Lim',     day: 6, from: '18:00', to: '19:00', where: 'Studio 1, Harbour Street', cred: '1 used, 3 left', ref: 'BF-20431' },
+    ];
+    let current = 0;
+
+    const dateOf = b => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + b.day); return d; };
+    const whenText = b => {
+      const d = dateOf(b), p = o => d.toLocaleDateString('en-US', o);
+      return `${p({ weekday: 'short' })} ${d.getDate()} ${p({ month: 'short' })}, ${b.from} – ${b.to}`;
+    };
+
+    function play() {                     // restart every animation
+      card.dataset.play = 'false';
+      void card.offsetWidth;
+      card.dataset.play = 'true';
+    }
+
+    function render() {
+      const b = bookings[current];
+      const rows = [['Class', b.cls], ['Coach', b.coach], ['When', whenText(b)], ['Where', b.where], ['Credits', b.cred], ['Reference', b.ref]];
+      $('#summary').innerHTML = rows.map(([k, v], i) => `
+        <div class="flex items-center justify-between gap-4 border-b border-white/10 py-3 last:border-b-0 motion-safe:group-data-[play=true]:animate-rise" style="animation-delay:${420 + i * 50}ms">
+          <dt class="text-sm text-neutral-400">${k}</dt>
+          <dd class="text-right text-sm font-semibold text-white ${k === 'Reference' ? 'font-mono text-[13px]' : ''}">${v}</dd>
+        </div>`).join('');
+      $('#cal').dataset.added = 'false';
+      $('#cal span').textContent = 'Add to calendar';
+      play();
+    }
+
+    // Add to calendar: downloads a real .ics file
+    $('#cal').addEventListener('click', () => {
+      const b = bookings[current], d = dateOf(b);
+      const stamp = t => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}T${t.replace(':', '')}00`;
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Bayside Fitness//EN', 'BEGIN:VEVENT',
+        `UID:${b.ref}@bayside.example`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`,
+        `DTSTART:${stamp(b.from)}`, `DTEND:${stamp(b.to)}`, `SUMMARY:${b.cls} with ${b.coach}`, `LOCATION:${b.where}`,
+        'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: `${b.ref}.ics` });
+      a.click(); URL.revokeObjectURL(a.href);
+      $('#cal').dataset.added = 'true';
+      $('#cal span').textContent = 'Added to calendar';
+    });
+
+    // Invite a friend: share sheet if the browser has one, otherwise copy the message
+    $('#invite').addEventListener('click', async () => {
+      const b = bookings[current], text = `I booked ${b.cls} on ${whenText(b)}. Come along!`;
+      const label = $('#invite span');
+      try {
+        if (navigator.share) await navigator.share({ text });
+        else { await navigator.clipboard.writeText(text); label.textContent = 'Copied to clipboard'; setTimeout(() => label.textContent = 'Invite a friend', 2000); }
+      } catch { /* share cancelled */ }
+    });
+
+    // Book another class: swap in the next booking and replay the animation
+    $('#again').addEventListener('click', () => { current = 1 - current; render(); });
+
+    render();
+  </script>
+</body>
+</html>
