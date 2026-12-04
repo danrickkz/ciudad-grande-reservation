@@ -130,7 +130,7 @@ h2 em{font-style:normal;color:#E0A07D}
   </svg>
 
   <nav class="rise" style="--d:0">
-    <a href="#" class="logo"><img src="<?= url('/assets/logo/ciudad-logo.png') ?>" alt="" width="40" height="38" /><span class="logo-full">Ciudad Grande Executive Village, Pasig</span><span class="logo-short">Ciudad Grande</span></a>
+    <a href="#" class="logo"><img src="<?= url('/assets/logo/ciudad-logo.png') ?>" alt="" width="40" height="38" /><span class="logo-full">Ciudad Grande Executive Village</span><span class="logo-short">Ciudad Grande</span></a>
     <a href="<?= url('/admin/login') ?>" class="pill-link">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
       Settings
@@ -185,7 +185,7 @@ h2 em{font-style:normal;color:#E0A07D}
   </div>
 
   <footer class="foot">
-    <span><img src="<?= url('/assets/logo/ciudad-logo.png') ?>" alt="" width="28" height="27" />Ciudad Grande Executive Village, Pasig</span>
+    <span><img src="<?= url('/assets/logo/ciudad-logo.png') ?>" alt="" width="28" height="27" />Ciudad Grande Executive Village</span>
     <span>© <?= date('Y') ?></span>
   </footer>
 </main>
