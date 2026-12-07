@@ -97,15 +97,19 @@ if ($errors) $flash = ['ok' => false, 'text' => ($editing ? "Changes not saved.\
 
 $title = 'Users';
 require __DIR__ . '/_head.php';
-$input = 'h-10 w-full rounded-xl border border-white/10 bg-white/5 px-3 text-sm text-white placeholder:text-neutral-500 focus-visible:outline-2 focus-visible:outline-blue-400 aria-invalid:border-red-400';
-$toggle = fn(int $id, string $action, bool $on, string $label, bool $self) => '
-  <form method="post" action="' . url('/admin/users') . '"' . ($action === 'toggle_active' && $on ? ' data-confirm="They will be signed out and can\'t sign in until enabled again." data-confirm-title="Disable this user?" data-confirm-label="Disable"' : '') . '>
-    <input type="hidden" name="csrf" value="' . e(csrf_token()) . '"><input type="hidden" name="action" value="' . $action . '"><input type="hidden" name="id" value="' . $id . '">
-    <button type="submit" role="switch" aria-checked="' . ($on ? 'true' : 'false') . '" aria-label="' . e($label) . '"' . ($self ? ' disabled title="You can\'t change your own access"' : '') . '
-      class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ' . ($on ? 'bg-blue-600' : 'bg-white/15') . ' disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">
-      <span class="inline-block size-5 rounded-full bg-[#f7f5ef] shadow transition-transform ' . ($on ? 'translate-x-5.5' : 'translate-x-0.5') . '"></span>
-    </button>
-  </form>';
+// ui-input error state for a field
+$err = fn(string $k) => isset($errors[$k]) ? ' status="error" message="' . e($errors[$k]) . '"' : '';
+$columns = [
+    ['key' => 'name', 'label' => 'Name', 'type' => 'slot'],
+    ['key' => 'email', 'label' => 'Email'],
+    ['key' => 'login', 'label' => 'Last sign-in', 'muted' => true],
+    ['key' => 'active', 'label' => 'Active', 'type' => 'slot'],
+    ['key' => 'role', 'label' => 'Role', 'type' => 'slot'],
+    ['key' => 'edit', 'label' => 'Edit', 'type' => 'slot', 'align' => 'end'],
+];
+$tableRows = array_map(fn($u) => ['id' => (int)$u['id'], 'email' => $u['email'],
+    'login' => $u['last_login_at'] ? date('M j, Y g:i A', strtotime($u['last_login_at'])) : 'Never'], $users);
+$hidden = fn(string $action, int $id) => '<input type="hidden" name="csrf" value="' . e(csrf_token()) . '"><input type="hidden" name="action" value="' . $action . '"><input type="hidden" name="id" value="' . $id . '">';
 ?>
   <main class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-7">
     <div>
@@ -113,70 +117,64 @@ $toggle = fn(int $id, string $action, bool $on, string $label, bool $self) => '
       <p class="mt-2 max-w-2xl text-neutral-400">Who can sign in to the admin. <strong class="text-neutral-200">Admins</strong> can do everything, including Users, Rates and reading the Audit page. <strong class="text-neutral-200">Staff</strong> can do the daily work: approvals, schedule, reservations, payments and reports. <strong class="text-neutral-200">Auditors</strong> work from the Audit page: they check approved and paid reservations, mark them verified or flagged, and can edit a reservation's details and status (every edit is logged with a reason). Admins can edit reservations too. Disabled users can't sign in, and anyone signed in is signed out at once.</p>
     </div>
 
-    <section class="overflow-hidden rounded-2xl border border-white/10 bg-[#262626]" aria-label="Users">
-      <div class="overflow-x-auto">
-        <table class="w-full min-w-[48rem] text-left text-sm">
-          <thead class="border-b border-white/10 text-xs font-semibold text-neutral-400">
-            <tr><th class="px-5 py-3">Name</th><th class="px-3 py-3">Email</th><th class="px-3 py-3">Last sign-in</th><th class="px-3 py-3">Active</th><th class="px-3 py-3">Role</th><th class="px-5 py-3"><span class="sr-only">Edit</span></th></tr>
-          </thead>
-          <tbody class="divide-y divide-white/10">
-            <?php foreach ($users as $u): $self = (int)$u['id'] === $admin['id']; ?>
-            <tr class="<?= $u['is_active'] ? '' : 'opacity-60' ?>">
-              <th scope="row" class="px-5 py-3 font-semibold text-white"><?= e($u['full_name']) ?><?= $self ? ' <span class="ml-1 rounded-full bg-white/10 px-2 py-0.5 text-xs font-medium text-neutral-400">You</span>' : '' ?></th>
-              <td class="px-3 py-3 text-neutral-300"><?= e($u['email']) ?></td>
-              <td class="px-3 py-3 text-neutral-400"><?= $u['last_login_at'] ? e(date('M j, Y g:i A', strtotime($u['last_login_at']))) : 'Never' ?></td>
-              <td class="px-3 py-3"><?= $toggle((int)$u['id'], 'toggle_active', (bool)$u['is_active'], 'Active: ' . $u['full_name'], $self) ?></td>
-              <td class="px-3 py-3">
-                <form method="post" action="<?= url('/admin/users') ?>">
-                  <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="action" value="set_role"><input type="hidden" name="id" value="<?= (int)$u['id'] ?>">
-                  <select name="role" aria-label="Role: <?= e($u['full_name']) ?>" onchange="this.form.requestSubmit()" <?= $self ? 'disabled title="You can\'t change your own access"' : '' ?>
-                    class="h-8 rounded-lg border border-white/10 bg-white/5 px-2 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-blue-400">
-                    <?php foreach (ROLES as $key => $label): ?><option value="<?= $key ?>" <?= ($u['role'] ?? 'staff') === $key ? 'selected' : '' ?>><?= $label ?></option><?php endforeach ?>
-                  </select>
-                  <noscript><button class="ml-1 text-xs font-semibold text-blue-300 underline">Save</button></noscript>
-                </form>
-              </td>
-              <td class="px-5 py-3 text-right"><a href="<?= url('/admin/users') ?>?edit=<?= (int)$u['id'] ?>#user-form" aria-label="Edit <?= e($u['full_name']) ?>" class="rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-neutral-200 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-blue-400">Edit</a></td>
-            </tr>
-            <?php endforeach ?>
-          </tbody>
-        </table>
-      </div>
-    </section>
+    <ui-table label="Users" responsive columns="<?= e(json_encode($columns)) ?>" rows="<?= e(json_encode($tableRows)) ?>">
+      <?php foreach ($users as $u): $id = (int)$u['id']; $self = $id === $admin['id']; $lock = $self ? ' disabled title="You can\'t change your own access"' : ''; ?>
+      <span slot="<?= $id ?>.name" class="flex items-center gap-2 font-semibold <?= $u['is_active'] ? '' : 'opacity-60' ?>">
+        <ui-avatar size="sm" name="<?= e($u['full_name']) ?>"></ui-avatar><?= e($u['full_name']) ?><?= $self ? ' <ui-badge pill>You</ui-badge>' : '' ?>
+      </span>
+      <form slot="<?= $id ?>.active" method="post" action="<?= url('/admin/users') ?>"<?= $u['is_active'] ? ' data-confirm="They will be signed out and can\'t sign in until enabled again." data-confirm-title="Disable this user?" data-confirm-label="Disable"' : '' ?>>
+        <?= $hidden('toggle_active', $id) ?>
+        <ui-switch data-submit <?= $u['is_active'] ? 'checked' : '' ?> label="<?= $u['is_active'] ? 'Active' : 'Disabled' ?>"<?= $lock ?>></ui-switch>
+      </form>
+      <form slot="<?= $id ?>.role" method="post" action="<?= url('/admin/users') ?>">
+        <?= $hidden('set_role', $id) ?>
+        <ui-select data-submit class="row-role" name="role" label="Role"<?= $lock ?>>
+          <?php foreach (ROLES as $key => $label): ?><option value="<?= $key ?>" <?= ($u['role'] ?? 'staff') === $key ? 'selected' : '' ?>><?= $label ?></option><?php endforeach ?>
+        </ui-select>
+      </form>
+      <a slot="<?= $id ?>.edit" href="<?= url('/admin/users') ?>?edit=<?= $id ?>#user-form" aria-label="Edit <?= e($u['full_name']) ?>" class="inline-flex h-8 items-center rounded-lg border border-[var(--ui-border)] px-3 text-xs font-semibold text-[var(--ui-text)] hover:bg-[var(--off)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-primary)]">Edit</a>
+      <?php endforeach ?>
+    </ui-table>
 
-    <form id="user-form" method="post" action="<?= url('/admin/users') ?>" class="scroll-mt-6 space-y-4 rounded-2xl border border-white/10 bg-[#262626] p-5 sm:p-6" novalidate>
-      <h2 class="text-lg font-semibold text-white"><?= $editing ? 'Edit ' . e($editing['full_name']) : 'Add user' ?></h2>
-      <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
-      <input type="hidden" name="action" value="<?= $editing ? 'edit' : 'add' ?>">
-      <?php if ($editing): ?><input type="hidden" name="id" value="<?= (int)$editing['id'] ?>"><?php endif ?>
-      <div class="grid gap-4 sm:grid-cols-3">
-        <label class="flex flex-col gap-1 text-xs font-medium text-neutral-400">Full name
-          <input name="full_name" value="<?= e($old['full_name']) ?>" maxlength="150" required autocomplete="off" <?= $editing ? 'autofocus' : '' ?> class="<?= $input ?>" <?= isset($errors['full_name']) ? 'aria-invalid="true"' : '' ?>>
-        </label>
-        <label class="flex flex-col gap-1 text-xs font-medium text-neutral-400">Email
-          <input type="email" name="email" value="<?= e($old['email']) ?>" maxlength="254" required autocomplete="off" class="<?= $input ?>" <?= isset($errors['email']) ? 'aria-invalid="true"' : '' ?>>
-        </label>
-        <label class="flex flex-col gap-1 text-xs font-medium text-neutral-400"><?= $editing ? 'New password (leave blank to keep)' : 'Password (12+ characters)' ?>
-          <input type="password" name="password" minlength="12" maxlength="72" <?= $editing ? '' : 'required' ?> autocomplete="new-password" class="<?= $input ?>" <?= isset($errors['password']) ? 'aria-invalid="true"' : '' ?>>
-        </label>
-      </div>
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <?php if ($editing): ?>
-        <a href="<?= url('/admin/users') ?>" class="text-sm font-semibold text-neutral-300 underline underline-offset-4 hover:text-white">Cancel</a>
-        <?php else: ?>
-        <label class="flex items-center gap-2 text-sm text-neutral-300">Role
-          <select name="role" class="h-10 rounded-xl border border-white/10 bg-white/5 px-3 text-sm text-white focus-visible:outline-2 focus-visible:outline-blue-400">
+    <ui-card id="user-form" class="block scroll-mt-24">
+      <span slot="heading"><?= $editing ? 'Edit ' . e($editing['full_name']) : 'Add user' ?></span>
+      <form method="post" action="<?= url('/admin/users') ?>" class="space-y-4" novalidate>
+        <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+        <input type="hidden" name="action" value="<?= $editing ? 'edit' : 'add' ?>">
+        <?php if ($editing): ?><input type="hidden" name="id" value="<?= (int)$editing['id'] ?>"><?php endif ?>
+        <div class="grid gap-4 sm:grid-cols-3">
+          <ui-input name="full_name" label="Full name" value="<?= e($old['full_name']) ?>" maxlength="150" required autocomplete="off" <?= $editing ? 'autofocus' : '' ?><?= $err('full_name') ?>></ui-input>
+          <ui-input type="email" name="email" label="Email" value="<?= e($old['email']) ?>" maxlength="254" required autocomplete="off"<?= $err('email') ?>></ui-input>
+          <ui-input type="password" name="password" label="<?= $editing ? 'New password' : 'Password' ?>" description="<?= $editing ? 'Leave blank to keep' : '12+ characters' ?>" maxlength="72" <?= $editing ? '' : 'required' ?> autocomplete="new-password" revealable<?= $err('password') ?>></ui-input>
+        </div>
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <?php if ($editing): ?>
+          <a href="<?= url('/admin/users') ?>" class="text-sm font-semibold text-[var(--ui-text)] underline underline-offset-4">Cancel</a>
+          <?php else: ?>
+          <ui-select name="role" label="Role">
             <?php foreach (['staff' => 'Staff', 'admin' => 'Admin (manages users and rates)', 'auditor' => 'Auditor (Audit page, edits reservations)'] as $key => $label): ?>
             <option value="<?= $key ?>" <?= $old['role'] === $key ? 'selected' : '' ?>><?= $label ?></option>
             <?php endforeach ?>
-          </select>
-        </label>
-        <?php endif ?>
-        <button type="submit" class="h-10 rounded-xl bg-linear-to-br from-blue-600 to-blue-400 px-5 text-sm font-semibold active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"><?= $editing ? 'Save changes' : 'Add user' ?></button>
-      </div>
-    </form>
+          </ui-select>
+          <?php endif ?>
+          <ui-button type="submit"><?= $editing ? 'Save changes' : 'Add user' ?></ui-button>
+        </div>
+      </form>
+    </ui-card>
   </main>
 
+  <style>.row-role::part(label){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} /* label kept for screen readers */</style>
+  <script>
+    // Active switch and role select save at once. The switch flips back until the page reloads with the saved state,
+    // so cancelling the "Disable this user?" question leaves it as it was.
+    document.addEventListener('change', async e => {
+      const el = e.target.closest?.('[data-submit]');
+      if (!el) return;
+      if (el.localName === 'ui-switch') el.checked = !el.checked;
+      await el.updateComplete; // ui-* elements write their form value after rendering
+      el.closest('form').requestSubmit();
+    });
+  </script>
   <?php require __DIR__ . '/_menu.php'; ?>
 </body>
 </html>

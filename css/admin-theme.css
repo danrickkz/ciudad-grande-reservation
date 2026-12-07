@@ -1,0 +1,18 @@
+/* Admin pages: theme of the component library (assets/vendor/ui/ui.js, built by _private/tools/build-ui.sh).
+   The library reads these --ui-* variables; values follow color-scheme.css (sage, off white, terracotta). */
+:root {
+  --off: #F7F5EF; --pale: #EEF1E9; --light: #DCE4D5; --sand: #E9E3D6; --forest: #26372A;
+  --ui-primary: #C47A55;
+  --ui-primary-hover: #A85F40;
+  --ui-border: var(--sand);
+  --ui-surface: #fff;
+  --ui-text: var(--forest);
+  --ui-muted: #806A59;
+  --ui-success: #4E7A55;
+  --ui-warning: #A66A1F;
+  --ui-danger: #B4443C;
+  --ui-info: #3F6E8C;
+  --ui-radius: .75rem;
+}
+/* ui-* tags stay hidden until ui.js has defined them */
+:not(:defined) { visibility: hidden; }

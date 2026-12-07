@@ -80,7 +80,7 @@ require __DIR__ . '/_head.php';
       <?php if ($tab === 'failed' && $failedCount): ?>
       <form method="post" action="<?= $self ?>" data-confirm-title="Retry all failed emails?" data-confirm="Sends up to <?= RETRY_BATCH ?> at a time, oldest first. Payment emails get a fresh deadline." data-confirm-label="Retry all">
         <?= $hidden('retry_all') ?>
-        <button class="h-10 rounded-xl bg-linear-to-br from-blue-600 to-blue-400 px-5 text-sm font-semibold shadow-lg shadow-blue-600/25 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">Retry all (<?= $failedCount ?>)</button>
+        <ui-button type="submit">Retry all (<?= $failedCount ?>)</ui-button>
       </form>
       <?php endif ?>
     </div>
@@ -88,58 +88,53 @@ require __DIR__ . '/_head.php';
     <nav class="flex gap-2" aria-label="Email status">
       <?php foreach (['failed' => "Failed ($failedCount)", 'done' => 'Sent or skipped'] as $key => $label): $on = $key === $tab; ?>
       <a href="<?= $self . ($key === 'done' ? '?show=done' : '') ?>" <?= $on ? 'aria-current="page"' : '' ?>
-         class="inline-flex h-9 items-center rounded-full border px-4 text-sm font-semibold <?= $on ? 'border-transparent bg-linear-to-br from-blue-600 to-blue-400' : 'border-white/10 text-neutral-300 hover:bg-white/5' ?>"><?= e($label) ?></a>
+         class="inline-flex h-9 items-center rounded-full border px-4 text-sm font-semibold <?= $on ? 'border-transparent bg-linear-to-br from-blue-600 to-blue-400' : 'border-white/10 bg-[#262626] text-neutral-300 hover:bg-white/5' ?> focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"><?= e($label) ?></a>
       <?php endforeach ?>
     </nav>
 
-    <section class="overflow-hidden rounded-2xl border border-white/10 bg-[#262626]" aria-label="Emails">
-      <div class="overflow-x-auto">
-        <table class="w-full min-w-[56rem] text-left text-sm">
-          <thead class="text-xs text-neutral-500">
-            <tr><th class="px-5 py-3 font-medium">First failed</th><th class="px-3 py-3 font-medium">Email</th><th class="px-3 py-3 font-medium">To</th>
-              <th class="px-3 py-3 font-medium">Reservation</th><th class="px-3 py-3 font-medium"><?= $tab === 'failed' ? 'Error' : 'Result' ?></th><th class="px-3 py-3 text-right font-medium">Tries</th>
-              <th class="px-5 py-3 text-right font-medium"><span class="sr-only">Actions</span></th></tr>
-          </thead>
-          <tbody class="divide-y divide-white/5">
-            <?php foreach ($rows as $m): ?>
-            <tr class="align-top hover:bg-white/[.03]">
-              <td class="whitespace-nowrap px-5 py-3 text-neutral-300"><?= $when($m['created_at']) ?></td>
-              <td class="px-3 py-3 font-semibold text-white"><?= e(KIND_LABELS[$m['kind']] ?? $m['kind']) ?></td>
-              <td class="px-3 py-3"><span class="block text-neutral-200"><?= e((string)$m['to_name']) ?></span><span class="text-xs text-neutral-500"><?= e($m['to_email']) ?></span></td>
-              <td class="px-3 py-3 font-mono text-[13px]"><?php if ($m['reference']): ?><a href="<?= url('/admin/reservations/view') . '?id=' . (int)$m['reservation_id'] ?>" class="text-neutral-400 hover:text-blue-300 hover:underline"><?= e($m['reference']) ?></a><?php else: ?>—<?php endif ?></td>
-              <td class="max-w-80 px-3 py-3 text-xs leading-5">
-                <?php if ($tab === 'failed'): ?>
-                <span class="text-red-300"><?= e((string)$m['error']) ?></span><span class="block text-neutral-500">Last try <?= $when($m['last_attempt_at']) ?></span>
-                <?php else: ?>
-                <span class="rounded-full px-2 py-0.5 font-semibold <?= $m['status'] === 'sent' ? 'bg-green-500/15 text-green-400' : 'bg-white/10 text-neutral-400' ?>"><?= $m['status'] === 'sent' ? 'Sent' : 'Skipped' ?></span>
-                <span class="mt-1 block text-neutral-400"><?= $when($m['resolved_at']) ?><?= $m['resolved_by_name'] ? ' · ' . e($m['resolved_by_name']) : ($m['status'] === 'sent' ? ' · sent again by the site' : '') ?></span>
-                <?php if ($m['note']): ?><span class="block text-neutral-300"><?= e($m['note']) ?></span><?php endif ?>
-                <?php endif ?>
-              </td>
-              <td class="px-3 py-3 text-right tabular-nums text-neutral-300"><?= (int)$m['attempts'] ?></td>
-              <td class="px-5 py-3">
-                <?php if ($tab === 'failed'): ?>
-                <div class="flex justify-end gap-1.5">
-                  <form method="post" action="<?= $self ?>" data-confirm-title="Dismiss this email?" data-confirm="It will not be sent or retried. Contact the guest another way if needed." data-confirm-label="Dismiss">
-                    <?= $hidden('dismiss', (int)$m['id']) ?>
-                    <button class="h-8 rounded-lg border border-white/10 px-3 text-xs font-semibold text-neutral-300 hover:bg-white/5 active:scale-95">Dismiss</button>
-                  </form>
-                  <form method="post" action="<?= $self ?>">
-                    <?= $hidden('retry', (int)$m['id']) ?>
-                    <button class="h-8 rounded-lg bg-blue-500/15 px-3 text-xs font-semibold text-blue-300 hover:bg-blue-500/25 active:scale-95">Retry</button>
-                  </form>
-                </div>
-                <?php endif ?>
-              </td>
-            </tr>
-            <?php endforeach ?>
-            <?php if (!$rows): ?>
-            <tr><td colspan="7" class="px-5 py-10 text-center text-neutral-500"><?= $tab === 'failed' ? 'No failed emails. Everything was sent.' : 'Nothing here yet.' ?></td></tr>
-            <?php endif ?>
-          </tbody>
-        </table>
+    <?php
+    $columns = [
+        ['key' => 'created', 'label' => 'First failed', 'muted' => true],
+        ['key' => 'kind', 'label' => 'Email'],
+        ['key' => 'to', 'label' => 'To', 'sub' => 'email'],
+        ['key' => 'reference', 'label' => 'Reservation', 'type' => 'link', 'href' => 'view'],
+        ['key' => 'result', 'label' => $tab === 'failed' ? 'Error' : 'Result', 'type' => 'slot'],
+        ['key' => 'tries', 'label' => 'Tries', 'type' => 'number'],
+        ...($tab === 'failed' ? [['key' => 'actions', 'label' => 'Actions', 'type' => 'slot', 'align' => 'end']] : []),
+    ];
+    $tableRows = array_map(fn($m) => [
+        'id' => (int)$m['id'], 'created' => $m['created_at'] ? date('M j, g:i A', strtotime($m['created_at'])) : '—',
+        'kind' => KIND_LABELS[$m['kind']] ?? $m['kind'], 'to' => (string)$m['to_name'], 'email' => $m['to_email'],
+        'reference' => $m['reference'] ?? '—', 'view' => $m['reference'] ? url('/admin/reservations/view') . '?id=' . (int)$m['reservation_id'] : null,
+        'tries' => (int)$m['attempts'],
+    ], $rows);
+    ?>
+    <ui-table label="Emails" responsive columns="<?= e(json_encode($columns)) ?>" rows="<?= e(json_encode($tableRows)) ?>">
+      <span slot="empty"><?= $tab === 'failed' ? 'No failed emails. Everything was sent.' : 'Nothing here yet.' ?></span>
+      <?php foreach ($rows as $m): $id = (int)$m['id']; ?>
+      <span slot="<?= $id ?>.result" class="block max-w-80 text-xs leading-5">
+        <?php if ($tab === 'failed'): ?>
+        <span class="text-[var(--ui-danger)]"><?= e((string)$m['error']) ?></span><span class="block text-[var(--ui-muted)]">Last try <?= $when($m['last_attempt_at']) ?></span>
+        <?php else: ?>
+        <ui-badge tone="<?= $m['status'] === 'sent' ? 'success' : 'neutral' ?>" pill><?= $m['status'] === 'sent' ? 'Sent' : 'Skipped' ?></ui-badge>
+        <span class="mt-1 block text-[var(--ui-muted)]"><?= $when($m['resolved_at']) ?><?= $m['resolved_by_name'] ? ' · ' . e($m['resolved_by_name']) : ($m['status'] === 'sent' ? ' · sent again by the site' : '') ?></span>
+        <?php if ($m['note']): ?><span class="block"><?= e($m['note']) ?></span><?php endif ?>
+        <?php endif ?>
+      </span>
+      <?php if ($tab === 'failed'): ?>
+      <div slot="<?= $id ?>.actions" class="flex flex-wrap justify-end gap-1.5">
+        <form method="post" action="<?= $self ?>" data-confirm-title="Dismiss this email?" data-confirm="It will not be sent or retried. Contact the guest another way if needed." data-confirm-label="Dismiss">
+          <?= $hidden('dismiss', $id) ?>
+          <ui-button type="submit" size="sm" variant="secondary" outline>Dismiss</ui-button>
+        </form>
+        <form method="post" action="<?= $self ?>">
+          <?= $hidden('retry', $id) ?>
+          <ui-button type="submit" size="sm">Retry</ui-button>
+        </form>
       </div>
-    </section>
+      <?php endif ?>
+      <?php endforeach ?>
+    </ui-table>
   </main>
 
   <?php require __DIR__ . '/_menu.php'; ?>

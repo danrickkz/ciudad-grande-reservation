@@ -225,122 +225,120 @@ $rates = load_rates($conn);
 $bookedOn = date('Y-m-d', strtotime($r['created_at']));
 $title = 'Edit ' . $r['reference'];
 require __DIR__ . '/_head.php';
-$field = 'h-10 w-full rounded-xl border border-white/10 bg-white/5 px-3 text-sm text-white focus-visible:outline-2 focus-visible:outline-blue-400';
-$label = 'flex flex-col gap-1 text-xs font-medium text-neutral-400';
-$err = fn(string $k) => isset($errors[$k]) ? '<span class="text-xs font-normal text-red-300">' . e($errors[$k]) . '</span>' : '';
+// Error state of a ui-input / ui-select: status and message attributes
+$err = fn(string $k) => isset($errors[$k]) ? ' status="error" message="' . e($errors[$k]) . '"' : '';
 $sel = fn(string $a, string $b) => $a === $b ? 'selected' : '';
 ?>
   <main class="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-7">
-    <a href="<?= $viewUrl ?>" class="text-sm font-semibold text-blue-300 hover:underline">← Back to <?= e($r['reference']) ?></a>
+    <ui-breadcrumbs>
+      <ui-breadcrumb-item href="<?= url('/admin/reservations/all') ?>">All reservations</ui-breadcrumb-item>
+      <ui-breadcrumb-item href="<?= $viewUrl ?>"><?= e($r['reference']) ?></ui-breadcrumb-item>
+      <ui-breadcrumb-item>Edit</ui-breadcrumb-item>
+    </ui-breadcrumbs>
     <div>
       <h1 class="text-3xl font-semibold tracking-tight text-white">Edit reservation</h1>
       <p class="mt-2 text-neutral-400"><span class="font-mono"><?= e($r['reference']) ?></span> · booked <?= e(date('M j, Y g:i A', strtotime($r['created_at']))) ?>.
         Saving clears its audit, and the change and your reason are kept in the edit history.</p>
     </div>
-    <?php if (isset($errors['form'])): ?><p class="rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200" role="alert"><?= e($errors['form']) ?></p><?php endif ?>
+    <?php if (isset($errors['form'])): ?><p class="rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-300" role="alert"><?= e($errors['form']) ?></p><?php endif ?>
 
     <form method="post" action="<?= url('/admin/reservations/edit') ?>" enctype="multipart/form-data" class="space-y-6" novalidate>
       <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="id" value="<?= $id ?>">
 
-      <fieldset class="grid gap-4 rounded-2xl border border-white/10 bg-[#262626] p-5 sm:grid-cols-2 sm:p-6">
-        <legend class="px-1 font-semibold text-white">Status</legend>
-        <label class="<?= $label ?>">Status <?= $err('status') ?>
-          <select name="status" id="status" class="<?= $field ?>"><?php foreach (EDIT_STATUSES as $k => $t): ?><option value="<?= $k ?>" <?= $sel($v['status'], $k) ?>><?= e($t) ?></option><?php endforeach ?></select>
-        </label>
-        <p class="self-end text-xs leading-5 text-neutral-500">Late or cancelled can be set back to Approved or Paid if the time is still free. Approved and unpaid gets a fresh pay-by time if the old one has passed.</p>
-        <label class="<?= $label ?> sm:col-span-2" data-cancelled>Reason for cancelling <span class="font-normal text-neutral-500">(required, shown to the guest in the cancellation email)</span> <?= $err('cancel_reason') ?>
-          <input name="cancel_reason" maxlength="255" value="<?= e($v['cancel_reason']) ?>" class="<?= $field ?>">
-        </label>
-      </fieldset>
-
-      <fieldset class="grid gap-4 rounded-2xl border border-white/10 bg-[#262626] p-5 sm:grid-cols-2 sm:p-6">
-        <legend class="px-1 font-semibold text-white">Guest</legend>
-        <label class="<?= $label ?>">Full name <?= $err('full_name') ?><input name="full_name" maxlength="150" value="<?= e($v['full_name']) ?>" class="<?= $field ?>"></label>
-        <label class="<?= $label ?>">Email <?= $err('email') ?><input type="email" name="email" maxlength="254" value="<?= e($v['email']) ?>" class="<?= $field ?>"></label>
-        <label class="<?= $label ?>">Contact no. <?= $err('contact_no') ?><input name="contact_no" maxlength="16" value="<?= e($v['contact_no']) ?>" class="<?= $field ?>"></label>
-        <label class="<?= $label ?>">Resident status <?= $err('resident_status') ?>
-          <select name="resident_status" class="<?= $field ?>"><option value="homeowner" <?= $sel($v['resident_status'], 'homeowner') ?>>Homeowner (HOA)</option><option value="non_member" <?= $sel($v['resident_status'], 'non_member') ?>>Non-member (guest)</option></select>
-        </label>
-        <label class="<?= $label ?> sm:col-span-2">Address <?= $err('address') ?><input name="address" maxlength="255" value="<?= e($v['address']) ?>" class="<?= $field ?>"></label>
-      </fieldset>
-
-      <fieldset class="grid gap-4 rounded-2xl border border-white/10 bg-[#262626] p-5 sm:grid-cols-2 sm:p-6">
-        <legend class="px-1 font-semibold text-white">Booking</legend>
-        <label class="<?= $label ?>">Amenity <?= $err('amenity') ?>
-          <select name="amenity" id="amenity" class="<?= $field ?>"><?php foreach (AMENITY_LABELS as $k => $t): ?><option value="<?= $k ?>" <?= $sel($v['amenity'], $k) ?>><?= e($t) ?></option><?php endforeach ?></select>
-        </label>
-        <label class="<?= $label ?>">Date <?= $err('reservation_date') ?><input type="date" name="reservation_date" id="date" value="<?= e($v['reservation_date']) ?>" class="<?= $field ?>"></label>
-        <label class="<?= $label ?>">Start <?= $err('start') ?>
-          <select name="start" id="start" class="<?= $field ?>"><?php for ($h = FIRST_START; $h <= LAST_START; $h++): ?><option value="<?= $h ?>" <?= $v['start'] === $h ? 'selected' : '' ?>><?= e($hourText($h)) ?></option><?php endfor ?></select>
-        </label>
-        <label class="<?= $label ?>">Hours <?= $err('hours') ?>
-          <select name="hours" id="hours" class="<?= $field ?>"><?php for ($h = 1; $h <= CLOSE_HOUR - FIRST_START; $h++): ?><option value="<?= $h ?>" <?= $v['hours'] === $h ? 'selected' : '' ?>><?= $h ?> hour<?= $h > 1 ? 's' : '' ?></option><?php endfor ?></select>
-        </label>
-        <label class="<?= $label ?>" data-basketball>Purpose (basketball court) <?= $err('purpose') ?>
-          <select name="purpose" class="<?= $field ?>"><option value="">—</option><?php foreach (EDIT_PURPOSES as $p): ?><option <?= $sel($v['purpose'], $p) ?>><?= e($p) ?></option><?php endforeach ?></select>
-        </label>
-        <label class="<?= $label ?>" data-basketball>If Others, what for <?= $err('purpose_other') ?><input name="purpose_other" maxlength="120" value="<?= e($v['purpose_other']) ?>" class="<?= $field ?>"></label>
-      </fieldset>
-
-      <fieldset class="grid gap-4 rounded-2xl border border-white/10 bg-[#262626] p-5 sm:grid-cols-3 sm:p-6">
-        <legend class="px-1 font-semibold text-white">Amount</legend>
-        <label class="<?= $label ?>">Court rate (₱) <?= $err('court') ?><input name="court" id="court" inputmode="decimal" value="<?= e($v['court']) ?>" class="<?= $field ?>"></label>
-        <label class="<?= $label ?>">Reservation fee (₱) <?= $err('fee') ?><input name="fee" id="fee" inputmode="decimal" value="<?= e($v['fee']) ?>" class="<?= $field ?>"></label>
-        <div class="flex flex-col justify-end gap-1 text-xs text-neutral-400">Total <span id="total" class="flex h-10 items-center text-lg font-semibold text-white"></span></div>
-        <div class="flex flex-wrap items-center gap-3 sm:col-span-3">
-          <button type="button" id="recalc" class="h-9 rounded-lg border border-white/10 px-3 text-xs font-semibold text-neutral-300 hover:bg-white/5">Use current rates</button>
-          <span id="recalc-note" class="text-xs text-neutral-500">Fills the amounts from Rates for the amenity, time, hours and resident status above. The fee is only for advance bookings (date after <?= e(date('M j', strtotime($bookedOn))) ?>, the day it was booked).</span>
+      <ui-card>
+        <span slot="heading">Status</span>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <ui-select name="status" id="status" label="Status"<?= $err('status') ?>><?php foreach (EDIT_STATUSES as $k => $t): ?><option value="<?= $k ?>" <?= $sel($v['status'], $k) ?>><?= e($t) ?></option><?php endforeach ?></ui-select>
+          <p class="self-end text-xs leading-5 text-[var(--ui-muted)]">Late or cancelled can be set back to Approved or Paid if the time is still free. Approved and unpaid gets a fresh pay-by time if the old one has passed.</p>
+          <ui-input class="sm:col-span-2" data-cancelled name="cancel_reason" label="Reason for cancelling" description="Required, shown to the guest in the cancellation email" maxlength="255" value="<?= e($v['cancel_reason']) ?>"<?= $err('cancel_reason') ?>></ui-input>
         </div>
-      </fieldset>
+      </ui-card>
 
-      <fieldset class="grid gap-4 rounded-2xl border border-white/10 bg-[#262626] p-5 sm:grid-cols-2 sm:p-6">
-        <legend class="px-1 font-semibold text-white">Payment</legend>
-        <label class="<?= $label ?>">Pay by <?= $err('payment_due_at') ?><input type="datetime-local" name="payment_due_at" value="<?= e($v['payment_due_at']) ?>" class="<?= $field ?>"></label>
-        <label class="<?= $label ?>">Paid on <span class="font-normal text-neutral-500">(only kept when status is Paid; empty = now)</span> <?= $err('paid_at') ?><input type="datetime-local" name="paid_at" value="<?= e($v['paid_at']) ?>" class="<?= $field ?>"></label>
-        <label class="<?= $label ?>">Payment method <?= $err('payment_method') ?>
-          <select name="payment_method" class="<?= $field ?>"><option value="">—</option><?php foreach (PAYMENT_METHOD_LABELS as $k => $t): ?><option value="<?= $k ?>" <?= $sel($v['payment_method'], $k) ?>><?= e($t) ?></option><?php endforeach ?></select>
-        </label>
-        <label class="<?= $label ?>">Account name <?= $err('payment_account_name') ?><input name="payment_account_name" maxlength="150" value="<?= e($v['payment_account_name']) ?>" class="<?= $field ?>"></label>
-        <label class="<?= $label ?>">Reference no. <?= $err('payment_reference') ?><input name="payment_reference" maxlength="60" value="<?= e($v['payment_reference']) ?>" class="<?= $field ?> font-mono"></label>
-        <div class="flex flex-col justify-end gap-1 text-xs text-neutral-400">Current proof
-          <?php if ($r['payment_proof_path']): ?>
-          <a href="<?= url('/admin/file') . '?id=' . $id . '&kind=payment' ?>" target="_blank" rel="noopener" class="flex h-10 items-center gap-2 text-sm font-semibold text-blue-300 hover:underline">
-            View file<span class="font-normal text-neutral-500">· uploaded by <?= $r['payment_added_by'] ? 'an admin' : 'the guest' ?></span></a>
-          <?php else: ?><span class="flex h-10 items-center text-sm text-neutral-500">None yet</span><?php endif ?>
+      <ui-card>
+        <span slot="heading">Guest</span>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <ui-input name="full_name" label="Full name" maxlength="150" value="<?= e($v['full_name']) ?>"<?= $err('full_name') ?>></ui-input>
+          <ui-input type="email" name="email" label="Email" maxlength="254" value="<?= e($v['email']) ?>"<?= $err('email') ?>></ui-input>
+          <ui-input name="contact_no" label="Contact no." maxlength="16" inputmode="tel" value="<?= e($v['contact_no']) ?>"<?= $err('contact_no') ?>></ui-input>
+          <ui-select name="resident_status" label="Resident status"<?= $err('resident_status') ?>>
+            <option value="homeowner" <?= $sel($v['resident_status'], 'homeowner') ?>>Homeowner (HOA)</option><option value="non_member" <?= $sel($v['resident_status'], 'non_member') ?>>Non-member (guest)</option>
+          </ui-select>
+          <ui-input class="sm:col-span-2" name="address" label="Address" maxlength="255" value="<?= e($v['address']) ?>"<?= $err('address') ?>></ui-input>
         </div>
-        <div class="sm:col-span-2">
-          <?php if (isset($errors['proof'])): ?><p class="mb-1 text-xs text-red-300"><?= e($errors['proof']) ?></p><?php endif ?>
-          <?php if ($errors && !isset($errors['proof']) && !empty($hasProof)): ?><p class="mb-1 text-xs text-amber-300">Choose the file again: browsers drop it when the form is sent back with an error.</p><?php endif ?>
-          <?php $proofRequired = false; $proofLabel = $r['payment_proof_path'] ? 'Replace proof of payment (optional)' : 'Upload proof of payment (optional)';
-                require __DIR__ . '/_proof-dropzone.php'; ?>
-          <p class="mt-1 text-xs text-neutral-500">Saved as uploaded by you<?= $r['payment_proof_path'] ? '. The current file is kept on the server and the replacement is shown in the edit history' : '' ?>. Set the status to Paid above if this payment is confirmed.</p>
-        </div>
-      </fieldset>
+      </ui-card>
 
-      <fieldset class="space-y-4 rounded-2xl border border-white/10 bg-[#262626] p-5 sm:p-6">
-        <legend class="px-1 font-semibold text-white">Save</legend>
-        <label class="<?= $label ?>">Reason for the change <span class="font-normal text-neutral-500">(required, kept in the edit history)</span> <?= $err('reason') ?>
-          <input name="reason" maxlength="255" value="<?= e($v['reason']) ?>" placeholder="e.g. Guest paid at the office; moved to 3 PM at the guest's request" class="<?= $field ?>">
-        </label>
-        <label class="flex items-start gap-2 text-sm text-neutral-300"><input type="checkbox" name="notify" value="1" <?= $v['notify'] ? 'checked' : '' ?> class="mt-0.5 size-4 accent-[#C47A55]">
-          <span>Email the guest about this change<span class="block text-xs text-neutral-500">Approved and unpaid: payment email with a new pay link. Set to Paid: confirmation. Set to Cancelled: cancellation. Otherwise: "Reservation updated" with the current details.</span></span>
-        </label>
-        <div class="flex justify-end gap-2">
-          <a href="<?= $viewUrl ?>" class="inline-flex h-10 items-center rounded-xl border border-white/10 px-4 text-sm font-semibold text-neutral-300 hover:bg-white/5">Cancel</a>
-          <button class="h-10 rounded-xl bg-linear-to-br from-blue-600 to-blue-400 px-5 text-sm font-semibold shadow-lg shadow-blue-600/25 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">Save changes</button>
+      <ui-card>
+        <span slot="heading">Booking</span>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <ui-select name="amenity" id="amenity" label="Amenity"<?= $err('amenity') ?>><?php foreach (AMENITY_LABELS as $k => $t): ?><option value="<?= $k ?>" <?= $sel($v['amenity'], $k) ?>><?= e($t) ?></option><?php endforeach ?></ui-select>
+          <ui-date-picker name="reservation_date" id="date" label="Date" value="<?= e($v['reservation_date']) ?>"<?= $err('reservation_date') ?>></ui-date-picker>
+          <ui-select name="start" id="start" label="Start"<?= $err('start') ?>><?php for ($h = FIRST_START; $h <= LAST_START; $h++): ?><option value="<?= $h ?>" <?= $v['start'] === $h ? 'selected' : '' ?>><?= e($hourText($h)) ?></option><?php endfor ?></ui-select>
+          <ui-select name="hours" id="hours" label="Hours"<?= $err('hours') ?>><?php for ($h = 1; $h <= CLOSE_HOUR - FIRST_START; $h++): ?><option value="<?= $h ?>" <?= $v['hours'] === $h ? 'selected' : '' ?>><?= $h ?> hour<?= $h > 1 ? 's' : '' ?></option><?php endfor ?></ui-select>
+          <ui-select data-basketball name="purpose" label="Purpose (basketball court)"<?= $err('purpose') ?>><option value="">—</option><?php foreach (EDIT_PURPOSES as $p): ?><option value="<?= e($p) ?>" <?= $sel($v['purpose'], $p) ?>><?= e($p) ?></option><?php endforeach ?></ui-select>
+          <ui-input data-basketball name="purpose_other" label="If Others, what for" maxlength="120" value="<?= e($v['purpose_other']) ?>"<?= $err('purpose_other') ?>></ui-input>
         </div>
-      </fieldset>
+      </ui-card>
+
+      <ui-card>
+        <span slot="heading">Amount</span>
+        <div class="grid gap-4 sm:grid-cols-3">
+          <ui-input name="court" id="court" label="Court rate (₱)" inputmode="decimal" value="<?= e($v['court']) ?>"<?= $err('court') ?>></ui-input>
+          <ui-input name="fee" id="fee" label="Reservation fee (₱)" inputmode="decimal" value="<?= e($v['fee']) ?>"<?= $err('fee') ?>></ui-input>
+          <ui-stat id="total" label="Total" value="₱0.00"></ui-stat>
+          <div class="flex flex-wrap items-center gap-3 sm:col-span-3">
+            <ui-button id="recalc" variant="secondary" outline size="sm">Use current rates</ui-button>
+            <span id="recalc-note" class="text-xs text-[var(--ui-muted)]">Fills the amounts from Rates for the amenity, time, hours and resident status above. The fee is only for advance bookings (date after <?= e(date('M j', strtotime($bookedOn))) ?>, the day it was booked).</span>
+          </div>
+        </div>
+      </ui-card>
+
+      <ui-card>
+        <span slot="heading">Payment</span>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <ui-input type="datetime-local" name="payment_due_at" label="Pay by" value="<?= e($v['payment_due_at']) ?>"<?= $err('payment_due_at') ?>></ui-input>
+          <ui-input type="datetime-local" name="paid_at" label="Paid on" description="Only kept when status is Paid; empty = now" value="<?= e($v['paid_at']) ?>"<?= $err('paid_at') ?>></ui-input>
+          <ui-select name="payment_method" label="Payment method"<?= $err('payment_method') ?>><option value="">—</option><?php foreach (PAYMENT_METHOD_LABELS as $k => $t): ?><option value="<?= $k ?>" <?= $sel($v['payment_method'], $k) ?>><?= e($t) ?></option><?php endforeach ?></ui-select>
+          <ui-input name="payment_account_name" label="Account name" maxlength="150" value="<?= e($v['payment_account_name']) ?>"<?= $err('payment_account_name') ?>></ui-input>
+          <ui-input name="payment_reference" label="Reference no." maxlength="60" value="<?= e($v['payment_reference']) ?>"<?= $err('payment_reference') ?>></ui-input>
+          <div class="flex flex-col justify-end gap-1 text-xs text-[var(--ui-muted)]">Current proof
+            <?php if ($r['payment_proof_path']): ?>
+            <a href="<?= url('/admin/file') . '?id=' . $id . '&kind=payment' ?>" target="_blank" rel="noopener" class="flex h-10 items-center gap-2 text-sm font-semibold text-[var(--ui-primary)] hover:underline">
+              View file<span class="font-normal text-[var(--ui-muted)]">· uploaded by <?= $r['payment_added_by'] ? 'an admin' : 'the guest' ?></span></a>
+            <?php else: ?><span class="flex h-10 items-center text-sm">None yet</span><?php endif ?>
+          </div>
+          <div class="sm:col-span-2">
+            <?php if (isset($errors['proof'])): ?><p class="mb-1 text-xs text-[var(--ui-danger)]"><?= e($errors['proof']) ?></p><?php endif ?>
+            <?php if ($errors && !isset($errors['proof']) && !empty($hasProof)): ?><p class="mb-1 text-xs text-[var(--ui-warning)]">Choose the file again: browsers drop it when the form is sent back with an error.</p><?php endif ?>
+            <?php $proofRequired = false; $proofLabel = $r['payment_proof_path'] ? 'Replace proof of payment (optional)' : 'Upload proof of payment (optional)';
+                  require __DIR__ . '/_proof-dropzone.php'; ?>
+            <p class="mt-1 text-xs text-[var(--ui-muted)]">Saved as uploaded by you<?= $r['payment_proof_path'] ? '. The current file is kept on the server and the replacement is shown in the edit history' : '' ?>. Set the status to Paid above if this payment is confirmed.</p>
+          </div>
+        </div>
+      </ui-card>
+
+      <ui-card>
+        <span slot="heading">Save</span>
+        <div class="space-y-4">
+          <ui-input name="reason" label="Reason for the change" description="Required, kept in the edit history" maxlength="255" value="<?= e($v['reason']) ?>" placeholder="e.g. Guest paid at the office; moved to 3 PM at the guest's request"<?= $err('reason') ?>></ui-input>
+          <ui-checkbox name="notify" value="1" <?= $v['notify'] ? 'checked' : '' ?> label="Email the guest about this change"
+            description="Approved and unpaid: payment email with a new pay link. Set to Paid: confirmation. Set to Cancelled: cancellation. Otherwise: &quot;Reservation updated&quot; with the current details."></ui-checkbox>
+          <div class="flex justify-end gap-2">
+            <a href="<?= $viewUrl ?>" class="inline-flex h-10 items-center rounded-xl border border-[var(--ui-border)] px-4 text-sm font-semibold text-[var(--ui-text)] hover:bg-[var(--off)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-primary)]">Cancel</a>
+            <ui-button type="submit">Save changes</ui-button>
+          </div>
+        </div>
+      </ui-card>
     </form>
   </main>
 
   <?php require __DIR__ . '/_menu.php'; ?>
-  <script>
+  <script type="module"> // module: runs after ui.js has defined the ui-* tags
     (() => {
       const RATES = <?= json_encode($rates) ?>, BOOKED_ON = <?= json_encode($bookedOn) ?>;
       const $ = (id) => document.getElementById(id), peso = (n) => '₱' + n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      const total = () => { $('total').textContent = peso((parseFloat($('court').value) || 0) + (parseFloat($('fee').value) || 0)); };
+      const total = () => { $('total').value = peso((parseFloat($('court').value) || 0) + (parseFloat($('fee').value) || 0)); };
       const purpose = () => document.querySelectorAll('[data-basketball]').forEach(el => el.hidden = $('amenity').value !== 'basketball');
-      $('court').addEventListener('input', total); $('fee').addEventListener('input', total);
+      $('court').addEventListener('input', total); $('fee').addEventListener('input', total); // ui-input fires input on the host
       const cancelled = () => document.querySelectorAll('[data-cancelled]').forEach(el => el.hidden = $('status').value !== 'cancelled');
       $('amenity').addEventListener('change', purpose);
       $('status').addEventListener('change', cancelled);

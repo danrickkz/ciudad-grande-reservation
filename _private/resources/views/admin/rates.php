@@ -59,34 +59,21 @@ require __DIR__ . '/_head.php';
       <p class="mt-2 max-w-2xl text-neutral-400">Rates are pesos per hour. The reservation fee is charged once per booking, by the period the booking starts in, and is waived for same-day bookings. Day is 8:00 AM – 6:00 PM, night is after 6:00 PM. Enter 0 for free. Leave a whole row blank to show that amenity as “Coming soon”. Changes apply to new reservations only.</p>
     </div>
 
-    <form method="post" action="<?= url('/admin/rates') ?>" class="overflow-hidden rounded-2xl border border-white/10 bg-[#262626]">
+    <form method="post" action="<?= url('/admin/rates') ?>" class="space-y-4">
       <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
-      <div class="overflow-x-auto">
-        <table class="w-full min-w-[76rem] text-left text-sm">
-          <thead class="border-b border-white/10 text-xs font-semibold text-neutral-400">
-            <tr>
-              <th scope="col" class="px-5 py-3">Amenity</th>
-              <?php foreach (RATE_COLS as $label): ?><th scope="col" class="px-3 py-3"><?= e($label) ?></th><?php endforeach ?>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-white/10">
-            <?php foreach (AMENITY_LABELS as $key => $name): ?>
-            <tr class="<?= isset($errors[$key]) ? 'bg-red-500/10' : '' ?>">
-              <th scope="row" class="px-5 py-3 font-semibold text-white"><?= e($name) ?></th>
-              <?php foreach (RATE_COLS as $col => $label): ?>
-              <td class="px-3 py-2">
-                <input type="number" min="0" max="999999" step="1" inputmode="numeric" name="rates[<?= e($key) ?>][<?= $col ?>]" value="<?= e($value($key, $col)) ?>"
-                  aria-label="<?= e("$name, $label") ?>" <?= isset($errors[$key]) ? 'aria-invalid="true"' : '' ?>
-                  class="h-10 w-28 rounded-xl border border-white/10 bg-white/5 px-3 text-sm text-white focus-visible:outline-2 focus-visible:outline-blue-400 aria-invalid:border-red-400">
-              </td>
-              <?php endforeach ?>
-            </tr>
-            <?php endforeach ?>
-          </tbody>
-        </table>
-      </div>
-      <div class="flex justify-end border-t border-white/10 px-5 py-4">
-        <button type="submit" class="h-10 rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">Save rates</button>
+      <?php foreach (AMENITY_LABELS as $key => $name): ?>
+      <ui-card<?= isset($errors[$key]) ? ' tone="danger"' : '' ?>>
+        <span slot="heading"><?= e($name) ?></span>
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <?php foreach (RATE_COLS as $col => $label): ?>
+          <ui-input type="number" inputmode="numeric" name="rates[<?= e($key) ?>][<?= $col ?>]" label="<?= e($label) ?>" value="<?= e($value($key, $col)) ?>"<?= isset($errors[$key]) ? ' status="error"' : '' ?>></ui-input>
+          <?php endforeach ?>
+        </div>
+        <?php if (isset($errors[$key])): ?><p class="mt-3 text-sm text-[var(--ui-danger)]"><?= e($errors[$key]) ?></p><?php endif ?>
+      </ui-card>
+      <?php endforeach ?>
+      <div class="flex justify-end">
+        <ui-button type="submit">Save rates</ui-button>
       </div>
     </form>
   </main>

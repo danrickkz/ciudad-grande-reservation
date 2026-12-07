@@ -150,16 +150,8 @@ require __DIR__ . '/_head.php';
     <?php if ($pages > 1): ?>
     <div class="flex items-center justify-between text-sm">
       <span class="text-neutral-500">Page <?= $page ?> of <?= $pages ?></span>
-      <ui-pagination label="Pages" page="<?= $page ?>" pages="<?= $pages ?>"></ui-pagination>
+      <ui-pagination data-server label="Pages" page="<?= $page ?>" pages="<?= $pages ?>"></ui-pagination>
     </div>
-    <script>
-      // Pages come from the server: reload with ?page=N, keeping the filters
-      document.querySelector('ui-pagination').addEventListener('page-change', e => {
-        const u = new URL(location.href);
-        u.searchParams.set('page', e.detail.page);
-        location.href = u;
-      });
-    </script>
     <?php endif ?>
   </main>
 
