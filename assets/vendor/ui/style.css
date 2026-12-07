@@ -1,0 +1,20 @@
+/*
+ * component-library page-level stylesheet. Import once in the light DOM:
+ *   import 'component-library/style.css';
+ *
+ * Light-theme defaults live inside the components; this file only adds the
+ * dark theme. Override any --ui-* variable on :root (or any ancestor) to theme.
+ */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ui-primary: #34d399;
+  --ui-primary-hover: #6ee7b7;
+  --ui-border: #334155;
+  --ui-surface: #0f172a;
+  --ui-text: #f1f5f9;
+  --ui-muted: #94a3b8;
+  --ui-success: #22c55e;
+  --ui-warning: #f59e0b;
+  --ui-danger: #ef4444;
+  --ui-info: #38bdf8;
+}

@@ -1,14 +1,10 @@
 <?php
 // Full-screen menu (resources/templates/Navigation/FullScreen.html), included at the end of every admin page.
+// Pages built on _head.php have the ui-navbar instead, so they only get the modal from here.
 // Needs $admin from require_admin().
 if (!isset($admin)) { http_response_code(404); exit; } // not a page of its own
-// Auditors only get the Audit page; admins get everything; staff get everything but Audit, Rates and Users
-// "Failed emails" shows how many are waiting
-$failedMail = failed_mail_count();
-$menu = $admin['is_auditor'] ? [[url('/admin/audit'), 'Audit'], [url('/'), 'Public site']] : [
-    [url('/admin'), 'Dashboard'], [url('/admin/approvals'), 'Approvals'], [url('/admin/reservations'), 'Schedule'], [url('/admin/reservations/all'), 'All reservations'],
-    [url('/admin/emails'), 'Failed emails' . ($failedMail ? " ($failedMail)" : '')],
-    ...($admin['is_admin'] ? [[url('/admin/audit'), 'Audit'], [url('/admin/rates'), 'Rates'], [url('/admin/users'), 'Users']] : []), [url('/reserve'), 'New reservation'], [url('/'), 'Public site']];
+if (!empty($hasNavbar)) { require ROOT . '/resources/views/partials/modal.php'; return; }
+$menu = array_map(fn($l) => [url($l[0]), $l[1]], require __DIR__ . '/_links.php');
 $linkSpan = 'flex translate-y-[110%] items-baseline gap-4 text-5xl font-semibold tracking-tighter text-white transition-transform duration-[560ms] ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none group-data-[open=true]/menu:translate-y-0 group-data-[open=true]/menu:delay-[calc(var(--i)*60ms+160ms)] sm:text-7xl';
 ?>
   <!-- Menu button: stays above the overlay so it can turn into "Close" -->

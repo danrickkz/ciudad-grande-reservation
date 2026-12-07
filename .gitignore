@@ -13,3 +13,4 @@ _private/vendor/
 
 # Editor FTP/SFTP configs (contain passwords)
 .vscode/sftp.json
+/component-library/
