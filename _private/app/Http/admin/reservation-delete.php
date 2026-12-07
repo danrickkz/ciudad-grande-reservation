@@ -30,20 +30,35 @@ $q->execute();
 $r = $q->get_result()->fetch_assoc();
 if (!$r) $back(false, 'This reservation was already deleted.');
 
-// Child rows first, all or nothing
-$conn->begin_transaction();
-try {
-    foreach (['reservation_audits', 'reservation_edits', 'mail_failures', 'reservations'] as $table) {
-        $q = $conn->prepare('DELETE FROM ' . $table . ' WHERE ' . ($table === 'reservations' ? 'id' : 'reservation_id') . ' = ?'); // fixed table list
+// Runs one DELETE for this reservation: [MySQL error number (0 = ok), message]. Works with or without mysqli exceptions.
+$delete = function (string $sql) use ($conn, $id): array {
+    try {
+        $q = $conn->prepare($sql);
+        if (!$q) return [$conn->errno, $conn->error];
         $q->bind_param('i', $id);
-        $q->execute();
+        return $q->execute() ? [0, ''] : [$q->errno, $q->error];
+    } catch (mysqli_sql_exception $e) {
+        return [$e->getCode(), $e->getMessage()];
     }
-    $conn->commit();
-} catch (Throwable $e) {
-    $conn->rollback();
-    error_log("Delete reservation $id failed: " . $e->getMessage());
-    $back(false, 'The reservation could not be deleted. Please try again.');
+};
+
+// Child rows first, all or nothing. A history table the database doesn't have yet (1146) or that has no
+// reservation_id column (1054) holds nothing to delete, so it is skipped.
+$conn->begin_transaction();
+foreach (['reservation_audits', 'reservation_edits', 'mail_failures'] as $table) { // fixed list
+    [$errno, $error] = $delete("DELETE FROM $table WHERE reservation_id = ?");
+    if ($errno && $errno !== 1146 && $errno !== 1054) break;
+    $errno = 0;
 }
+if (!$errno) [$errno, $error] = $delete('DELETE FROM reservations WHERE id = ?');
+if ($errno) {
+    $conn->rollback();
+    error_log("Delete reservation $id failed: $errno $error");
+    // 1451: another table still points at this reservation; its name is in the message
+    $blocker = $errno === 1451 && preg_match('/fails \\(`[^`]*`\\.`([^`]+)`/', $error, $m) ? " Another table ({$m[1]}) still refers to it." : '';
+    $back(false, "The reservation could not be deleted (database error $errno).$blocker Nothing was changed.");
+}
+$conn->commit();
 
 // Files go only after the rows are gone, and only from inside the upload folder
 $base = realpath(UPLOAD_DIR);
