@@ -7,10 +7,8 @@ $tone = ['pending' => 'warning', 'approved' => 'info', 'paid' => 'success', 'lat
 $hourText = fn(int $h) => date('g:i A', mktime($h, 0));
 $pesoText = fn(float $n) => $n > 0 ? '₱' . number_format($n) : 'Free';
 // Navbar links as [route, label]. Auditors only get Audit; staff get everything but Audit, Rates and Users.
-$failedMail = failed_mail_count();
 $navLinks = $admin['is_auditor'] ? [['/admin/audit', 'Audit']] : [
     ['/admin', 'Dashboard'], ['/admin/approvals', 'Approvals'], ['/admin/reservations', 'Schedule'], ['/admin/reservations/all', 'All reservations'],
-    ['/admin/emails', 'Failed emails' . ($failedMail ? " ($failedMail)" : '')],
     ...($admin['is_admin'] ? [['/admin/audit', 'Audit'], ['/admin/rates', 'Rates'], ['/admin/users', 'Users']] : [])];
 // A reservation's own pages sit under All reservations (auditors open them from Audit)
 $navCurrent = in_array($path, ['/admin/reservations/view', '/admin/reservations/edit'], true) ? ($admin['is_auditor'] ? '/admin/audit' : '/admin/reservations/all') : $path;
