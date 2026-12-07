@@ -2,6 +2,7 @@
 // /admin/reservations/edit?id=N: admins and auditors correct a reservation: guest details, amenity / date / time, amounts,
 // payment details and status (any status, so a late or cancelled reservation can be brought back).
 // Every save needs a reason and is kept in reservation_edits (shown on the reservation page). A save also clears the audit.
+// Setting the status to Cancelled also needs a cancel reason, which the guest sees in the cancellation email.
 // Moving to a status that holds the slot (pending, approved, paid, cancel requested) checks that nobody else has that time.
 // The Payment section also takes a proof-of-payment file (adds one, or replaces the current one; the old file stays on the server).
 declare(strict_types=1);
@@ -37,7 +38,7 @@ const EDIT_PURPOSES = ['Basketball', 'Volleyball', 'School Activities', 'Others'
 const EDIT_LABELS = ['full_name' => 'Name', 'email' => 'Email', 'contact_no' => 'Contact no.', 'address' => 'Address', 'resident_status' => 'Resident status',
     'amenity' => 'Amenity', 'reservation_date' => 'Date', 'start_time' => 'Start time', 'duration_hours' => 'Hours', 'purpose' => 'Purpose', 'purpose_other' => 'Purpose (other)',
     'total_amount' => 'Total', 'reservation_fee' => 'Reservation fee', 'status' => 'Status', 'payment_due_at' => 'Pay by', 'payment_method' => 'Payment method',
-    'payment_account_name' => 'Account name', 'payment_reference' => 'Payment reference', 'paid_at' => 'Paid on', 'payment_proof_path' => 'Proof of payment'];
+    'payment_account_name' => 'Account name', 'payment_reference' => 'Payment reference', 'paid_at' => 'Paid on', 'payment_proof_path' => 'Proof of payment', 'cancel_reason' => 'Cancel reason'];
 
 $dtLocal = fn(?string $dt) => $dt ? date('Y-m-d\TH:i', strtotime($dt)) : '';
 $v = [ // form values: from the reservation, then from the posted form
@@ -47,7 +48,7 @@ $v = [ // form values: from the reservation, then from the posted form
     'court' => number_format((float)$r['total_amount'] - (float)$r['reservation_fee'], 2, '.', ''), 'fee' => number_format((float)$r['reservation_fee'], 2, '.', ''),
     'status' => $r['status'], 'payment_due_at' => $dtLocal($r['payment_due_at']), 'payment_method' => (string)$r['payment_method'],
     'payment_account_name' => (string)$r['payment_account_name'], 'payment_reference' => (string)$r['payment_reference'], 'paid_at' => $dtLocal($r['paid_at']),
-    'reason' => '', 'notify' => false,
+    'cancel_reason' => (string)$r['cancel_reason'], 'reason' => '', 'notify' => false,
 ];
 $errors = [];
 
@@ -78,6 +79,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!is_numeric($v[$k]) || (float)$v[$k] < 0 || (float)$v[$k] > 1000000) $errors[$k] = 'Enter an amount in pesos (0 or more).';
     }
     if (!isset(EDIT_STATUSES[$v['status']])) $errors['status'] = 'Choose a status.';
+    if (mb_strlen($v['cancel_reason']) > 255) $errors['cancel_reason'] = 'Keep the reason under 255 characters.';
+    elseif ($v['status'] === 'cancelled' && $r['status'] !== 'cancelled' && $v['cancel_reason'] === '') $errors['cancel_reason'] = 'Say why it is cancelled (the guest sees this).';
     $dt = function (string $k) use (&$v, &$errors): ?string {
         if ($v[$k] === '') return null;
         $d = DateTimeImmutable::createFromFormat('Y-m-d\TH:i', $v[$k]);
@@ -125,6 +128,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'payment_account_name' => $v['payment_account_name'] === '' ? null : $v['payment_account_name'],
             'payment_reference' => $v['payment_reference'] === '' ? null : $v['payment_reference'], 'paid_at' => $paidAt,
         ];
+        if ($status === 'cancelled' && $v['cancel_reason'] !== (string)$r['cancel_reason']) $data['cancel_reason'] = $v['cancel_reason'];
         // Only what actually changed (compared as text, so 120 and 120.00 or 09:00 and 09:00:00 count as the same)
         $norm = fn($k, $x) => $x === null ? null : (in_array($k, ['total_amount', 'reservation_fee'], true) ? number_format((float)$x, 2, '.', '')
             : (in_array($k, ['payment_due_at', 'paid_at'], true) ? date('Y-m-d H:i', strtotime((string)$x)) : (string)$x));
@@ -241,9 +245,12 @@ $sel = fn(string $a, string $b) => $a === $b ? 'selected' : '';
       <fieldset class="grid gap-4 rounded-2xl border border-white/10 bg-[#262626] p-5 sm:grid-cols-2 sm:p-6">
         <legend class="px-1 font-semibold text-white">Status</legend>
         <label class="<?= $label ?>">Status <?= $err('status') ?>
-          <select name="status" class="<?= $field ?>"><?php foreach (EDIT_STATUSES as $k => $t): ?><option value="<?= $k ?>" <?= $sel($v['status'], $k) ?>><?= e($t) ?></option><?php endforeach ?></select>
+          <select name="status" id="status" class="<?= $field ?>"><?php foreach (EDIT_STATUSES as $k => $t): ?><option value="<?= $k ?>" <?= $sel($v['status'], $k) ?>><?= e($t) ?></option><?php endforeach ?></select>
         </label>
         <p class="self-end text-xs leading-5 text-neutral-500">Late or cancelled can be set back to Approved or Paid if the time is still free. Approved and unpaid gets a fresh pay-by time if the old one has passed.</p>
+        <label class="<?= $label ?> sm:col-span-2" data-cancelled>Reason for cancelling <span class="font-normal text-neutral-500">(required, shown to the guest in the cancellation email)</span> <?= $err('cancel_reason') ?>
+          <input name="cancel_reason" maxlength="255" value="<?= e($v['cancel_reason']) ?>" class="<?= $field ?>">
+        </label>
       </fieldset>
 
       <fieldset class="grid gap-4 rounded-2xl border border-white/10 bg-[#262626] p-5 sm:grid-cols-2 sm:p-6">
@@ -334,7 +341,9 @@ $sel = fn(string $a, string $b) => $a === $b ? 'selected' : '';
       const total = () => { $('total').textContent = peso((parseFloat($('court').value) || 0) + (parseFloat($('fee').value) || 0)); };
       const purpose = () => document.querySelectorAll('[data-basketball]').forEach(el => el.hidden = $('amenity').value !== 'basketball');
       $('court').addEventListener('input', total); $('fee').addEventListener('input', total);
+      const cancelled = () => document.querySelectorAll('[data-cancelled]').forEach(el => el.hidden = $('status').value !== 'cancelled');
       $('amenity').addEventListener('change', purpose);
+      $('status').addEventListener('change', cancelled);
       $('recalc').addEventListener('click', () => {
         const rate = RATES[$('amenity').value], who = document.querySelector('[name=resident_status]').value;
         const start = +$('start').value, hours = +$('hours').value, period = (h) => (h >= 8 && h < 18 ? 'day' : 'night');
@@ -344,7 +353,7 @@ $sel = fn(string $a, string $b) => $a === $b ? 'selected' : '';
         const fee = $('date').value > BOOKED_ON ? rate.fee[period(start)][who] : 0;
         $('court').value = court.toFixed(2); $('fee').value = fee.toFixed(2); total();
       });
-      total(); purpose();
+      total(); purpose(); cancelled();
     })();
   </script>
 </body>

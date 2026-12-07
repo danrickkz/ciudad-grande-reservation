@@ -102,7 +102,7 @@ const EDIT_FIELD_LABELS = ['full_name' => 'Name', 'email' => 'Email', 'contact_n
     'amenity' => 'Amenity', 'reservation_date' => 'Date', 'start_time' => 'Start', 'duration_hours' => 'Hours', 'purpose' => 'Purpose', 'purpose_other' => 'Purpose (other)',
     'total_amount' => 'Total', 'reservation_fee' => 'Reservation fee', 'status' => 'Status', 'payment_due_at' => 'Pay by', 'payment_method' => 'Payment method',
     'payment_account_name' => 'Account name', 'payment_reference' => 'Payment reference', 'paid_at' => 'Paid on', 'payment_proof_path' => 'Proof of payment',
-    'receipt_number' => 'OR number', 'receipt_path' => 'Official receipt'];
+    'receipt_number' => 'OR number', 'receipt_path' => 'Official receipt', 'cancel_reason' => 'Cancel reason'];
 $files = [['validId', 'Valid ID', $r['valid_id_path']], ['selfie', 'Selfie', $r['selfie_path']]];
 ?>
   <main class="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-7">
