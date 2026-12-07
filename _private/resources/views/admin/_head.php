@@ -51,6 +51,7 @@ $navCurrent = in_array($path, ['/admin/reservations/view', '/admin/reservations/
     [class*="bg-[#1f1f1f]"]{background:var(--off)!important}
     /* Content slotted into ui-* tags inherits the library's own --color-* values, so the white/neutral/blue
        remaps above do not reach it: style slotted content with var(--ui-*) instead (text-[var(--ui-muted)]). */
+    ui-navbar::part(links){gap:.5rem} /* space between tabs */
     main h1{font-size:clamp(2.25rem,5vw,3.5rem)!important;line-height:1.05!important;letter-spacing:-.04em!important;font-weight:600!important}
     [class*="from-blue-600"]{color:#fff!important}
   </style>
@@ -63,9 +64,6 @@ $navCurrent = in_array($path, ['/admin/reservations/view', '/admin/reservations/
       <img src="<?= url('/assets/logo/ciudad-logo.png') ?>" alt="" class="size-8 object-contain">
       Ciudad Grande
     </a>
-    <?php if ($failedMail): ?>
-    <a slot="actions" href="<?= url('/admin/emails') ?>" class="rounded-full focus-visible:outline-2 focus-visible:outline-[var(--ui-primary)]"><ui-badge tone="danger" pill size="md"><?= $failedMail ?> failed email<?= $failedMail === 1 ? '' : 's' ?></ui-badge></a>
-    <?php endif ?>
     <ui-menu slot="actions" align="end" id="user-menu">
       <ui-button slot="trigger" variant="ghost">
         <ui-avatar size="sm" name="<?= e($admin['name'] ?: $admin['email']) ?>"></ui-avatar>
