@@ -15,6 +15,7 @@ return [
     '/admin/reservations'        => 'resources/views/admin/reservations.php',
     '/admin/reservations/data'   => 'app/Http/admin/reservations-data.php',
     '/admin/reservations/action' => 'app/Http/admin/reservation-action.php',
+    '/admin/reservations/delete' => 'app/Http/admin/reservation-delete.php', // admins only, permanent
     '/admin/reservations/all'    => 'resources/views/admin/all.php',
     '/admin/reservations/view'   => 'resources/views/admin/view.php',
     '/admin/reservations/payment' => 'app/Http/admin/payment-proof.php', // admin adds proof of payment by hand

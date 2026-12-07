@@ -127,12 +127,20 @@ $auditTone = ['verified' => 'success', 'flagged' => 'danger', 'clear' => 'neutra
         <ui-breadcrumb-item href="<?= url($backTo[0]) ?>"><?= $backTo[1] ?></ui-breadcrumb-item>
         <ui-breadcrumb-item><?= e($r['reference']) ?></ui-breadcrumb-item>
       </ui-breadcrumbs>
+      <div class="flex items-center gap-2">
       <?php if ($canEdit): ?>
       <a href="<?= url('/admin/reservations/edit') . '?id=' . (int)$r['id'] ?>" class="inline-flex h-9 items-center gap-2 rounded-xl border border-white/10 bg-[#262626] px-4 text-sm font-semibold text-[var(--ui-text)] hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">
         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
         Edit
       </a>
       <?php endif ?>
+      <?php if ($admin['is_admin']): ?>
+      <form method="post" action="<?= url('/admin/reservations/delete') ?>" data-confirm-title="Delete this reservation?" data-confirm="It is removed for good, with its payment, audit and edit history and its uploaded files. The guest is not emailed. This cannot be undone." data-confirm-label="Delete">
+        <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
+        <ui-button type="submit" variant="danger" outline size="sm">Delete</ui-button>
+      </form>
+      <?php endif ?>
+      </div>
     </div>
 
     <div class="flex flex-wrap items-end justify-between gap-4">
