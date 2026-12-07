@@ -91,6 +91,7 @@ function send_reservation_mail(array $r, string $kind, ?string $cancelLink = nul
 
     $rows = reservation_rows($r);
     if ($kind === 'payment') $rows += ['Pay by' => $due];
+    if ($kind === 'cancelled' && $r['cancel_reason']) $rows += ['Reason' => $r['cancel_reason']];
     $first = explode(' ', trim($r['full_name']))[0];
     $h = fn(string $s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
     $tableRows = '';

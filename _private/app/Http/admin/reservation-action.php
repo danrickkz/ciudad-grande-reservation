@@ -1,5 +1,6 @@
 <?php
 // POST id, action, csrf. Pending: approve | reject. Approved (waiting for payment): mark_paid | cancel. Paid: cancel.
+// cancel also needs reason (shown to the guest in the cancellation email, saved as cancel_reason).
 // Guest asked to cancel (cancel_requested): approve_cancel | deny_cancel.
 // resend_payment: approved and still unpaid, or late (deadline passed, slot still free): a fresh deadline and a new payment email.
 declare(strict_types=1);
@@ -46,6 +47,8 @@ $action = (string)($_POST['action'] ?? '');
     'cancel' => ['cancelled', ['approved', 'paid']], 'approve_cancel' => ['cancelled', ['cancel_requested']],
     'deny_cancel' => ['approved', ['cancel_requested']], 'resend_payment' => ['approved', ['approved', 'late']]][$action] ?? [null, null];
 if (!$id || !$status) $reply(422, ['error' => 'Unknown reservation or action.']);
+$reason = $action === 'cancel' ? mb_substr(trim((string)($_POST['reason'] ?? '')), 0, 255) : null;
+if ($reason === '') $reply(422, ['error' => 'Please give a reason for cancelling.']);
 
 require __DIR__ . '/../../db.php';
 $load = function () use ($conn, $id): ?array {
@@ -79,8 +82,8 @@ if ($action === 'deny_cancel' && $r['paid_at']) $status = 'paid'; // back to whe
 // Only moves from the status we just read, so a parallel action wins cleanly
 // A status change clears any audit, so the auditor reviews the reservation again in its new state
 $q = $conn->prepare("UPDATE reservations SET status = ?, payment_due_at = COALESCE(?, payment_due_at),
-    paid_at = IF(? = 'paid', COALESCE(paid_at, NOW()), paid_at), " . AUDIT_RESET_SQL . " WHERE id = ? AND status = ?");
-$q->bind_param('sssis', $status, $due, $status, $id, $r['status']);
+    paid_at = IF(? = 'paid', COALESCE(paid_at, NOW()), paid_at), cancel_reason = COALESCE(?, cancel_reason), " . AUDIT_RESET_SQL . " WHERE id = ? AND status = ?");
+$q->bind_param('ssssis', $status, $due, $status, $reason, $id, $r['status']);
 $q->execute();
 if ($q->affected_rows !== 1) $reply(409, ['error' => 'This reservation was already reviewed. Reload to see its status.']);
 

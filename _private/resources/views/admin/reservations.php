@@ -449,11 +449,13 @@ document.addEventListener('DOMContentLoaded', () => {
     async function act(id, action, btn) {
       if (action === 'reject' && !await modal('The time slot will open up for others.', { type: 'danger', title: 'Reject this reservation?', confirm: 'Reject' })) return;
       if (action === 'approve_cancel' && !await modal('The time slot will open up for others and the guest will be emailed.', { type: 'danger', title: 'Approve this cancellation?', confirm: 'Approve cancellation' })) return;
-      if (action === 'cancel' && !await modal('The time slot will open up for others and the guest will be emailed.', { type: 'danger', title: 'Cancel this approved reservation?', confirm: 'Cancel reservation' })) return;
+      const reason = action === 'cancel' ? await modal('The time slot will open up for others and the guest will be emailed with your reason.', { type: 'danger', title: 'Cancel this approved reservation?', confirm: 'Cancel reservation', input: 'Reason for cancelling' }) : '';
+      if (reason === null) return;
       btn.disabled = true;
       try {
         const body = new FormData();
         body.append('csrf', CSRF); body.append('id', id); body.append('action', action);
+        if (reason) body.append('reason', reason);
         const res = await fetch('<?= url('/admin/reservations/action') ?>', { method: 'POST', body, headers: { Accept: 'application/json' } });
         if (res.status === 401) return location.assign('<?= url('/admin/login') ?>');
         const r = await res.json().catch(() => ({}));

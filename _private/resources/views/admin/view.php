@@ -147,7 +147,7 @@ $files = [['validId', 'Valid ID', $r['valid_id_path']], ['selfie', 'Selfie', $r[
       </div>
       <?php elseif ($r['status'] === 'approved' || $r['status'] === 'paid'): ?>
       <div class="flex gap-2">
-      <form method="post" action="<?= url('/admin/reservations/action') ?>" data-confirm-title="Cancel this approved reservation?" data-confirm="The time slot will open up for others and the guest will be emailed." data-confirm-label="Cancel reservation">
+      <form method="post" action="<?= url('/admin/reservations/action') ?>" data-confirm-title="Cancel this approved reservation?" data-confirm="The time slot will open up for others and the guest will be emailed with your reason." data-confirm-label="Cancel reservation" data-confirm-input="Reason for cancelling">
         <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><input type="hidden" name="action" value="cancel"><input type="hidden" name="back" value="view">
         <button class="h-10 rounded-xl border border-white/10 bg-[#262626] px-4 text-sm font-semibold text-neutral-300 hover:bg-red-500/15 hover:text-red-300 active:scale-95">Cancel reservation</button>
       </form>
