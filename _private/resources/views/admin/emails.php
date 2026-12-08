@@ -107,7 +107,7 @@ require __DIR__ . '/_head.php';
         'tries' => (int)$m['attempts'],
     ], $rows);
     ?>
-    <ui-table label="Emails" responsive columns="<?= e(json_encode($columns)) ?>" rows="<?= e(json_encode($tableRows)) ?>">
+    <ui-table label="Emails" bordered striped gridlines responsive columns="<?= e(json_encode($columns)) ?>" rows="<?= e(json_encode($tableRows)) ?>">
       <span slot="empty"><?= $tab === 'failed' ? 'No failed emails. Everything was sent.' : 'Nothing here yet.' ?></span>
       <?php foreach ($rows as $m): $id = (int)$m['id']; ?>
       <span slot="<?= $id ?>.result" class="block max-w-80 text-xs leading-5">

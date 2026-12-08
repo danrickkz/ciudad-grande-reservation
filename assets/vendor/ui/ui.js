@@ -5056,6 +5056,38 @@ var pr = {
         display: block;
         container-type: inline-size;
       }
+      :host([bordered]) {
+        overflow: hidden;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-ui);
+        background: var(--color-surface);
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+      }
+      :host([bordered]) [part='footer'] {
+        background: color-mix(in srgb, var(--color-muted) 4%, transparent);
+      }
+      :host([bordered]:not([plain])) thead tr {
+        border-top: 0;
+        background: color-mix(in srgb, var(--color-muted) 9%, transparent);
+      }
+      :host([striped]) tbody tr:nth-child(even) {
+        background: color-mix(in srgb, var(--color-muted) 5%, transparent);
+      }
+      tbody tr[part='row'] {
+        transition: background-color 120ms;
+      }
+      tbody tr[part='row']:hover {
+        background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        tbody tr[part='row'] {
+          transition: none;
+        }
+      }
+      :host([gridlines]) th + th,
+      :host([gridlines]) td + td {
+        border-left: 1px solid var(--color-border);
+      }
       @container (max-width: 40rem) {
         :host([responsive]) thead {
           position: absolute;
@@ -5073,6 +5105,9 @@ var pr = {
         }
         :host([responsive]) tr {
           padding-block: 0.5rem;
+        }
+        :host([responsive][gridlines]) td + td {
+          border-left: 0;
         }
         :host([responsive]) td {
           display: grid;
@@ -5144,6 +5179,18 @@ var pr = {
 			type: Boolean,
 			reflect: !0
 		},
+		bordered: {
+			type: Boolean,
+			reflect: !0
+		},
+		striped: {
+			type: Boolean,
+			reflect: !0
+		},
+		gridlines: {
+			type: Boolean,
+			reflect: !0
+		},
 		label: {
 			type: String,
 			reflect: !0
@@ -5156,7 +5203,7 @@ var pr = {
 		_has: { state: !0 }
 	};
 	constructor() {
-		super(), this.columns = [], this.rows = [], this.rowKey = "id", this.selectable = !1, this.searchable = !1, this.search = "", this.sort = "", this.sortDirection = "asc", this.pageSize = 0, this.pageSizes = [], this.page = 1, this.plain = !1, this.responsive = !1, this.label = "", this.locale = void 0, this.selected = [], this._has = {
+		super(), this.columns = [], this.rows = [], this.rowKey = "id", this.selectable = !1, this.searchable = !1, this.search = "", this.sort = "", this.sortDirection = "asc", this.pageSize = 0, this.pageSizes = [], this.page = 1, this.plain = !1, this.responsive = !1, this.bordered = !1, this.striped = !1, this.gridlines = !1, this.label = "", this.locale = void 0, this.selected = [], this._has = {
 			heading: !1,
 			description: !1,
 			actions: !1
@@ -5226,11 +5273,11 @@ var pr = {
 		};
 	};
 	#s(e, t, n, r) {
-		let i = t[e.key], a = e.sub ? t[e.sub] : void 0, o = (e) => a === void 0 ? e : A`<div class="flex min-w-0 flex-col"><span class="truncate">${e}</span><span class="truncate text-sm text-muted">${a}</span></div>`;
+		let i = t[e.key], a = e.sub ? t[e.sub] : void 0, o = (e) => a === void 0 ? e : A`<div class="flex min-w-0 flex-col"><span class="truncate">${e}</span><span class="truncate text-xs text-muted">${a}</span></div>`;
 		switch (e.type) {
 			case "person": return A`<div class="flex min-w-0 items-center gap-3">
           <ui-avatar size=${a === void 0 ? "sm" : "md"} name=${i ?? ""} src=${e.avatar && t[e.avatar] ? t[e.avatar] : N} aria-hidden="true"></ui-avatar>
-          ${a === void 0 ? A`<span class="truncate">${i}</span>` : A`<div class="flex min-w-0 flex-col"><span class="truncate font-semibold">${i}</span><span class="truncate text-sm text-muted">${a}</span></div>`}
+          ${a === void 0 ? A`<span class="truncate">${i}</span>` : A`<div class="flex min-w-0 flex-col"><span class="truncate font-semibold">${i}</span><span class="truncate text-xs text-muted">${a}</span></div>`}
         </div>`;
 			case "badge": return i === void 0 || i === "" ? N : A`<ui-badge tone=${e.tones?.[i] ?? "neutral"} ?solid=${e.solid} ?pill=${e.pill}>${i}</ui-badge>`;
 			case "tags": return A`<div class="flex flex-wrap gap-1.5">${(Array.isArray(i) ? i : []).map((e) => A`<ui-badge>${e}</ui-badge>`)}</div>`;
@@ -5326,7 +5373,7 @@ var pr = {
       <div class="overflow-x-auto">
         <table
           part="table"
-          class="w-full border-collapse text-left"
+          class="w-full border-collapse text-left text-sm text-text"
           aria-labelledby=${this._has.heading ? "heading" : N}
           aria-label=${!this._has.heading && this.label ? this.label : N}
         >

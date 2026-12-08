@@ -147,7 +147,7 @@ $statusTones = array_combine(array_map(fn($s) => ucfirst(str_replace('_', ' ', $
     </section>
 
     <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-      <ui-table label="Recent reservations" responsive
+      <ui-table label="Recent reservations" bordered striped gridlines responsive
         columns="<?= e(json_encode([
             ['key' => 'reference', 'label' => 'Reference', 'type' => 'link', 'href' => 'view'],
             ['key' => 'guest', 'label' => 'Guest', 'sub' => 'resident'],
