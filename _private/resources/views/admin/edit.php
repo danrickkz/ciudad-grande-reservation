@@ -230,17 +230,17 @@ $err = fn(string $k) => isset($errors[$k]) ? ' status="error" message="' . e($er
 $sel = fn(string $a, string $b) => $a === $b ? 'selected' : '';
 ?>
   <main class="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-7">
-    <ui-breadcrumbs>
-      <ui-breadcrumb-item href="<?= url('/admin/reservations/all') ?>">All reservations</ui-breadcrumb-item>
-      <ui-breadcrumb-item href="<?= $viewUrl ?>"><?= e($r['reference']) ?></ui-breadcrumb-item>
-      <ui-breadcrumb-item>Edit</ui-breadcrumb-item>
-    </ui-breadcrumbs>
-    <div>
-      <h1 class="text-3xl font-semibold tracking-tight text-white">Edit reservation</h1>
-      <p class="mt-2 text-neutral-400"><span class="font-mono"><?= e($r['reference']) ?></span> · booked <?= e(date('M j, Y g:i A', strtotime($r['created_at']))) ?>.
-        Saving clears its audit, and the change and your reason are kept in the edit history.</p>
-    </div>
-    <?php if (isset($errors['form'])): ?><p class="rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-300" role="alert"><?= e($errors['form']) ?></p><?php endif ?>
+    <ui-page-header>
+      <ui-breadcrumbs slot="breadcrumbs">
+        <ui-breadcrumb-item href="<?= url('/admin/reservations/all') ?>">All reservations</ui-breadcrumb-item>
+        <ui-breadcrumb-item href="<?= $viewUrl ?>"><?= e($r['reference']) ?></ui-breadcrumb-item>
+        <ui-breadcrumb-item>Edit</ui-breadcrumb-item>
+      </ui-breadcrumbs>
+      <span slot="heading">Edit reservation</span>
+      <span slot="meta"><span class="font-mono"><?= e($r['reference']) ?></span> · booked <?= e(date('M j, Y g:i A', strtotime($r['created_at']))) ?></span>
+      Saving clears its audit, and the change and your reason are kept in the edit history.
+    </ui-page-header>
+    <?php if (isset($errors['form'])): ?><ui-alert tone="danger"><?= e($errors['form']) ?></ui-alert><?php endif ?>
 
     <form method="post" action="<?= url('/admin/reservations/edit') ?>" enctype="multipart/form-data" class="space-y-6" novalidate>
       <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="id" value="<?= $id ?>">

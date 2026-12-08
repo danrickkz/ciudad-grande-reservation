@@ -54,10 +54,10 @@ $title = 'Rates';
 require __DIR__ . '/_head.php';
 ?>
   <main class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-7">
-    <div>
-      <h1 class="text-3xl font-semibold tracking-tight text-white">Rates</h1>
-      <p class="mt-2 max-w-2xl text-neutral-400">Rates are pesos per hour. The reservation fee is charged once per booking, by the period the booking starts in, and is waived for same-day bookings. Day is 8:00 AM – 6:00 PM, night is after 6:00 PM. Enter 0 for free. Leave a whole row blank to show that amenity as “Coming soon”. Changes apply to new reservations only.</p>
-    </div>
+    <ui-page-header>
+      <span slot="heading">Rates</span>
+      Rates are pesos per hour. The reservation fee is charged once per booking, by the period the booking starts in, and is waived for same-day bookings. Day is 8:00 AM – 6:00 PM, night is after 6:00 PM. Enter 0 for free. Leave a whole row blank to show that amenity as “Coming soon”. Changes apply to new reservations only.
+    </ui-page-header>
 
     <form method="post" action="<?= url('/admin/rates') ?>" class="space-y-4">
       <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">

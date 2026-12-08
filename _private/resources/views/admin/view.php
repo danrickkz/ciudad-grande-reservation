@@ -122,7 +122,8 @@ $actionFields = fn(string $action) => '<input type="hidden" name="csrf" value="'
 $auditTone = ['verified' => 'success', 'flagged' => 'danger', 'clear' => 'neutral'];
 ?>
   <main class="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-7">
-    <div class="flex items-center justify-between gap-3">
+    <ui-page-header>
+    <div slot="breadcrumbs" class="flex items-center justify-between gap-3">
       <ui-breadcrumbs>
         <ui-breadcrumb-item href="<?= url($backTo[0]) ?>"><?= $backTo[1] ?></ui-breadcrumb-item>
         <ui-breadcrumb-item><?= e($r['reference']) ?></ui-breadcrumb-item>
@@ -143,13 +144,10 @@ $auditTone = ['verified' => 'success', 'flagged' => 'danger', 'clear' => 'neutra
       </div>
     </div>
 
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <h1 class="text-3xl font-semibold tracking-tight text-white"><?= e($r['full_name']) ?></h1>
-        <p class="mt-2 flex items-center gap-3"><span class="font-mono text-sm text-[var(--ui-muted)]"><?= e($r['reference']) ?></span>
-          <ui-badge tone="<?= $tone[$r['status']] ?>" pill><?= e(ucfirst(str_replace('_', ' ', $r['status']))) ?></ui-badge></p>
-      </div>
-      <div class="flex flex-wrap gap-2">
+      <span slot="heading"><?= e($r['full_name']) ?></span>
+      <span slot="meta" class="font-mono"><?= e($r['reference']) ?></span>
+      <ui-badge slot="meta" tone="<?= $tone[$r['status']] ?>" pill><?= e(ucfirst(str_replace('_', ' ', $r['status']))) ?></ui-badge>
+      <div slot="actions" class="flex flex-wrap gap-2">
       <?php if ($auditor): // auditors review only, no booking actions ?>
       <?php elseif ($r['status'] === 'pending'): ?>
         <form method="post" action="<?= url('/admin/reservations/action') ?>" data-confirm-title="Reject this reservation?" data-confirm="The time slot will open up for others." data-confirm-label="Reject">
@@ -188,7 +186,7 @@ $auditTone = ['verified' => 'success', 'flagged' => 'danger', 'clear' => 'neutra
         </form>
       <?php endif ?>
       </div>
-    </div>
+    </ui-page-header>
 
     <ui-card><span slot="heading">Details</span><?= $grid($details) ?></ui-card>
 
@@ -289,37 +287,38 @@ $auditTone = ['verified' => 'success', 'flagged' => 'danger', 'clear' => 'neutra
       <?php if ($audits): ?>
       <details class="mt-5 border-t border-[var(--ui-border)] pt-4 text-sm" <?= $auditor ? '' : 'open' ?>>
         <summary class="cursor-pointer font-semibold text-[var(--ui-text)]">Audit history (<?= count($audits) ?>)</summary>
-        <ol class="mt-3 space-y-2">
-          <?php foreach ($audits as $a): ?>
-          <li class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <ui-badge tone="<?= $auditTone[$a['result']] ?? 'neutral' ?>" pill><?= e(AUDIT_RESULTS[$a['result']] ?? 'Cleared') ?></ui-badge>
-            <span class="text-[var(--ui-muted)]"><?= $when($a['created_at']) ?> · <?= e($a['auditor_name'] ?? 'Removed user') ?> · while <?= e($a['reservation_status']) ?>, <?= e($pesoText((float)$a['total_amount'])) ?></span>
-            <?php if ($a['note']): ?><span class="basis-full text-[var(--ui-text)]"><?= e($a['note']) ?></span><?php endif ?>
-          </li>
+        <ui-timeline class="mt-3 block" label="Audit history">
+          <?php foreach ($audits as $a): $at = $auditTone[$a['result']] ?? 'neutral'; ?>
+          <ui-timeline-item tone="<?= $at ?>">
+            <ui-badge slot="heading" tone="<?= $at ?>" pill><?= e(AUDIT_RESULTS[$a['result']] ?? 'Cleared') ?></ui-badge>
+            <span slot="meta"><?= $when($a['created_at']) ?> · <?= e($a['auditor_name'] ?? 'Removed user') ?> · while <?= e($a['reservation_status']) ?>, <?= e($pesoText((float)$a['total_amount'])) ?></span>
+            <?= $a['note'] ? e($a['note']) : '' ?>
+          </ui-timeline-item>
           <?php endforeach ?>
-        </ol>
+        </ui-timeline>
       </details>
       <?php endif ?>
     </ui-card>
     <?php endif ?>
 
     <?php if ($edits): ?>
-    <section aria-labelledby="edits-h" class="space-y-3">
-      <h2 id="edits-h" class="font-semibold text-white">Edit history</h2>
+    <ui-card>
+      <span slot="heading">Edit history</span>
+      <ui-timeline label="Edit history">
       <?php foreach ($edits as $ed): ?>
-      <ui-card>
-        <div class="text-sm">
-          <p class="text-[var(--ui-muted)]"><span class="font-semibold text-[var(--ui-text)]"><?= e($ed['editor_name'] ?? 'Removed user') ?></span> · <?= $when($ed['created_at']) ?></p>
-          <p class="mt-1 text-[var(--ui-text)]"><?= e($ed['reason']) ?></p>
+        <ui-timeline-item tone="primary">
+          <span slot="heading"><?= e($ed['editor_name'] ?? 'Removed user') ?></span>
+          <span slot="meta"><?= $when($ed['created_at']) ?></span>
+          <p class="text-[var(--ui-text)]"><?= e($ed['reason']) ?></p>
           <ul class="mt-2 space-y-0.5 text-xs text-[var(--ui-muted)]">
             <?php foreach (json_decode($ed['changes'], true) ?: [] as $k => [$old, $new]): ?>
             <li><span class="text-[var(--ui-muted)]"><?= e(EDIT_FIELD_LABELS[$k] ?? $k) ?>:</span> <span class="line-through decoration-[var(--ui-muted)]"><?= e($editValue($k, $old)) ?></span> → <span class="text-[var(--ui-text)]"><?= e($editValue($k, $new)) ?></span></li>
             <?php endforeach ?>
           </ul>
-        </div>
-      </ui-card>
+        </ui-timeline-item>
       <?php endforeach ?>
-    </section>
+      </ui-timeline>
+    </ui-card>
     <?php endif ?>
 
     <section aria-label="Verification" class="space-y-3">

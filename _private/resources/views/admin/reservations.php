@@ -15,12 +15,10 @@ require __DIR__ . '/_head.php';
 
   <main class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-7">
 
-    <div class="flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <h1 class="text-3xl font-semibold tracking-tight text-white">Schedule</h1>
-        <p class="mt-2 text-neutral-400">Review, approve and manage bookings by day.</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
+    <ui-page-header>
+      <span slot="heading">Schedule</span>
+      Review, approve and manage bookings by day.
+      <div slot="actions" class="flex flex-wrap items-center gap-2">
         <ui-button id="prev" variant="secondary" outline size="sm" aria-label="Previous day"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></ui-button>
         <b id="range" class="min-w-44 text-center text-sm font-semibold text-white" aria-live="polite"></b>
         <ui-button id="next" variant="secondary" outline size="sm" aria-label="Next day"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></ui-button>
@@ -29,7 +27,7 @@ require __DIR__ . '/_head.php';
           <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>New reservation
         </a>
       </div>
-    </div>
+    </ui-page-header>
 
     <section class="grid grid-cols-2 gap-3.5 lg:grid-cols-4" aria-label="Key numbers">
       <ui-card><ui-stat id="k-pending" label="Pending review" value="–" caption="Upcoming, all days" size="lg"></ui-stat></ui-card>

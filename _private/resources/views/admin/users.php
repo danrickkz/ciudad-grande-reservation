@@ -112,10 +112,10 @@ $tableRows = array_map(fn($u) => ['id' => (int)$u['id'], 'email' => $u['email'],
 $hidden = fn(string $action, int $id) => '<input type="hidden" name="csrf" value="' . e(csrf_token()) . '"><input type="hidden" name="action" value="' . $action . '"><input type="hidden" name="id" value="' . $id . '">';
 ?>
   <main class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-7">
-    <div>
-      <h1 class="text-3xl font-semibold tracking-tight text-white">Users</h1>
-      <p class="mt-2 max-w-2xl text-neutral-400">Who can sign in to the admin. <strong class="text-neutral-200">Admins</strong> can do everything, including Users, Rates and reading the Audit page. <strong class="text-neutral-200">Staff</strong> can do the daily work: approvals, schedule, reservations, payments and reports. <strong class="text-neutral-200">Auditors</strong> work from the Audit page: they check approved and paid reservations, mark them verified or flagged, and can edit a reservation's details and status (every edit is logged with a reason). Admins can edit reservations too. Disabled users can't sign in, and anyone signed in is signed out at once.</p>
-    </div>
+    <ui-page-header>
+      <span slot="heading">Users</span>
+      Who can sign in to the admin. <strong class="text-neutral-200">Admins</strong> can do everything, including Users, Rates and reading the Audit page. <strong class="text-neutral-200">Staff</strong> can do the daily work: approvals, schedule, reservations, payments and reports. <strong class="text-neutral-200">Auditors</strong> work from the Audit page: they check approved and paid reservations, mark them verified or flagged, and can edit a reservation's details and status (every edit is logged with a reason). Admins can edit reservations too. Disabled users can't sign in, and anyone signed in is signed out at once.
+    </ui-page-header>
 
     <ui-table label="Users" responsive columns="<?= e(json_encode($columns)) ?>" rows="<?= e(json_encode($tableRows)) ?>">
       <?php foreach ($users as $u): $id = (int)$u['id']; $self = $id === $admin['id']; $lock = $self ? ' disabled title="You can\'t change your own access"' : ''; ?>

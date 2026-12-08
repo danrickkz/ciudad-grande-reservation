@@ -69,12 +69,12 @@ $title = 'Audit';
 require __DIR__ . '/_head.php';
 ?>
   <main class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-7">
-    <div>
-      <h1 class="text-3xl font-semibold tracking-tight text-white">Audit</h1>
-      <p class="mt-2 max-w-3xl text-neutral-400">Approved and paid reservations. Check each amount, payment method, account name and reference number against the bank or e-wallet records, then mark it
+    <ui-page-header>
+      <span slot="heading">Audit</span>
+      Approved and paid reservations. Check each amount, payment method, account name and reference number against the bank or e-wallet records, then mark it
         <strong class="text-neutral-200">verified</strong>, or <strong class="text-neutral-200">flag</strong> it with a note from the reservation page.
-        If a reservation's status or payment changes later, its audit is cleared and it comes back to <em>To audit</em>.<?= $admin['is_auditor'] ? '' : ' You are viewing this page as an admin, so it is read-only.' ?></p>
-    </div>
+        If a reservation's status or payment changes later, its audit is cleared and it comes back to <em>To audit</em>.<?= $admin['is_auditor'] ? '' : ' You are viewing this page as an admin, so it is read-only.' ?>
+    </ui-page-header>
 
     <nav class="flex flex-wrap gap-2" aria-label="Audit status">
       <?php foreach ($tabs as $key => [$label]): $on = $key === $tab; ?>

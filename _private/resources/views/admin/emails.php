@@ -71,19 +71,17 @@ $title = 'Failed emails';
 require __DIR__ . '/_head.php';
 ?>
   <main class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-7">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <h1 class="text-3xl font-semibold tracking-tight text-white">Failed emails</h1>
-        <p class="mt-2 max-w-3xl text-neutral-400">Emails that could not be sent. A retry sends the email as the reservation is <em>now</em>: a payment email gets a new pay link and a fresh deadline,
-          and an email that no longer fits (for example a payment email for a reservation that was since cancelled) is skipped instead of sent.</p>
-      </div>
+    <ui-page-header>
+      <span slot="heading">Failed emails</span>
+      Emails that could not be sent. A retry sends the email as the reservation is <em>now</em>: a payment email gets a new pay link and a fresh deadline,
+          and an email that no longer fits (for example a payment email for a reservation that was since cancelled) is skipped instead of sent.
       <?php if ($tab === 'failed' && $failedCount): ?>
-      <form method="post" action="<?= $self ?>" data-confirm-title="Retry all failed emails?" data-confirm="Sends up to <?= RETRY_BATCH ?> at a time, oldest first. Payment emails get a fresh deadline." data-confirm-label="Retry all">
+      <form slot="actions" method="post" action="<?= $self ?>" data-confirm-title="Retry all failed emails?" data-confirm="Sends up to <?= RETRY_BATCH ?> at a time, oldest first. Payment emails get a fresh deadline." data-confirm-label="Retry all">
         <?= $hidden('retry_all') ?>
         <ui-button type="submit">Retry all (<?= $failedCount ?>)</ui-button>
       </form>
       <?php endif ?>
-    </div>
+    </ui-page-header>
 
     <nav class="flex gap-2" aria-label="Email status">
       <?php foreach (['failed' => "Failed ($failedCount)", 'done' => 'Sent or skipped'] as $key => $label): $on = $key === $tab; ?>

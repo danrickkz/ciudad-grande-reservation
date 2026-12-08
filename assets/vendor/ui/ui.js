@@ -253,34 +253,34 @@ var S = class extends HTMLElement {
 };
 S.elementStyles = [], S.shadowRootOptions = { mode: "open" }, S[y("elementProperties")] = /* @__PURE__ */ new Map(), S[y("finalized")] = /* @__PURE__ */ new Map(), v?.({ ReactiveElement: S }), (h.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/lit-html.js
-var C = globalThis, te = (e) => e, ne = C.trustedTypes, re = ne ? ne.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, ie = "$lit$", w = `lit$${Math.random().toFixed(9).slice(2)}$`, ae = "?" + w, oe = `<${ae}>`, T = document, se = () => T.createComment(""), ce = (e) => e === null || typeof e != "object" && typeof e != "function", le = Array.isArray, ue = (e) => le(e) || typeof e?.[Symbol.iterator] == "function", de = "[ 	\n\f\r]", E = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, fe = /-->/g, pe = />/g, D = RegExp(`>|${de}(?:([^\\s"'>=/]+)(${de}*=${de}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), me = /'/g, he = /"/g, ge = /^(?:script|style|textarea|title)$/i, _e = (e) => (t, ...n) => ({
+var C = globalThis, te = (e) => e, ne = C.trustedTypes, re = ne ? ne.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, ie = "$lit$", w = `lit$${Math.random().toFixed(9).slice(2)}$`, ae = "?" + w, oe = `<${ae}>`, T = document, E = () => T.createComment(""), D = (e) => e === null || typeof e != "object" && typeof e != "function", se = Array.isArray, ce = (e) => se(e) || typeof e?.[Symbol.iterator] == "function", le = "[ 	\n\f\r]", O = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, ue = /-->/g, de = />/g, k = RegExp(`>|${le}(?:([^\\s"'>=/]+)(${le}*=${le}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), fe = /'/g, pe = /"/g, me = /^(?:script|style|textarea|title)$/i, he = (e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
-}), O = _e(1), k = _e(2), A = Symbol.for("lit-noChange"), j = Symbol.for("lit-nothing"), ve = /* @__PURE__ */ new WeakMap(), M = T.createTreeWalker(T, 129);
-function ye(e, t) {
-	if (!le(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
+}), A = he(1), j = he(2), M = Symbol.for("lit-noChange"), N = Symbol.for("lit-nothing"), ge = /* @__PURE__ */ new WeakMap(), P = T.createTreeWalker(T, 129);
+function _e(e, t) {
+	if (!se(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
 	return re === void 0 ? t : re.createHTML(t);
 }
-var be = (e, t) => {
-	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = E;
+var ve = (e, t) => {
+	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = O;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
-		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === E ? c[1] === "!--" ? o = fe : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = D) : (ge.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = D) : o = pe : o === D ? c[0] === ">" ? (o = i ?? E, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? D : c[3] === "\"" ? he : me) : o === he || o === me ? o = D : o === fe || o === pe ? o = E : (o = D, i = void 0);
-		let d = o === D && e[t + 1].startsWith("/>") ? " " : "";
-		a += o === E ? n + oe : l >= 0 ? (r.push(s), n.slice(0, l) + ie + n.slice(l) + w + d) : n + w + (l === -2 ? t : d);
+		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === O ? c[1] === "!--" ? o = ue : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = k) : (me.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = k) : o = de : o === k ? c[0] === ">" ? (o = i ?? O, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? k : c[3] === "\"" ? pe : fe) : o === pe || o === fe ? o = k : o === ue || o === de ? o = O : (o = k, i = void 0);
+		let d = o === k && e[t + 1].startsWith("/>") ? " " : "";
+		a += o === O ? n + oe : l >= 0 ? (r.push(s), n.slice(0, l) + ie + n.slice(l) + w + d) : n + w + (l === -2 ? t : d);
 	}
-	return [ye(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
-}, xe = class e {
+	return [_e(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
+}, ye = class e {
 	constructor({ strings: t, _$litType$: n }, r) {
 		let i;
 		this.parts = [];
-		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = be(t, n);
-		if (this.el = e.createElement(l, r), M.currentNode = this.el.content, n === 2 || n === 3) {
+		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = ve(t, n);
+		if (this.el = e.createElement(l, r), P.currentNode = this.el.content, n === 2 || n === 3) {
 			let e = this.el.content.firstChild;
 			e.replaceWith(...e.childNodes);
 		}
-		for (; (i = M.nextNode()) !== null && c.length < s;) {
+		for (; (i = P.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
 				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(ie)) {
 					let t = u[o++], n = i.getAttribute(e).split(w), r = /([.?@])?(.*)/.exec(t);
@@ -289,21 +289,21 @@ var be = (e, t) => {
 						index: a,
 						name: r[2],
 						strings: n,
-						ctor: r[1] === "." ? we : r[1] === "?" ? Te : r[1] === "@" ? Ee : P
+						ctor: r[1] === "." ? Ce : r[1] === "?" ? we : r[1] === "@" ? Te : Se
 					}), i.removeAttribute(e);
 				} else e.startsWith(w) && (c.push({
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
-				if (ge.test(i.tagName)) {
+				if (me.test(i.tagName)) {
 					let e = i.textContent.split(w), t = e.length - 1;
 					if (t > 0) {
 						i.textContent = ne ? ne.emptyScript : "";
-						for (let n = 0; n < t; n++) i.append(e[n], se()), M.nextNode(), c.push({
+						for (let n = 0; n < t; n++) i.append(e[n], E()), P.nextNode(), c.push({
 							type: 2,
 							index: ++a
 						});
-						i.append(e[t], se());
+						i.append(e[t], E());
 					}
 				}
 			} else if (i.nodeType === 8) {
@@ -327,12 +327,12 @@ var be = (e, t) => {
 		return n.innerHTML = e, n;
 	}
 };
-function N(e, t, n = e, r) {
-	if (t === A) return t;
-	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = ce(t) ? void 0 : t._$litDirective$;
-	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = N(e, i._$AS(e, t.values), i, r)), t;
+function F(e, t, n = e, r) {
+	if (t === M) return t;
+	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = D(t) ? void 0 : t._$litDirective$;
+	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = F(e, i._$AS(e, t.values), i, r)), t;
 }
-var Se = class {
+var be = class {
 	constructor(e, t) {
 		this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
 	}
@@ -344,27 +344,27 @@ var Se = class {
 	}
 	u(e) {
 		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? T).importNode(t, !0);
-		M.currentNode = r;
-		let i = M.nextNode(), a = 0, o = 0, s = n[0];
+		P.currentNode = r;
+		let i = P.nextNode(), a = 0, o = 0, s = n[0];
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new Ce(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new De(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new xe(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new Ee(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
-			a !== s?.index && (i = M.nextNode(), a++);
+			a !== s?.index && (i = P.nextNode(), a++);
 		}
-		return M.currentNode = T, r;
+		return P.currentNode = T, r;
 	}
 	p(e) {
 		let t = 0;
 		for (let n of this._$AV) n !== void 0 && (n.strings === void 0 ? n._$AI(e[t]) : (n._$AI(e, n, t), t += n.strings.length - 2)), t++;
 	}
-}, Ce = class e {
+}, xe = class e {
 	get _$AU() {
 		return this._$AM?._$AU ?? this._$Cv;
 	}
 	constructor(e, t, n, r) {
-		this.type = 2, this._$AH = j, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
+		this.type = 2, this._$AH = N, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
 	}
 	get parentNode() {
 		let e = this._$AA.parentNode, t = this._$AM;
@@ -377,7 +377,7 @@ var Se = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = N(this, e, t), ce(e) ? e === j || e == null || e === "" ? (this._$AH !== j && this._$AR(), this._$AH = j) : e !== this._$AH && e !== A && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? ue(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = F(this, e, t), D(e) ? e === N || e == null || e === "" ? (this._$AH !== N && this._$AR(), this._$AH = N) : e !== this._$AH && e !== M && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? ce(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -386,24 +386,24 @@ var Se = class {
 		this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
 	}
 	_(e) {
-		this._$AH !== j && ce(this._$AH) ? this._$AA.nextSibling.data = e : this.T(T.createTextNode(e)), this._$AH = e;
+		this._$AH !== N && D(this._$AH) ? this._$AA.nextSibling.data = e : this.T(T.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
-		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = xe.createElement(ye(n.h, n.h[0]), this.options)), n);
+		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = ye.createElement(_e(n.h, n.h[0]), this.options)), n);
 		if (this._$AH?._$AD === r) this._$AH.p(t);
 		else {
-			let e = new Se(r, this), n = e.u(this.options);
+			let e = new be(r, this), n = e.u(this.options);
 			e.p(t), this.T(n), this._$AH = e;
 		}
 	}
 	_$AC(e) {
-		let t = ve.get(e.strings);
-		return t === void 0 && ve.set(e.strings, t = new xe(e)), t;
+		let t = ge.get(e.strings);
+		return t === void 0 && ge.set(e.strings, t = new ye(e)), t;
 	}
 	k(t) {
-		le(this._$AH) || (this._$AH = [], this._$AR());
+		se(this._$AH) || (this._$AH = [], this._$AR());
 		let n = this._$AH, r, i = 0;
-		for (let a of t) i === n.length ? n.push(r = new e(this.O(se()), this.O(se()), this, this.options)) : r = n[i], r._$AI(a), i++;
+		for (let a of t) i === n.length ? n.push(r = new e(this.O(E()), this.O(E()), this, this.options)) : r = n[i], r._$AI(a), i++;
 		i < n.length && (this._$AR(r && r._$AB.nextSibling, i), n.length = i);
 	}
 	_$AR(e = this._$AA.nextSibling, t) {
@@ -415,7 +415,7 @@ var Se = class {
 	setConnected(e) {
 		this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
 	}
-}, P = class {
+}, Se = class {
 	get tagName() {
 		return this.element.tagName;
 	}
@@ -423,47 +423,47 @@ var Se = class {
 		return this._$AM._$AU;
 	}
 	constructor(e, t, n, r, i) {
-		this.type = 1, this._$AH = j, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = j;
+		this.type = 1, this._$AH = N, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = N;
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = N(this, e, t, 0), a = !ce(e) || e !== this._$AH && e !== A, a && (this._$AH = e);
+		if (i === void 0) e = F(this, e, t, 0), a = !D(e) || e !== this._$AH && e !== M, a && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = N(this, r[n + o], t, o), s === A && (s = this._$AH[o]), a ||= !ce(s) || s !== this._$AH[o], s === j ? e = j : e !== j && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) s = F(this, r[n + o], t, o), s === M && (s = this._$AH[o]), a ||= !D(s) || s !== this._$AH[o], s === N ? e = N : e !== N && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
 	j(e) {
-		e === j ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
+		e === N ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, we = class extends P {
+}, Ce = class extends Se {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
-		this.element[this.name] = e === j ? void 0 : e;
+		this.element[this.name] = e === N ? void 0 : e;
 	}
-}, Te = class extends P {
+}, we = class extends Se {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
-		this.element.toggleAttribute(this.name, !!e && e !== j);
+		this.element.toggleAttribute(this.name, !!e && e !== N);
 	}
-}, Ee = class extends P {
+}, Te = class extends Se {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
 	_$AI(e, t = this) {
-		if ((e = N(this, e, t, 0) ?? j) === A) return;
-		let n = this._$AH, r = e === j && n !== j || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== j && (n === j || r);
+		if ((e = F(this, e, t, 0) ?? N) === M) return;
+		let n = this._$AH, r = e === N && n !== N || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== N && (n === N || r);
 		r && this.element.removeEventListener(this.name, this, n), i && this.element.addEventListener(this.name, this, e), this._$AH = e;
 	}
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, De = class {
+}, Ee = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -471,33 +471,33 @@ var Se = class {
 		return this._$AM._$AU;
 	}
 	_$AI(e) {
-		N(this, e);
+		F(this, e);
 	}
-}, Oe = {
+}, De = {
 	M: ie,
 	P: w,
 	A: ae,
 	C: 1,
-	L: be,
-	R: Se,
-	D: ue,
-	V: N,
-	I: Ce,
-	H: P,
-	N: Te,
-	U: Ee,
-	B: we,
-	F: De
+	L: ve,
+	R: be,
+	D: ce,
+	V: F,
+	I: xe,
+	H: Se,
+	N: we,
+	U: Te,
+	B: Ce,
+	F: Ee
 };
-(0, C.litHtmlPolyfillSupport)?.(xe, Ce), (C.litHtmlVersions ??= []).push("3.3.3");
-var ke = (e, t, n) => {
+(0, C.litHtmlPolyfillSupport)?.(ye, xe), (C.litHtmlVersions ??= []).push("3.3.3");
+var Oe = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new Ce(t.insertBefore(se(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new xe(t.insertBefore(E(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, Ae = globalThis, je = class extends S {
+}, ke = globalThis, Ae = class extends S {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -507,7 +507,7 @@ var ke = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = ke(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = Oe(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -516,13 +516,13 @@ var ke = (e, t, n) => {
 		super.disconnectedCallback(), this._$Do?.setConnected(!1);
 	}
 	render() {
-		return A;
+		return M;
 	}
 };
-je._$litElement$ = !0, je.finalized = !0, Ae.litElementHydrateSupport?.({ LitElement: je }), (0, Ae.litElementPolyfillSupport)?.({ LitElement: je }), (Ae.litElementVersions ??= []).push("4.2.2");
+Ae._$litElement$ = !0, Ae.finalized = !0, ke.litElementHydrateSupport?.({ LitElement: Ae }), (0, ke.litElementPolyfillSupport)?.({ LitElement: Ae }), (ke.litElementVersions ??= []).push("4.2.2");
 // src/tw-element.js
-var Me = a("/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */\n@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:block))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-translate-z:0;--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-border-style:solid;--tw-gradient-position:initial;--tw-gradient-from:#0000;--tw-gradient-via:#0000;--tw-gradient-to:#0000;--tw-gradient-stops:initial;--tw-gradient-via-stops:initial;--tw-gradient-from-position:0%;--tw-gradient-via-position:50%;--tw-gradient-to-position:100%;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial;--tw-ordinal:initial;--tw-slashed-zero:initial;--tw-numeric-figure:initial;--tw-numeric-spacing:initial;--tw-numeric-fraction:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000;--tw-outline-style:solid;--tw-backdrop-blur:initial;--tw-backdrop-brightness:initial;--tw-backdrop-contrast:initial;--tw-backdrop-grayscale:initial;--tw-backdrop-hue-rotate:initial;--tw-backdrop-invert:initial;--tw-backdrop-opacity:initial;--tw-backdrop-saturate:initial;--tw-backdrop-sepia:initial;--tw-duration:initial;--tw-contain-size:initial;--tw-contain-layout:initial;--tw-contain-paint:initial;--tw-contain-style:initial}}}@layer theme{:root,:host{--font-sans:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\";--font-mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace;--color-slate-100:oklch(96.8% .007 247.896);--color-slate-200:oklch(92.9% .013 255.508);--color-slate-700:oklch(37.2% .044 257.287);--color-slate-800:oklch(27.9% .041 260.031);--color-slate-900:oklch(20.8% .042 265.755);--color-black:#000;--color-white:#fff;--spacing:var(--ui-spacing,.25rem);--container-md:28rem;--container-xl:36rem;--container-3xl:48rem;--text-xs:.75rem;--text-xs--line-height:calc(1 / .75);--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--text-base:1rem;--text-base--line-height:calc(1.5 / 1);--text-lg:1.125rem;--text-lg--line-height:calc(1.75 / 1.125);--text-xl:1.25rem;--text-xl--line-height:calc(1.75 / 1.25);--text-2xl:1.5rem;--text-2xl--line-height:calc(2 / 1.5);--text-3xl:1.875rem;--text-3xl--line-height:calc(2.25 / 1.875);--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5 / 2.25);--text-5xl:3rem;--text-5xl--line-height:1;--text-7xl:4.5rem;--text-7xl--line-height:1;--font-weight-medium:500;--font-weight-semibold:600;--font-weight-bold:700;--font-weight-black:900;--tracking-tighter:-.05em;--tracking-tight:-.025em;--tracking-wide:.025em;--tracking-wider:.05em;--leading-relaxed:1.625;--radius-sm:.25rem;--animate-spin:spin 1s linear infinite;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono);--color-primary:var(--ui-primary,#047857);--color-primary-hover:var(--ui-primary-hover,#065f46);--color-border:var(--ui-border,#cbd5e1);--color-surface:var(--ui-surface,#fff);--color-text:var(--ui-text,#0f172a);--color-muted:var(--ui-muted,#64748b);--color-success:var(--ui-success,#16a34a);--color-warning:var(--ui-warning,#d97706);--color-danger:var(--ui-danger,#dc2626);--color-info:var(--ui-info,#0284c7);--radius-ui:var(--ui-radius,.375rem)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring:where(:not(iframe)){outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab, currentcolor 50%, transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}:host{font-family:inherit;line-height:inherit}:host([hidden]){display:none!important}}@layer components;@layer utilities{.\\@container{container-type:inline-size}.pointer-events-none{pointer-events:none}.sr-only{clip-path:inset(50%);white-space:nowrap;border-width:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}.absolute{position:absolute}.fixed{position:fixed}.relative{position:relative}.static{position:static}.sticky{position:sticky}.inset-0{inset:0}.inset-auto{inset:auto}.inset-x-0{inset-inline:0}.inset-x-3{inset-inline:calc(var(--spacing) * 3)}.inset-y-0{inset-block:0}.-top-1\\.5{top:calc(var(--spacing) * -1.5)}.-top-8{top:calc(var(--spacing) * -8)}.top-0{top:0}.top-0\\.5{top:calc(var(--spacing) * .5)}.top-4{top:calc(var(--spacing) * 4)}.-right-8{right:calc(var(--spacing) * -8)}.right-0{right:0}.right-2{right:calc(var(--spacing) * 2)}.right-3{right:calc(var(--spacing) * 3)}.right-4{right:calc(var(--spacing) * 4)}.-bottom-0\\.5{bottom:calc(var(--spacing) * -.5)}.bottom-0{bottom:0}.bottom-3{bottom:calc(var(--spacing) * 3)}.-left-2{left:calc(var(--spacing) * -2)}.left-0{left:0}.left-0\\.5{left:calc(var(--spacing) * .5)}.isolate{isolation:isolate}.-z-10{z-index:calc(10 * -1)}.z-10{z-index:10}.z-20{z-index:20}.z-\\[1\\]{z-index:1}.col-span-2{grid-column:span 2/span 2}.container{width:100%}@media (width>=40rem){.container{max-width:40rem}}@media (width>=48rem){.container{max-width:48rem}}@media (width>=64rem){.container{max-width:64rem}}@media (width>=80rem){.container{max-width:80rem}}@media (width>=96rem){.container{max-width:96rem}}.m-0{margin:0}.m-1{margin:var(--spacing)}.m-auto{margin:auto}.mx-1{margin-inline:var(--spacing)}.mx-auto{margin-inline:auto}.mt-0\\.5{margin-top:calc(var(--spacing) * .5)}.mt-1{margin-top:var(--spacing)}.mt-2{margin-top:calc(var(--spacing) * 2)}.mt-6{margin-top:calc(var(--spacing) * 6)}.-mr-1{margin-right:calc(var(--spacing) * -1)}.mr-auto{margin-right:auto}.mb-0\\.5{margin-bottom:calc(var(--spacing) * .5)}.mb-1{margin-bottom:var(--spacing)}.mb-2{margin-bottom:calc(var(--spacing) * 2)}.mb-4{margin-bottom:calc(var(--spacing) * 4)}.mb-6{margin-bottom:calc(var(--spacing) * 6)}.-ml-2{margin-left:calc(var(--spacing) * -2)}.-ml-px{margin-left:-1px}.ml-1{margin-left:var(--spacing)}.ml-6{margin-left:calc(var(--spacing) * 6)}.ml-auto{margin-left:auto}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.hidden\\!{display:none!important}.inline{display:inline}.inline-block{display:inline-block}.inline-flex{display:inline-flex}.table{display:table}.aspect-square{aspect-ratio:1}.size-2{width:calc(var(--spacing) * 2);height:calc(var(--spacing) * 2)}.size-2\\.5{width:calc(var(--spacing) * 2.5);height:calc(var(--spacing) * 2.5)}.size-3{width:calc(var(--spacing) * 3);height:calc(var(--spacing) * 3)}.size-3\\.5{width:calc(var(--spacing) * 3.5);height:calc(var(--spacing) * 3.5)}.size-4{width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4)}.size-5{width:calc(var(--spacing) * 5);height:calc(var(--spacing) * 5)}.size-6{width:calc(var(--spacing) * 6);height:calc(var(--spacing) * 6)}.size-7{width:calc(var(--spacing) * 7);height:calc(var(--spacing) * 7)}.size-8{width:calc(var(--spacing) * 8);height:calc(var(--spacing) * 8)}.size-9{width:calc(var(--spacing) * 9);height:calc(var(--spacing) * 9)}.size-10{width:calc(var(--spacing) * 10);height:calc(var(--spacing) * 10)}.size-12{width:calc(var(--spacing) * 12);height:calc(var(--spacing) * 12)}.size-16{width:calc(var(--spacing) * 16);height:calc(var(--spacing) * 16)}.size-24{width:calc(var(--spacing) * 24);height:calc(var(--spacing) * 24)}.size-32{width:calc(var(--spacing) * 32);height:calc(var(--spacing) * 32)}.size-\\[1em\\]{width:1em;height:1em}.size-full{width:100%;height:100%}.h-0\\.5{height:calc(var(--spacing) * .5)}.h-1{height:var(--spacing)}.h-1\\.5{height:calc(var(--spacing) * 1.5)}.h-2{height:calc(var(--spacing) * 2)}.h-2\\.5{height:calc(var(--spacing) * 2.5)}.h-3{height:calc(var(--spacing) * 3)}.h-6{height:calc(var(--spacing) * 6)}.h-9{height:calc(var(--spacing) * 9)}.h-10{height:calc(var(--spacing) * 10)}.h-full{height:100%}.h-px{height:1px}.max-h-72{max-height:calc(var(--spacing) * 72)}.max-h-\\[calc\\(100dvh-2rem\\)\\]{max-height:calc(100dvh - 2rem)}.max-h-\\[inherit\\]{max-height:inherit}.min-h-0{min-height:0}.min-h-6{min-height:calc(var(--spacing) * 6)}.min-h-16{min-height:calc(var(--spacing) * 16)}.min-h-28{min-height:calc(var(--spacing) * 28)}.w-0\\.5{width:calc(var(--spacing) * .5)}.w-7{width:calc(var(--spacing) * 7)}.w-10{width:calc(var(--spacing) * 10)}.w-11{width:calc(var(--spacing) * 11)}.w-12{width:calc(var(--spacing) * 12)}.w-20{width:calc(var(--spacing) * 20)}.w-24{width:calc(var(--spacing) * 24)}.w-40{width:calc(var(--spacing) * 40)}.w-48{width:calc(var(--spacing) * 48)}.w-\\[calc\\(100\\%-2rem\\)\\]{width:calc(100% - 2rem)}.w-full{width:100%}.w-max{width:max-content}.max-w-3xl{max-width:var(--container-3xl)}.max-w-full{max-width:100%}.max-w-md{max-width:var(--container-md)}.max-w-xl{max-width:var(--container-xl)}.min-w-0{min-width:0}.min-w-9{min-width:calc(var(--spacing) * 9)}.min-w-10{min-width:calc(var(--spacing) * 10)}.min-w-12{min-width:calc(var(--spacing) * 12)}.min-w-16{min-width:calc(var(--spacing) * 16)}.min-w-40{min-width:calc(var(--spacing) * 40)}.min-w-48{min-width:calc(var(--spacing) * 48)}.min-w-full{min-width:100%}.flex-1{flex:1}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.border-separate{border-collapse:separate}.border-spacing-0{--tw-border-spacing-x:0px;--tw-border-spacing-y:0px;border-spacing:var(--tw-border-spacing-x) var(--tw-border-spacing-y)}.-translate-y-1\\/2{--tw-translate-y:calc(calc(1 / 2 * 100%) * -1);translate:var(--tw-translate-x) var(--tw-translate-y)}.-translate-y-full{--tw-translate-y:-100%;translate:var(--tw-translate-x) var(--tw-translate-y)}.translate-y-0{--tw-translate-y:0px;translate:var(--tw-translate-x) var(--tw-translate-y)}.rotate-90{rotate:90deg}.rotate-180{rotate:180deg}.transform{transform:var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, )}.animate-spin{animation:var(--animate-spin)}.cursor-\\[inherit\\]{cursor:inherit}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.resize{resize:both}.resize-y{resize:vertical}.list-none{list-style-type:none}.appearance-none{appearance:none}.auto-cols-fr{grid-auto-columns:minmax(0,1fr)}.grid-flow-col{grid-auto-flow:column}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}.grid-cols-\\[1fr_auto\\]{grid-template-columns:1fr auto}.grid-cols-\\[auto_1fr_auto\\]{grid-template-columns:auto 1fr auto}.grid-cols-\\[repeat\\(auto-fit\\,minmax\\(14rem\\,1fr\\)\\)\\]{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}.flex-col{flex-direction:column}.flex-row-reverse{flex-direction:row-reverse}.flex-wrap{flex-wrap:wrap}.items-baseline{align-items:baseline}.items-center{align-items:center}.items-end{align-items:flex-end}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.justify-end{justify-content:flex-end}.justify-start{justify-content:flex-start}.gap-0{gap:0}.gap-0\\.5{gap:calc(var(--spacing) * .5)}.gap-1{gap:var(--spacing)}.gap-1\\.5{gap:calc(var(--spacing) * 1.5)}.gap-2{gap:calc(var(--spacing) * 2)}.gap-3{gap:calc(var(--spacing) * 3)}.gap-4{gap:calc(var(--spacing) * 4)}.gap-5{gap:calc(var(--spacing) * 5)}.gap-6{gap:calc(var(--spacing) * 6)}.gap-8{gap:calc(var(--spacing) * 8)}.gap-x-3{column-gap:calc(var(--spacing) * 3)}.gap-x-4{column-gap:calc(var(--spacing) * 4)}.gap-x-5{column-gap:calc(var(--spacing) * 5)}.gap-x-6{column-gap:calc(var(--spacing) * 6)}.gap-x-8{column-gap:calc(var(--spacing) * 8)}.gap-y-1{row-gap:var(--spacing)}.gap-y-2{row-gap:calc(var(--spacing) * 2)}.gap-y-4{row-gap:calc(var(--spacing) * 4)}.self-center{align-self:center}.self-stretch{align-self:stretch}.justify-self-start{justify-self:flex-start}.truncate{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:.25rem}.rounded-\\[0\\.3rem\\]{border-radius:.3rem}.rounded-\\[inherit\\]{border-radius:inherit}.rounded-full{border-radius:2147483647px}.rounded-sm{border-radius:var(--radius-sm)}.rounded-ui{border-radius:var(--radius-ui)}.rounded-t-\\[inherit\\]{border-top-left-radius:inherit;border-top-right-radius:inherit}.rounded-t-ui{border-top-left-radius:var(--radius-ui);border-top-right-radius:var(--radius-ui)}.rounded-l-\\[1\\.25rem\\]{border-top-left-radius:1.25rem;border-bottom-left-radius:1.25rem}.rounded-l-ui{border-top-left-radius:var(--radius-ui);border-bottom-left-radius:var(--radius-ui)}.rounded-r-ui{border-top-right-radius:var(--radius-ui);border-bottom-right-radius:var(--radius-ui)}.rounded-b-\\[inherit\\]{border-bottom-right-radius:inherit;border-bottom-left-radius:inherit}.rounded-b-ui{border-bottom-right-radius:var(--radius-ui);border-bottom-left-radius:var(--radius-ui)}.border{border-style:var(--tw-border-style);border-width:1px}.border-2{border-style:var(--tw-border-style);border-width:2px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-t-2{border-top-style:var(--tw-border-style);border-top-width:2px}.border-r{border-right-style:var(--tw-border-style);border-right-width:1px}.border-b{border-bottom-style:var(--tw-border-style);border-bottom-width:1px}.border-b-2{border-bottom-style:var(--tw-border-style);border-bottom-width:2px}.border-b-4{border-bottom-style:var(--tw-border-style);border-bottom-width:4px}.border-l{border-left-style:var(--tw-border-style);border-left-width:1px}.border-dashed{--tw-border-style:dashed;border-style:dashed}.border-border{border-color:var(--color-border)}.border-danger,.border-danger\\/20{border-color:var(--color-danger)}@supports (color:color-mix(in lab, red, red)){.border-danger\\/20{border-color:color-mix(in oklab, var(--color-danger) 20%, transparent)}}.border-danger\\/40{border-color:var(--color-danger)}@supports (color:color-mix(in lab, red, red)){.border-danger\\/40{border-color:color-mix(in oklab, var(--color-danger) 40%, transparent)}}.border-info,.border-info\\/20{border-color:var(--color-info)}@supports (color:color-mix(in lab, red, red)){.border-info\\/20{border-color:color-mix(in oklab, var(--color-info) 20%, transparent)}}.border-muted,.border-muted\\/20{border-color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.border-muted\\/20{border-color:color-mix(in oklab, var(--color-muted) 20%, transparent)}}.border-muted\\/50{border-color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.border-muted\\/50{border-color:color-mix(in oklab, var(--color-muted) 50%, transparent)}}.border-primary,.border-primary\\/20{border-color:var(--color-primary)}@supports (color:color-mix(in lab, red, red)){.border-primary\\/20{border-color:color-mix(in oklab, var(--color-primary) 20%, transparent)}}.border-primary\\/30{border-color:var(--color-primary)}@supports (color:color-mix(in lab, red, red)){.border-primary\\/30{border-color:color-mix(in oklab, var(--color-primary) 30%, transparent)}}.border-slate-200{border-color:var(--color-slate-200)}.border-slate-700{border-color:var(--color-slate-700)}.border-slate-900{border-color:var(--color-slate-900)}.border-success,.border-success\\/20{border-color:var(--color-success)}@supports (color:color-mix(in lab, red, red)){.border-success\\/20{border-color:color-mix(in oklab, var(--color-success) 20%, transparent)}}.border-transparent{border-color:#0000}.border-warning,.border-warning\\/20{border-color:var(--color-warning)}@supports (color:color-mix(in lab, red, red)){.border-warning\\/20{border-color:color-mix(in oklab, var(--color-warning) 20%, transparent)}}.border-white{border-color:var(--color-white)}.border-t-danger{border-top-color:var(--color-danger)}.border-t-primary{border-top-color:var(--color-primary)}.border-t-success{border-top-color:var(--color-success)}.border-t-warning{border-top-color:var(--color-warning)}.border-l-white\\/30{border-left-color:#ffffff4d}@supports (color:color-mix(in lab, red, red)){.border-l-white\\/30{border-left-color:color-mix(in oklab, var(--color-white) 30%, transparent)}}.bg-border{background-color:var(--color-border)}.bg-danger,.bg-danger\\/10{background-color:var(--color-danger)}@supports (color:color-mix(in lab, red, red)){.bg-danger\\/10{background-color:color-mix(in oklab, var(--color-danger) 10%, transparent)}}.bg-danger\\/15{background-color:var(--color-danger)}@supports (color:color-mix(in lab, red, red)){.bg-danger\\/15{background-color:color-mix(in oklab, var(--color-danger) 15%, transparent)}}.bg-info,.bg-info\\/10{background-color:var(--color-info)}@supports (color:color-mix(in lab, red, red)){.bg-info\\/10{background-color:color-mix(in oklab, var(--color-info) 10%, transparent)}}.bg-info\\/15{background-color:var(--color-info)}@supports (color:color-mix(in lab, red, red)){.bg-info\\/15{background-color:color-mix(in oklab, var(--color-info) 15%, transparent)}}.bg-muted,.bg-muted\\/5{background-color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.bg-muted\\/5{background-color:color-mix(in oklab, var(--color-muted) 5%, transparent)}}.bg-muted\\/10{background-color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.bg-muted\\/10{background-color:color-mix(in oklab, var(--color-muted) 10%, transparent)}}.bg-muted\\/15{background-color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.bg-muted\\/15{background-color:color-mix(in oklab, var(--color-muted) 15%, transparent)}}.bg-muted\\/20{background-color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.bg-muted\\/20{background-color:color-mix(in oklab, var(--color-muted) 20%, transparent)}}.bg-muted\\/25{background-color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.bg-muted\\/25{background-color:color-mix(in oklab, var(--color-muted) 25%, transparent)}}.bg-muted\\/30{background-color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.bg-muted\\/30{background-color:color-mix(in oklab, var(--color-muted) 30%, transparent)}}.bg-primary,.bg-primary\\/5{background-color:var(--color-primary)}@supports (color:color-mix(in lab, red, red)){.bg-primary\\/5{background-color:color-mix(in oklab, var(--color-primary) 5%, transparent)}}.bg-primary\\/10{background-color:var(--color-primary)}@supports (color:color-mix(in lab, red, red)){.bg-primary\\/10{background-color:color-mix(in oklab, var(--color-primary) 10%, transparent)}}.bg-primary\\/15{background-color:var(--color-primary)}@supports (color:color-mix(in lab, red, red)){.bg-primary\\/15{background-color:color-mix(in oklab, var(--color-primary) 15%, transparent)}}.bg-primary\\/25{background-color:var(--color-primary)}@supports (color:color-mix(in lab, red, red)){.bg-primary\\/25{background-color:color-mix(in oklab, var(--color-primary) 25%, transparent)}}.bg-slate-900{background-color:var(--color-slate-900)}.bg-success,.bg-success\\/10{background-color:var(--color-success)}@supports (color:color-mix(in lab, red, red)){.bg-success\\/10{background-color:color-mix(in oklab, var(--color-success) 10%, transparent)}}.bg-success\\/15{background-color:var(--color-success)}@supports (color:color-mix(in lab, red, red)){.bg-success\\/15{background-color:color-mix(in oklab, var(--color-success) 15%, transparent)}}.bg-surface,.bg-surface\\/15{background-color:var(--color-surface)}@supports (color:color-mix(in lab, red, red)){.bg-surface\\/15{background-color:color-mix(in oklab, var(--color-surface) 15%, transparent)}}.bg-text{background-color:var(--color-text)}.bg-transparent{background-color:#0000}.bg-warning,.bg-warning\\/10{background-color:var(--color-warning)}@supports (color:color-mix(in lab, red, red)){.bg-warning\\/10{background-color:color-mix(in oklab, var(--color-warning) 10%, transparent)}}.bg-warning\\/15{background-color:var(--color-warning)}@supports (color:color-mix(in lab, red, red)){.bg-warning\\/15{background-color:color-mix(in oklab, var(--color-warning) 15%, transparent)}}.bg-white{background-color:var(--color-white)}.bg-linear-to-br{--tw-gradient-position:to bottom right}@supports (background-image:linear-gradient(in lab, red, red)){.bg-linear-to-br{--tw-gradient-position:to bottom right in oklab}}.bg-linear-to-br{background-image:linear-gradient(var(--tw-gradient-stops))}.bg-linear-to-r{--tw-gradient-position:to right}@supports (background-image:linear-gradient(in lab, red, red)){.bg-linear-to-r{--tw-gradient-position:to right in oklab}}.bg-linear-to-r{background-image:linear-gradient(var(--tw-gradient-stops))}.from-info{--tw-gradient-from:var(--color-info);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.from-primary{--tw-gradient-from:var(--color-primary);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.via-primary{--tw-gradient-via:var(--color-primary);--tw-gradient-via-stops:var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-via-stops)}.to-danger{--tw-gradient-to:var(--color-danger);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.to-info{--tw-gradient-to:var(--color-info);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.fill-danger,.fill-danger\\/15{fill:var(--color-danger)}@supports (color:color-mix(in lab, red, red)){.fill-danger\\/15{fill:color-mix(in oklab, var(--color-danger) 15%, transparent)}}.fill-info,.fill-info\\/15{fill:var(--color-info)}@supports (color:color-mix(in lab, red, red)){.fill-info\\/15{fill:color-mix(in oklab, var(--color-info) 15%, transparent)}}.fill-primary,.fill-primary\\/15{fill:var(--color-primary)}@supports (color:color-mix(in lab, red, red)){.fill-primary\\/15{fill:color-mix(in oklab, var(--color-primary) 15%, transparent)}}.fill-success,.fill-success\\/15{fill:var(--color-success)}@supports (color:color-mix(in lab, red, red)){.fill-success\\/15{fill:color-mix(in oklab, var(--color-success) 15%, transparent)}}.fill-warning,.fill-warning\\/15{fill:var(--color-warning)}@supports (color:color-mix(in lab, red, red)){.fill-warning\\/15{fill:color-mix(in oklab, var(--color-warning) 15%, transparent)}}.stroke-danger{stroke:var(--color-danger)}.stroke-info{stroke:var(--color-info)}.stroke-muted,.stroke-muted\\/20{stroke:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.stroke-muted\\/20{stroke:color-mix(in oklab, var(--color-muted) 20%, transparent)}}.stroke-primary{stroke:var(--color-primary)}.stroke-success{stroke:var(--color-success)}.stroke-warning{stroke:var(--color-warning)}.stroke-white{stroke:var(--color-white)}.object-cover{object-fit:cover}.p-0{padding:0}.p-0\\.5{padding:calc(var(--spacing) * .5)}.p-1{padding:var(--spacing)}.p-2{padding:calc(var(--spacing) * 2)}.p-4{padding:calc(var(--spacing) * 4)}.p-5{padding:calc(var(--spacing) * 5)}.p-6{padding:calc(var(--spacing) * 6)}.p-8{padding:calc(var(--spacing) * 8)}.px-0{padding-inline:0}.px-1{padding-inline:var(--spacing)}.px-1\\.5{padding-inline:calc(var(--spacing) * 1.5)}.px-2{padding-inline:calc(var(--spacing) * 2)}.px-2\\.5{padding-inline:calc(var(--spacing) * 2.5)}.px-3{padding-inline:calc(var(--spacing) * 3)}.px-4{padding-inline:calc(var(--spacing) * 4)}.px-5{padding-inline:calc(var(--spacing) * 5)}.px-6{padding-inline:calc(var(--spacing) * 6)}.py-0{padding-block:0}.py-0\\.5{padding-block:calc(var(--spacing) * .5)}.py-1{padding-block:var(--spacing)}.py-1\\.5{padding-block:calc(var(--spacing) * 1.5)}.py-2{padding-block:calc(var(--spacing) * 2)}.py-2\\.5{padding-block:calc(var(--spacing) * 2.5)}.py-3{padding-block:calc(var(--spacing) * 3)}.py-3\\.5{padding-block:calc(var(--spacing) * 3.5)}.py-4{padding-block:calc(var(--spacing) * 4)}.py-5{padding-block:calc(var(--spacing) * 5)}.py-6{padding-block:calc(var(--spacing) * 6)}.py-8{padding-block:calc(var(--spacing) * 8)}.py-10{padding-block:calc(var(--spacing) * 10)}.py-16{padding-block:calc(var(--spacing) * 16)}.pt-1{padding-top:var(--spacing)}.pt-1\\.5{padding-top:calc(var(--spacing) * 1.5)}.pt-6{padding-top:calc(var(--spacing) * 6)}.pt-8{padding-top:calc(var(--spacing) * 8)}.pr-0{padding-right:0}.pr-1{padding-right:var(--spacing)}.pr-2{padding-right:calc(var(--spacing) * 2)}.pr-3{padding-right:calc(var(--spacing) * 3)}.pr-6{padding-right:calc(var(--spacing) * 6)}.pr-8{padding-right:calc(var(--spacing) * 8)}.pr-10{padding-right:calc(var(--spacing) * 10)}.pr-14{padding-right:calc(var(--spacing) * 14)}.pb-1{padding-bottom:var(--spacing)}.pb-1\\.5{padding-bottom:calc(var(--spacing) * 1.5)}.pb-2{padding-bottom:calc(var(--spacing) * 2)}.pb-5{padding-bottom:calc(var(--spacing) * 5)}.pb-6{padding-bottom:calc(var(--spacing) * 6)}.pl-3{padding-left:calc(var(--spacing) * 3)}.pl-4{padding-left:calc(var(--spacing) * 4)}.pl-6{padding-left:calc(var(--spacing) * 6)}.text-center{text-align:center}.text-left{text-align:left}.text-right{text-align:right}.align-middle{vertical-align:middle}.font-mono{font-family:var(--font-mono)}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-3xl{font-size:var(--text-3xl);line-height:var(--tw-leading,var(--text-3xl--line-height))}.text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}.text-5xl{font-size:var(--text-5xl);line-height:var(--tw-leading,var(--text-5xl--line-height))}.text-7xl{font-size:var(--text-7xl);line-height:var(--tw-leading,var(--text-7xl--line-height))}.text-base{font-size:var(--text-base);line-height:var(--tw-leading,var(--text-base--line-height))}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.text-\\[0\\.625rem\\]{font-size:.625rem}.text-\\[clamp\\(8rem\\,30vw\\,30rem\\)\\]{font-size:clamp(8rem,30vw,30rem)}.leading-4{--tw-leading:calc(var(--spacing) * 4);line-height:calc(var(--spacing) * 4)}.leading-none{--tw-leading:1;line-height:1}.leading-relaxed{--tw-leading:var(--leading-relaxed);line-height:var(--leading-relaxed)}.font-black{--tw-font-weight:var(--font-weight-black);font-weight:var(--font-weight-black)}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.font-semibold{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.tracking-tight{--tw-tracking:var(--tracking-tight);letter-spacing:var(--tracking-tight)}.tracking-tighter{--tw-tracking:var(--tracking-tighter);letter-spacing:var(--tracking-tighter)}.tracking-wide{--tw-tracking:var(--tracking-wide);letter-spacing:var(--tracking-wide)}.tracking-wider{--tw-tracking:var(--tracking-wider);letter-spacing:var(--tracking-wider)}.whitespace-nowrap{white-space:nowrap}.text-black\\/10{color:#0000001a}@supports (color:color-mix(in lab, red, red)){.text-black\\/10{color:color-mix(in oklab, var(--color-black) 10%, transparent)}}.text-danger{color:var(--color-danger)}.text-info{color:var(--color-info)}.text-muted,.text-muted\\/10{color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.text-muted\\/10{color:color-mix(in oklab, var(--color-muted) 10%, transparent)}}.text-muted\\/60{color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.text-muted\\/60{color:color-mix(in oklab, var(--color-muted) 60%, transparent)}}.text-primary{color:var(--color-primary)}.text-slate-900{color:var(--color-slate-900)}.text-success{color:var(--color-success)}.text-surface,.text-surface\\/40{color:var(--color-surface)}@supports (color:color-mix(in lab, red, red)){.text-surface\\/40{color:color-mix(in oklab, var(--color-surface) 40%, transparent)}}.text-text{color:var(--color-text)}.text-warning{color:var(--color-warning)}.text-white{color:var(--color-white)}.\\[text-transform\\:inherit\\]{text-transform:inherit}.normal-case{text-transform:none}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, )}.no-underline{text-decoration-line:none}.underline{text-decoration-line:underline}.underline-offset-2{text-underline-offset:2px}.accent-primary{accent-color:var(--color-primary)}.opacity-0{opacity:0}.opacity-25{opacity:.25}.opacity-50{opacity:.5}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.opacity-80{opacity:.8}.opacity-90{opacity:.9}.shadow{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px var(--tw-shadow-color,#00000040);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px var(--tw-shadow-color,#0000001a), 0 4px 6px -4px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-2{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-4{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-surface{--tw-ring-color:var(--color-surface)}.outline{outline-style:var(--tw-outline-style);outline-width:1px}.outline-2{outline-style:var(--tw-outline-style);outline-width:2px}.-outline-offset-2{outline-offset:calc(2px * -1)}.outline-primary{outline-color:var(--color-primary)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );backdrop-filter:var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, )}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-\\[height\\]{transition-property:height;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-\\[stroke-dasharray\\]{transition-property:stroke-dasharray;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-\\[width\\]{transition-property:width;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-colors{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-transform{transition-property:transform,translate,scale,rotate;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.duration-300{--tw-duration:.3s;transition-duration:.3s}.duration-500{--tw-duration:.5s;transition-duration:.5s}.contain-inline-size{--tw-contain-size:inline-size;contain:var(--tw-contain-size, ) var(--tw-contain-layout, ) var(--tw-contain-paint, ) var(--tw-contain-style, )}.outline-none{--tw-outline-style:none;outline-style:none}.select-none{-webkit-user-select:none;user-select:none}:is(:where(.peer):checked~.peer-checked\\:translate-x-5){--tw-translate-x:calc(var(--spacing) * 5);translate:var(--tw-translate-x) var(--tw-translate-y)}:is(:where(.peer):checked~.peer-checked\\:border-primary){border-color:var(--color-primary)}:is(:where(.peer):checked~.peer-checked\\:bg-primary){background-color:var(--color-primary)}:is(:where(.peer):checked~.peer-checked\\:opacity-100){opacity:1}:is(:where(.peer):focus-visible~.peer-focus-visible\\:outline-2){outline-style:var(--tw-outline-style);outline-width:2px}:is(:where(.peer):focus-visible~.peer-focus-visible\\:outline-offset-2){outline-offset:2px}:is(:where(.peer):focus-visible~.peer-focus-visible\\:outline-primary){outline-color:var(--color-primary)}.placeholder\\:text-muted::placeholder{color:var(--color-muted)}.last\\:border-b-0:last-child{border-bottom-style:var(--tw-border-style);border-bottom-width:0}.empty\\:hidden:empty{display:none}.focus-within\\:outline-2:focus-within{outline-style:var(--tw-outline-style);outline-width:2px}.focus-within\\:outline-offset-1:focus-within{outline-offset:1px}.focus-within\\:outline-offset-2:focus-within{outline-offset:2px}.focus-within\\:outline-primary:focus-within{outline-color:var(--color-primary)}@media (hover:hover){.hover\\:border-border:hover{border-color:var(--color-border)}.hover\\:border-primary-hover:hover{border-color:var(--color-primary-hover)}.hover\\:bg-danger\\/10:hover{background-color:var(--color-danger)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-danger\\/10:hover{background-color:color-mix(in oklab, var(--color-danger) 10%, transparent)}}.hover\\:bg-danger\\/90:hover{background-color:var(--color-danger)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-danger\\/90:hover{background-color:color-mix(in oklab, var(--color-danger) 90%, transparent)}}.hover\\:bg-info\\/10:hover{background-color:var(--color-info)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-info\\/10:hover{background-color:color-mix(in oklab, var(--color-info) 10%, transparent)}}.hover\\:bg-info\\/90:hover{background-color:var(--color-info)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-info\\/90:hover{background-color:color-mix(in oklab, var(--color-info) 90%, transparent)}}.hover\\:bg-muted\\/5:hover{background-color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-muted\\/5:hover{background-color:color-mix(in oklab, var(--color-muted) 5%, transparent)}}.hover\\:bg-muted\\/10:hover{background-color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-muted\\/10:hover{background-color:color-mix(in oklab, var(--color-muted) 10%, transparent)}}.hover\\:bg-primary-hover:hover{background-color:var(--color-primary-hover)}.hover\\:bg-primary\\/10:hover{background-color:var(--color-primary)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-primary\\/10:hover{background-color:color-mix(in oklab, var(--color-primary) 10%, transparent)}}.hover\\:bg-slate-100:hover{background-color:var(--color-slate-100)}.hover\\:bg-slate-800:hover{background-color:var(--color-slate-800)}.hover\\:bg-slate-900\\/10:hover{background-color:#0f172b1a}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-slate-900\\/10:hover{background-color:color-mix(in oklab, var(--color-slate-900) 10%, transparent)}}.hover\\:bg-success\\/10:hover{background-color:var(--color-success)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-success\\/10:hover{background-color:color-mix(in oklab, var(--color-success) 10%, transparent)}}.hover\\:bg-success\\/90:hover{background-color:var(--color-success)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-success\\/90:hover{background-color:color-mix(in oklab, var(--color-success) 90%, transparent)}}.hover\\:bg-warning\\/10:hover{background-color:var(--color-warning)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-warning\\/10:hover{background-color:color-mix(in oklab, var(--color-warning) 10%, transparent)}}.hover\\:bg-warning\\/90:hover{background-color:var(--color-warning)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-warning\\/90:hover{background-color:color-mix(in oklab, var(--color-warning) 90%, transparent)}}.hover\\:bg-white\\/10:hover{background-color:#ffffff1a}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-white\\/10:hover{background-color:color-mix(in oklab, var(--color-white) 10%, transparent)}}.hover\\:text-primary:hover{color:var(--color-primary)}.hover\\:text-text:hover{color:var(--color-text)}.hover\\:underline:hover{text-decoration-line:underline}}.focus-visible\\:z-10:focus-visible{z-index:10}.focus-visible\\:outline-2:focus-visible{outline-style:var(--tw-outline-style);outline-width:2px}.focus-visible\\:-outline-offset-2:focus-visible{outline-offset:calc(2px * -1)}.focus-visible\\:outline-offset-2:focus-visible{outline-offset:2px}.focus-visible\\:outline-primary:focus-visible{outline-color:var(--color-primary)}.disabled\\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\\:opacity-40:disabled{opacity:.4}.disabled\\:opacity-50:disabled{opacity:.5}.disabled\\:opacity-60:disabled{opacity:.6}@media (prefers-reduced-motion:reduce){.motion-reduce\\:animate-none{animation:none}.motion-reduce\\:transition-none{transition-property:none}}@container (width>=32rem){.\\@lg\\:px-10{padding-inline:calc(var(--spacing) * 10)}}}@property --tw-border-spacing-x{syntax:\"<length>\";inherits:false;initial-value:0}@property --tw-border-spacing-y{syntax:\"<length>\";inherits:false;initial-value:0}@property --tw-translate-x{syntax:\"*\";inherits:false;initial-value:0}@property --tw-translate-y{syntax:\"*\";inherits:false;initial-value:0}@property --tw-translate-z{syntax:\"*\";inherits:false;initial-value:0}@property --tw-rotate-x{syntax:\"*\";inherits:false}@property --tw-rotate-y{syntax:\"*\";inherits:false}@property --tw-rotate-z{syntax:\"*\";inherits:false}@property --tw-skew-x{syntax:\"*\";inherits:false}@property --tw-skew-y{syntax:\"*\";inherits:false}@property --tw-border-style{syntax:\"*\";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:\"*\";inherits:false}@property --tw-gradient-from{syntax:\"<color>\";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:\"<color>\";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:\"<color>\";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:\"*\";inherits:false}@property --tw-gradient-via-stops{syntax:\"*\";inherits:false}@property --tw-gradient-from-position{syntax:\"<length-percentage>\";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:\"<length-percentage>\";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:\"<length-percentage>\";inherits:false;initial-value:100%}@property --tw-leading{syntax:\"*\";inherits:false}@property --tw-font-weight{syntax:\"*\";inherits:false}@property --tw-tracking{syntax:\"*\";inherits:false}@property --tw-ordinal{syntax:\"*\";inherits:false}@property --tw-slashed-zero{syntax:\"*\";inherits:false}@property --tw-numeric-figure{syntax:\"*\";inherits:false}@property --tw-numeric-spacing{syntax:\"*\";inherits:false}@property --tw-numeric-fraction{syntax:\"*\";inherits:false}@property --tw-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:\"*\";inherits:false}@property --tw-shadow-alpha{syntax:\"<percentage>\";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:\"*\";inherits:false}@property --tw-inset-shadow-alpha{syntax:\"<percentage>\";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:\"*\";inherits:false}@property --tw-ring-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:\"*\";inherits:false}@property --tw-inset-ring-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:\"*\";inherits:false}@property --tw-ring-offset-width{syntax:\"<length>\";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:\"*\";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:\"*\";inherits:false;initial-value:solid}@property --tw-backdrop-blur{syntax:\"*\";inherits:false}@property --tw-backdrop-brightness{syntax:\"*\";inherits:false}@property --tw-backdrop-contrast{syntax:\"*\";inherits:false}@property --tw-backdrop-grayscale{syntax:\"*\";inherits:false}@property --tw-backdrop-hue-rotate{syntax:\"*\";inherits:false}@property --tw-backdrop-invert{syntax:\"*\";inherits:false}@property --tw-backdrop-opacity{syntax:\"*\";inherits:false}@property --tw-backdrop-saturate{syntax:\"*\";inherits:false}@property --tw-backdrop-sepia{syntax:\"*\";inherits:false}@property --tw-duration{syntax:\"*\";inherits:false}@property --tw-contain-size{syntax:\"*\";inherits:false}@property --tw-contain-layout{syntax:\"*\";inherits:false}@property --tw-contain-paint{syntax:\"*\";inherits:false}@property --tw-contain-style{syntax:\"*\";inherits:false}@keyframes spin{to{transform:rotate(360deg)}}");
-function Ne(e) {
+var je = a("/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */\n@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:block))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-translate-z:0;--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-border-style:solid;--tw-gradient-position:initial;--tw-gradient-from:#0000;--tw-gradient-via:#0000;--tw-gradient-to:#0000;--tw-gradient-stops:initial;--tw-gradient-via-stops:initial;--tw-gradient-from-position:0%;--tw-gradient-via-position:50%;--tw-gradient-to-position:100%;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial;--tw-ordinal:initial;--tw-slashed-zero:initial;--tw-numeric-figure:initial;--tw-numeric-spacing:initial;--tw-numeric-fraction:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000;--tw-outline-style:solid;--tw-backdrop-blur:initial;--tw-backdrop-brightness:initial;--tw-backdrop-contrast:initial;--tw-backdrop-grayscale:initial;--tw-backdrop-hue-rotate:initial;--tw-backdrop-invert:initial;--tw-backdrop-opacity:initial;--tw-backdrop-saturate:initial;--tw-backdrop-sepia:initial;--tw-duration:initial;--tw-contain-size:initial;--tw-contain-layout:initial;--tw-contain-paint:initial;--tw-contain-style:initial}}}@layer theme{:root,:host{--font-sans:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\";--font-mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace;--color-slate-100:oklch(96.8% .007 247.896);--color-slate-200:oklch(92.9% .013 255.508);--color-slate-700:oklch(37.2% .044 257.287);--color-slate-800:oklch(27.9% .041 260.031);--color-slate-900:oklch(20.8% .042 265.755);--color-black:#000;--color-white:#fff;--spacing:var(--ui-spacing,.25rem);--container-md:28rem;--container-xl:36rem;--container-3xl:48rem;--text-xs:.75rem;--text-xs--line-height:calc(1 / .75);--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--text-base:1rem;--text-base--line-height:calc(1.5 / 1);--text-lg:1.125rem;--text-lg--line-height:calc(1.75 / 1.125);--text-xl:1.25rem;--text-xl--line-height:calc(1.75 / 1.25);--text-2xl:1.5rem;--text-2xl--line-height:calc(2 / 1.5);--text-3xl:1.875rem;--text-3xl--line-height:calc(2.25 / 1.875);--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5 / 2.25);--text-5xl:3rem;--text-5xl--line-height:1;--text-7xl:4.5rem;--text-7xl--line-height:1;--font-weight-medium:500;--font-weight-semibold:600;--font-weight-bold:700;--font-weight-black:900;--tracking-tighter:-.05em;--tracking-tight:-.025em;--tracking-wide:.025em;--tracking-wider:.05em;--leading-relaxed:1.625;--radius-sm:.25rem;--animate-spin:spin 1s linear infinite;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono);--color-primary:var(--ui-primary,#047857);--color-primary-hover:var(--ui-primary-hover,#065f46);--color-border:var(--ui-border,#cbd5e1);--color-surface:var(--ui-surface,#fff);--color-text:var(--ui-text,#0f172a);--color-muted:var(--ui-muted,#64748b);--color-success:var(--ui-success,#16a34a);--color-warning:var(--ui-warning,#d97706);--color-danger:var(--ui-danger,#dc2626);--color-info:var(--ui-info,#0284c7);--radius-ui:var(--ui-radius,.375rem)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring:where(:not(iframe)){outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab, currentcolor 50%, transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}:host{font-family:inherit;line-height:inherit}:host([hidden]){display:none!important}}@layer components;@layer utilities{.\\@container{container-type:inline-size}.pointer-events-none{pointer-events:none}.sr-only{clip-path:inset(50%);white-space:nowrap;border-width:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}.absolute{position:absolute}.fixed{position:fixed}.relative{position:relative}.static{position:static}.sticky{position:sticky}.inset-0{inset:0}.inset-auto{inset:auto}.inset-x-0{inset-inline:0}.inset-x-3{inset-inline:calc(var(--spacing) * 3)}.inset-y-0{inset-block:0}.-top-1\\.5{top:calc(var(--spacing) * -1.5)}.-top-8{top:calc(var(--spacing) * -8)}.top-0{top:0}.top-0\\.5{top:calc(var(--spacing) * .5)}.top-4{top:calc(var(--spacing) * 4)}.-right-8{right:calc(var(--spacing) * -8)}.right-0{right:0}.right-2{right:calc(var(--spacing) * 2)}.right-3{right:calc(var(--spacing) * 3)}.right-4{right:calc(var(--spacing) * 4)}.-bottom-0\\.5{bottom:calc(var(--spacing) * -.5)}.-bottom-1\\.5{bottom:calc(var(--spacing) * -1.5)}.bottom-0{bottom:0}.bottom-3{bottom:calc(var(--spacing) * 3)}.-left-2{left:calc(var(--spacing) * -2)}.left-0{left:0}.left-0\\.5{left:calc(var(--spacing) * .5)}.isolate{isolation:isolate}.-z-10{z-index:calc(10 * -1)}.z-10{z-index:10}.z-20{z-index:20}.z-\\[1\\]{z-index:1}.col-span-2{grid-column:span 2/span 2}.container{width:100%}@media (width>=40rem){.container{max-width:40rem}}@media (width>=48rem){.container{max-width:48rem}}@media (width>=64rem){.container{max-width:64rem}}@media (width>=80rem){.container{max-width:80rem}}@media (width>=96rem){.container{max-width:96rem}}.m-0{margin:0}.m-1{margin:var(--spacing)}.m-auto{margin:auto}.mx-1{margin-inline:var(--spacing)}.mx-auto{margin-inline:auto}.mt-0\\.5{margin-top:calc(var(--spacing) * .5)}.mt-1{margin-top:var(--spacing)}.mt-1\\.5{margin-top:calc(var(--spacing) * 1.5)}.mt-2{margin-top:calc(var(--spacing) * 2)}.mt-6{margin-top:calc(var(--spacing) * 6)}.mt-px{margin-top:1px}.-mr-1{margin-right:calc(var(--spacing) * -1)}.mr-auto{margin-right:auto}.mb-0\\.5{margin-bottom:calc(var(--spacing) * .5)}.mb-1{margin-bottom:var(--spacing)}.mb-2{margin-bottom:calc(var(--spacing) * 2)}.mb-4{margin-bottom:calc(var(--spacing) * 4)}.mb-6{margin-bottom:calc(var(--spacing) * 6)}.-ml-2{margin-left:calc(var(--spacing) * -2)}.-ml-px{margin-left:-1px}.ml-1{margin-left:var(--spacing)}.ml-6{margin-left:calc(var(--spacing) * 6)}.ml-auto{margin-left:auto}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.hidden\\!{display:none!important}.inline{display:inline}.inline-block{display:inline-block}.inline-flex{display:inline-flex}.table{display:table}.aspect-square{aspect-ratio:1}.size-2{width:calc(var(--spacing) * 2);height:calc(var(--spacing) * 2)}.size-2\\.5{width:calc(var(--spacing) * 2.5);height:calc(var(--spacing) * 2.5)}.size-3{width:calc(var(--spacing) * 3);height:calc(var(--spacing) * 3)}.size-3\\.5{width:calc(var(--spacing) * 3.5);height:calc(var(--spacing) * 3.5)}.size-4{width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4)}.size-5{width:calc(var(--spacing) * 5);height:calc(var(--spacing) * 5)}.size-6{width:calc(var(--spacing) * 6);height:calc(var(--spacing) * 6)}.size-7{width:calc(var(--spacing) * 7);height:calc(var(--spacing) * 7)}.size-8{width:calc(var(--spacing) * 8);height:calc(var(--spacing) * 8)}.size-9{width:calc(var(--spacing) * 9);height:calc(var(--spacing) * 9)}.size-10{width:calc(var(--spacing) * 10);height:calc(var(--spacing) * 10)}.size-12{width:calc(var(--spacing) * 12);height:calc(var(--spacing) * 12)}.size-16{width:calc(var(--spacing) * 16);height:calc(var(--spacing) * 16)}.size-24{width:calc(var(--spacing) * 24);height:calc(var(--spacing) * 24)}.size-32{width:calc(var(--spacing) * 32);height:calc(var(--spacing) * 32)}.size-\\[1em\\]{width:1em;height:1em}.size-full{width:100%;height:100%}.h-0\\.5{height:calc(var(--spacing) * .5)}.h-1{height:var(--spacing)}.h-1\\.5{height:calc(var(--spacing) * 1.5)}.h-2{height:calc(var(--spacing) * 2)}.h-2\\.5{height:calc(var(--spacing) * 2.5)}.h-3{height:calc(var(--spacing) * 3)}.h-6{height:calc(var(--spacing) * 6)}.h-9{height:calc(var(--spacing) * 9)}.h-10{height:calc(var(--spacing) * 10)}.h-full{height:100%}.h-px{height:1px}.max-h-72{max-height:calc(var(--spacing) * 72)}.max-h-\\[calc\\(100dvh-2rem\\)\\]{max-height:calc(100dvh - 2rem)}.max-h-\\[inherit\\]{max-height:inherit}.min-h-0{min-height:0}.min-h-6{min-height:calc(var(--spacing) * 6)}.min-h-16{min-height:calc(var(--spacing) * 16)}.min-h-28{min-height:calc(var(--spacing) * 28)}.w-0\\.5{width:calc(var(--spacing) * .5)}.w-3{width:calc(var(--spacing) * 3)}.w-7{width:calc(var(--spacing) * 7)}.w-10{width:calc(var(--spacing) * 10)}.w-11{width:calc(var(--spacing) * 11)}.w-12{width:calc(var(--spacing) * 12)}.w-20{width:calc(var(--spacing) * 20)}.w-24{width:calc(var(--spacing) * 24)}.w-40{width:calc(var(--spacing) * 40)}.w-48{width:calc(var(--spacing) * 48)}.w-\\[calc\\(100\\%-2rem\\)\\]{width:calc(100% - 2rem)}.w-full{width:100%}.w-max{width:max-content}.w-px{width:1px}.max-w-3xl{max-width:var(--container-3xl)}.max-w-full{max-width:100%}.max-w-md{max-width:var(--container-md)}.max-w-xl{max-width:var(--container-xl)}.min-w-0{min-width:0}.min-w-9{min-width:calc(var(--spacing) * 9)}.min-w-10{min-width:calc(var(--spacing) * 10)}.min-w-12{min-width:calc(var(--spacing) * 12)}.min-w-16{min-width:calc(var(--spacing) * 16)}.min-w-40{min-width:calc(var(--spacing) * 40)}.min-w-48{min-width:calc(var(--spacing) * 48)}.min-w-full{min-width:100%}.flex-1{flex:1}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.grow{flex-grow:1}.border-collapse{border-collapse:collapse}.border-separate{border-collapse:separate}.border-spacing-0{--tw-border-spacing-x:0px;--tw-border-spacing-y:0px;border-spacing:var(--tw-border-spacing-x) var(--tw-border-spacing-y)}.-translate-y-1\\/2{--tw-translate-y:calc(calc(1 / 2 * 100%) * -1);translate:var(--tw-translate-x) var(--tw-translate-y)}.-translate-y-full{--tw-translate-y:-100%;translate:var(--tw-translate-x) var(--tw-translate-y)}.translate-y-0{--tw-translate-y:0px;translate:var(--tw-translate-x) var(--tw-translate-y)}.rotate-90{rotate:90deg}.rotate-180{rotate:180deg}.transform{transform:var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, )}.animate-spin{animation:var(--animate-spin)}.cursor-\\[inherit\\]{cursor:inherit}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.resize{resize:both}.resize-y{resize:vertical}.list-none{list-style-type:none}.appearance-none{appearance:none}.auto-cols-fr{grid-auto-columns:minmax(0,1fr)}.grid-flow-col{grid-auto-flow:column}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}.grid-cols-\\[1fr_auto\\]{grid-template-columns:1fr auto}.grid-cols-\\[auto_1fr_auto\\]{grid-template-columns:auto 1fr auto}.grid-cols-\\[repeat\\(auto-fit\\,minmax\\(14rem\\,1fr\\)\\)\\]{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}.flex-col{flex-direction:column}.flex-row-reverse{flex-direction:row-reverse}.flex-wrap{flex-wrap:wrap}.items-baseline{align-items:baseline}.items-center{align-items:center}.items-end{align-items:flex-end}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.justify-end{justify-content:flex-end}.justify-start{justify-content:flex-start}.gap-0{gap:0}.gap-0\\.5{gap:calc(var(--spacing) * .5)}.gap-1{gap:var(--spacing)}.gap-1\\.5{gap:calc(var(--spacing) * 1.5)}.gap-2{gap:calc(var(--spacing) * 2)}.gap-3{gap:calc(var(--spacing) * 3)}.gap-4{gap:calc(var(--spacing) * 4)}.gap-5{gap:calc(var(--spacing) * 5)}.gap-6{gap:calc(var(--spacing) * 6)}.gap-8{gap:calc(var(--spacing) * 8)}.gap-x-2{column-gap:calc(var(--spacing) * 2)}.gap-x-3{column-gap:calc(var(--spacing) * 3)}.gap-x-4{column-gap:calc(var(--spacing) * 4)}.gap-x-5{column-gap:calc(var(--spacing) * 5)}.gap-x-6{column-gap:calc(var(--spacing) * 6)}.gap-x-8{column-gap:calc(var(--spacing) * 8)}.gap-y-1{row-gap:var(--spacing)}.gap-y-2{row-gap:calc(var(--spacing) * 2)}.gap-y-4{row-gap:calc(var(--spacing) * 4)}.self-center{align-self:center}.self-stretch{align-self:stretch}.justify-self-start{justify-self:flex-start}.truncate{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:.25rem}.rounded-\\[0\\.3rem\\]{border-radius:.3rem}.rounded-\\[inherit\\]{border-radius:inherit}.rounded-full{border-radius:2147483647px}.rounded-sm{border-radius:var(--radius-sm)}.rounded-ui{border-radius:var(--radius-ui)}.rounded-t-\\[inherit\\]{border-top-left-radius:inherit;border-top-right-radius:inherit}.rounded-t-ui{border-top-left-radius:var(--radius-ui);border-top-right-radius:var(--radius-ui)}.rounded-l-\\[1\\.25rem\\]{border-top-left-radius:1.25rem;border-bottom-left-radius:1.25rem}.rounded-l-ui{border-top-left-radius:var(--radius-ui);border-bottom-left-radius:var(--radius-ui)}.rounded-r-ui{border-top-right-radius:var(--radius-ui);border-bottom-right-radius:var(--radius-ui)}.rounded-b-\\[inherit\\]{border-bottom-right-radius:inherit;border-bottom-left-radius:inherit}.rounded-b-ui{border-bottom-right-radius:var(--radius-ui);border-bottom-left-radius:var(--radius-ui)}.border{border-style:var(--tw-border-style);border-width:1px}.border-2{border-style:var(--tw-border-style);border-width:2px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-t-2{border-top-style:var(--tw-border-style);border-top-width:2px}.border-r{border-right-style:var(--tw-border-style);border-right-width:1px}.border-b{border-bottom-style:var(--tw-border-style);border-bottom-width:1px}.border-b-2{border-bottom-style:var(--tw-border-style);border-bottom-width:2px}.border-b-4{border-bottom-style:var(--tw-border-style);border-bottom-width:4px}.border-l{border-left-style:var(--tw-border-style);border-left-width:1px}.border-dashed{--tw-border-style:dashed;border-style:dashed}.border-border{border-color:var(--color-border)}.border-danger,.border-danger\\/20{border-color:var(--color-danger)}@supports (color:color-mix(in lab, red, red)){.border-danger\\/20{border-color:color-mix(in oklab, var(--color-danger) 20%, transparent)}}.border-danger\\/30{border-color:var(--color-danger)}@supports (color:color-mix(in lab, red, red)){.border-danger\\/30{border-color:color-mix(in oklab, var(--color-danger) 30%, transparent)}}.border-danger\\/40{border-color:var(--color-danger)}@supports (color:color-mix(in lab, red, red)){.border-danger\\/40{border-color:color-mix(in oklab, var(--color-danger) 40%, transparent)}}.border-info,.border-info\\/20{border-color:var(--color-info)}@supports (color:color-mix(in lab, red, red)){.border-info\\/20{border-color:color-mix(in oklab, var(--color-info) 20%, transparent)}}.border-info\\/30{border-color:var(--color-info)}@supports (color:color-mix(in lab, red, red)){.border-info\\/30{border-color:color-mix(in oklab, var(--color-info) 30%, transparent)}}.border-muted,.border-muted\\/20{border-color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.border-muted\\/20{border-color:color-mix(in oklab, var(--color-muted) 20%, transparent)}}.border-muted\\/50{border-color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.border-muted\\/50{border-color:color-mix(in oklab, var(--color-muted) 50%, transparent)}}.border-primary,.border-primary\\/20{border-color:var(--color-primary)}@supports (color:color-mix(in lab, red, red)){.border-primary\\/20{border-color:color-mix(in oklab, var(--color-primary) 20%, transparent)}}.border-primary\\/30{border-color:var(--color-primary)}@supports (color:color-mix(in lab, red, red)){.border-primary\\/30{border-color:color-mix(in oklab, var(--color-primary) 30%, transparent)}}.border-slate-200{border-color:var(--color-slate-200)}.border-slate-700{border-color:var(--color-slate-700)}.border-slate-900{border-color:var(--color-slate-900)}.border-success,.border-success\\/20{border-color:var(--color-success)}@supports (color:color-mix(in lab, red, red)){.border-success\\/20{border-color:color-mix(in oklab, var(--color-success) 20%, transparent)}}.border-success\\/30{border-color:var(--color-success)}@supports (color:color-mix(in lab, red, red)){.border-success\\/30{border-color:color-mix(in oklab, var(--color-success) 30%, transparent)}}.border-transparent{border-color:#0000}.border-warning,.border-warning\\/20{border-color:var(--color-warning)}@supports (color:color-mix(in lab, red, red)){.border-warning\\/20{border-color:color-mix(in oklab, var(--color-warning) 20%, transparent)}}.border-warning\\/30{border-color:var(--color-warning)}@supports (color:color-mix(in lab, red, red)){.border-warning\\/30{border-color:color-mix(in oklab, var(--color-warning) 30%, transparent)}}.border-white{border-color:var(--color-white)}.border-t-danger{border-top-color:var(--color-danger)}.border-t-primary{border-top-color:var(--color-primary)}.border-t-success{border-top-color:var(--color-success)}.border-t-warning{border-top-color:var(--color-warning)}.border-l-white\\/30{border-left-color:#ffffff4d}@supports (color:color-mix(in lab, red, red)){.border-l-white\\/30{border-left-color:color-mix(in oklab, var(--color-white) 30%, transparent)}}.bg-border{background-color:var(--color-border)}.bg-danger,.bg-danger\\/10{background-color:var(--color-danger)}@supports (color:color-mix(in lab, red, red)){.bg-danger\\/10{background-color:color-mix(in oklab, var(--color-danger) 10%, transparent)}}.bg-danger\\/15{background-color:var(--color-danger)}@supports (color:color-mix(in lab, red, red)){.bg-danger\\/15{background-color:color-mix(in oklab, var(--color-danger) 15%, transparent)}}.bg-info,.bg-info\\/10{background-color:var(--color-info)}@supports (color:color-mix(in lab, red, red)){.bg-info\\/10{background-color:color-mix(in oklab, var(--color-info) 10%, transparent)}}.bg-info\\/15{background-color:var(--color-info)}@supports (color:color-mix(in lab, red, red)){.bg-info\\/15{background-color:color-mix(in oklab, var(--color-info) 15%, transparent)}}.bg-muted,.bg-muted\\/5{background-color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.bg-muted\\/5{background-color:color-mix(in oklab, var(--color-muted) 5%, transparent)}}.bg-muted\\/10{background-color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.bg-muted\\/10{background-color:color-mix(in oklab, var(--color-muted) 10%, transparent)}}.bg-muted\\/15{background-color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.bg-muted\\/15{background-color:color-mix(in oklab, var(--color-muted) 15%, transparent)}}.bg-muted\\/20{background-color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.bg-muted\\/20{background-color:color-mix(in oklab, var(--color-muted) 20%, transparent)}}.bg-muted\\/25{background-color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.bg-muted\\/25{background-color:color-mix(in oklab, var(--color-muted) 25%, transparent)}}.bg-muted\\/30{background-color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.bg-muted\\/30{background-color:color-mix(in oklab, var(--color-muted) 30%, transparent)}}.bg-primary,.bg-primary\\/5{background-color:var(--color-primary)}@supports (color:color-mix(in lab, red, red)){.bg-primary\\/5{background-color:color-mix(in oklab, var(--color-primary) 5%, transparent)}}.bg-primary\\/10{background-color:var(--color-primary)}@supports (color:color-mix(in lab, red, red)){.bg-primary\\/10{background-color:color-mix(in oklab, var(--color-primary) 10%, transparent)}}.bg-primary\\/15{background-color:var(--color-primary)}@supports (color:color-mix(in lab, red, red)){.bg-primary\\/15{background-color:color-mix(in oklab, var(--color-primary) 15%, transparent)}}.bg-primary\\/25{background-color:var(--color-primary)}@supports (color:color-mix(in lab, red, red)){.bg-primary\\/25{background-color:color-mix(in oklab, var(--color-primary) 25%, transparent)}}.bg-slate-900{background-color:var(--color-slate-900)}.bg-success,.bg-success\\/10{background-color:var(--color-success)}@supports (color:color-mix(in lab, red, red)){.bg-success\\/10{background-color:color-mix(in oklab, var(--color-success) 10%, transparent)}}.bg-success\\/15{background-color:var(--color-success)}@supports (color:color-mix(in lab, red, red)){.bg-success\\/15{background-color:color-mix(in oklab, var(--color-success) 15%, transparent)}}.bg-surface,.bg-surface\\/15{background-color:var(--color-surface)}@supports (color:color-mix(in lab, red, red)){.bg-surface\\/15{background-color:color-mix(in oklab, var(--color-surface) 15%, transparent)}}.bg-text{background-color:var(--color-text)}.bg-transparent{background-color:#0000}.bg-warning,.bg-warning\\/10{background-color:var(--color-warning)}@supports (color:color-mix(in lab, red, red)){.bg-warning\\/10{background-color:color-mix(in oklab, var(--color-warning) 10%, transparent)}}.bg-warning\\/15{background-color:var(--color-warning)}@supports (color:color-mix(in lab, red, red)){.bg-warning\\/15{background-color:color-mix(in oklab, var(--color-warning) 15%, transparent)}}.bg-white{background-color:var(--color-white)}.bg-linear-to-br{--tw-gradient-position:to bottom right}@supports (background-image:linear-gradient(in lab, red, red)){.bg-linear-to-br{--tw-gradient-position:to bottom right in oklab}}.bg-linear-to-br{background-image:linear-gradient(var(--tw-gradient-stops))}.bg-linear-to-r{--tw-gradient-position:to right}@supports (background-image:linear-gradient(in lab, red, red)){.bg-linear-to-r{--tw-gradient-position:to right in oklab}}.bg-linear-to-r{background-image:linear-gradient(var(--tw-gradient-stops))}.from-info{--tw-gradient-from:var(--color-info);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.from-primary{--tw-gradient-from:var(--color-primary);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.via-primary{--tw-gradient-via:var(--color-primary);--tw-gradient-via-stops:var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-via-stops)}.to-danger{--tw-gradient-to:var(--color-danger);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.to-info{--tw-gradient-to:var(--color-info);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.fill-danger,.fill-danger\\/15{fill:var(--color-danger)}@supports (color:color-mix(in lab, red, red)){.fill-danger\\/15{fill:color-mix(in oklab, var(--color-danger) 15%, transparent)}}.fill-info,.fill-info\\/15{fill:var(--color-info)}@supports (color:color-mix(in lab, red, red)){.fill-info\\/15{fill:color-mix(in oklab, var(--color-info) 15%, transparent)}}.fill-primary,.fill-primary\\/15{fill:var(--color-primary)}@supports (color:color-mix(in lab, red, red)){.fill-primary\\/15{fill:color-mix(in oklab, var(--color-primary) 15%, transparent)}}.fill-success,.fill-success\\/15{fill:var(--color-success)}@supports (color:color-mix(in lab, red, red)){.fill-success\\/15{fill:color-mix(in oklab, var(--color-success) 15%, transparent)}}.fill-warning,.fill-warning\\/15{fill:var(--color-warning)}@supports (color:color-mix(in lab, red, red)){.fill-warning\\/15{fill:color-mix(in oklab, var(--color-warning) 15%, transparent)}}.stroke-danger{stroke:var(--color-danger)}.stroke-info{stroke:var(--color-info)}.stroke-muted,.stroke-muted\\/20{stroke:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.stroke-muted\\/20{stroke:color-mix(in oklab, var(--color-muted) 20%, transparent)}}.stroke-primary{stroke:var(--color-primary)}.stroke-success{stroke:var(--color-success)}.stroke-warning{stroke:var(--color-warning)}.stroke-white{stroke:var(--color-white)}.object-cover{object-fit:cover}.p-0{padding:0}.p-0\\.5{padding:calc(var(--spacing) * .5)}.p-1{padding:var(--spacing)}.p-2{padding:calc(var(--spacing) * 2)}.p-4{padding:calc(var(--spacing) * 4)}.p-5{padding:calc(var(--spacing) * 5)}.p-6{padding:calc(var(--spacing) * 6)}.p-8{padding:calc(var(--spacing) * 8)}.px-0{padding-inline:0}.px-1{padding-inline:var(--spacing)}.px-1\\.5{padding-inline:calc(var(--spacing) * 1.5)}.px-2{padding-inline:calc(var(--spacing) * 2)}.px-2\\.5{padding-inline:calc(var(--spacing) * 2.5)}.px-3{padding-inline:calc(var(--spacing) * 3)}.px-4{padding-inline:calc(var(--spacing) * 4)}.px-5{padding-inline:calc(var(--spacing) * 5)}.px-6{padding-inline:calc(var(--spacing) * 6)}.py-0{padding-block:0}.py-0\\.5{padding-block:calc(var(--spacing) * .5)}.py-1{padding-block:var(--spacing)}.py-1\\.5{padding-block:calc(var(--spacing) * 1.5)}.py-2{padding-block:calc(var(--spacing) * 2)}.py-2\\.5{padding-block:calc(var(--spacing) * 2.5)}.py-3{padding-block:calc(var(--spacing) * 3)}.py-3\\.5{padding-block:calc(var(--spacing) * 3.5)}.py-4{padding-block:calc(var(--spacing) * 4)}.py-5{padding-block:calc(var(--spacing) * 5)}.py-6{padding-block:calc(var(--spacing) * 6)}.py-8{padding-block:calc(var(--spacing) * 8)}.py-10{padding-block:calc(var(--spacing) * 10)}.py-16{padding-block:calc(var(--spacing) * 16)}.pt-1{padding-top:var(--spacing)}.pt-1\\.5{padding-top:calc(var(--spacing) * 1.5)}.pt-6{padding-top:calc(var(--spacing) * 6)}.pt-8{padding-top:calc(var(--spacing) * 8)}.pr-0{padding-right:0}.pr-1{padding-right:var(--spacing)}.pr-2{padding-right:calc(var(--spacing) * 2)}.pr-3{padding-right:calc(var(--spacing) * 3)}.pr-6{padding-right:calc(var(--spacing) * 6)}.pr-8{padding-right:calc(var(--spacing) * 8)}.pr-10{padding-right:calc(var(--spacing) * 10)}.pr-14{padding-right:calc(var(--spacing) * 14)}.pb-1{padding-bottom:var(--spacing)}.pb-1\\.5{padding-bottom:calc(var(--spacing) * 1.5)}.pb-2{padding-bottom:calc(var(--spacing) * 2)}.pb-5{padding-bottom:calc(var(--spacing) * 5)}.pb-6{padding-bottom:calc(var(--spacing) * 6)}.pl-3{padding-left:calc(var(--spacing) * 3)}.pl-4{padding-left:calc(var(--spacing) * 4)}.pl-6{padding-left:calc(var(--spacing) * 6)}.text-center{text-align:center}.text-left{text-align:left}.text-right{text-align:right}.align-middle{vertical-align:middle}.font-mono{font-family:var(--font-mono)}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-3xl{font-size:var(--text-3xl);line-height:var(--tw-leading,var(--text-3xl--line-height))}.text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}.text-5xl{font-size:var(--text-5xl);line-height:var(--tw-leading,var(--text-5xl--line-height))}.text-7xl{font-size:var(--text-7xl);line-height:var(--tw-leading,var(--text-7xl--line-height))}.text-base{font-size:var(--text-base);line-height:var(--tw-leading,var(--text-base--line-height))}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.text-\\[0\\.625rem\\]{font-size:.625rem}.text-\\[clamp\\(8rem\\,30vw\\,30rem\\)\\]{font-size:clamp(8rem,30vw,30rem)}.leading-4{--tw-leading:calc(var(--spacing) * 4);line-height:calc(var(--spacing) * 4)}.leading-none{--tw-leading:1;line-height:1}.leading-relaxed{--tw-leading:var(--leading-relaxed);line-height:var(--leading-relaxed)}.font-black{--tw-font-weight:var(--font-weight-black);font-weight:var(--font-weight-black)}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.font-semibold{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.tracking-tight{--tw-tracking:var(--tracking-tight);letter-spacing:var(--tracking-tight)}.tracking-tighter{--tw-tracking:var(--tracking-tighter);letter-spacing:var(--tracking-tighter)}.tracking-wide{--tw-tracking:var(--tracking-wide);letter-spacing:var(--tracking-wide)}.tracking-wider{--tw-tracking:var(--tracking-wider);letter-spacing:var(--tracking-wider)}.text-balance{text-wrap:balance}.text-pretty{text-wrap:pretty}.whitespace-nowrap{white-space:nowrap}.text-black\\/10{color:#0000001a}@supports (color:color-mix(in lab, red, red)){.text-black\\/10{color:color-mix(in oklab, var(--color-black) 10%, transparent)}}.text-danger{color:var(--color-danger)}.text-info{color:var(--color-info)}.text-muted,.text-muted\\/10{color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.text-muted\\/10{color:color-mix(in oklab, var(--color-muted) 10%, transparent)}}.text-muted\\/60{color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.text-muted\\/60{color:color-mix(in oklab, var(--color-muted) 60%, transparent)}}.text-primary{color:var(--color-primary)}.text-slate-900{color:var(--color-slate-900)}.text-success{color:var(--color-success)}.text-surface,.text-surface\\/40{color:var(--color-surface)}@supports (color:color-mix(in lab, red, red)){.text-surface\\/40{color:color-mix(in oklab, var(--color-surface) 40%, transparent)}}.text-text{color:var(--color-text)}.text-warning{color:var(--color-warning)}.text-white{color:var(--color-white)}.\\[text-transform\\:inherit\\]{text-transform:inherit}.normal-case{text-transform:none}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, )}.no-underline{text-decoration-line:none}.underline{text-decoration-line:underline}.underline-offset-2{text-underline-offset:2px}.accent-primary{accent-color:var(--color-primary)}.opacity-0{opacity:0}.opacity-25{opacity:.25}.opacity-50{opacity:.5}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.opacity-80{opacity:.8}.opacity-90{opacity:.9}.shadow{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px var(--tw-shadow-color,#00000040);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px var(--tw-shadow-color,#0000001a), 0 4px 6px -4px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-2{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-4{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-surface{--tw-ring-color:var(--color-surface)}.outline{outline-style:var(--tw-outline-style);outline-width:1px}.outline-2{outline-style:var(--tw-outline-style);outline-width:2px}.-outline-offset-2{outline-offset:calc(2px * -1)}.outline-primary{outline-color:var(--color-primary)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );backdrop-filter:var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, )}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-\\[height\\]{transition-property:height;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-\\[stroke-dasharray\\]{transition-property:stroke-dasharray;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-\\[width\\]{transition-property:width;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-colors{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-transform{transition-property:transform,translate,scale,rotate;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.duration-300{--tw-duration:.3s;transition-duration:.3s}.duration-500{--tw-duration:.5s;transition-duration:.5s}.contain-inline-size{--tw-contain-size:inline-size;contain:var(--tw-contain-size, ) var(--tw-contain-layout, ) var(--tw-contain-paint, ) var(--tw-contain-style, )}.outline-none{--tw-outline-style:none;outline-style:none}.select-none{-webkit-user-select:none;user-select:none}:is(:where(.peer):checked~.peer-checked\\:translate-x-5){--tw-translate-x:calc(var(--spacing) * 5);translate:var(--tw-translate-x) var(--tw-translate-y)}:is(:where(.peer):checked~.peer-checked\\:border-primary){border-color:var(--color-primary)}:is(:where(.peer):checked~.peer-checked\\:bg-primary){background-color:var(--color-primary)}:is(:where(.peer):checked~.peer-checked\\:opacity-100){opacity:1}:is(:where(.peer):focus-visible~.peer-focus-visible\\:outline-2){outline-style:var(--tw-outline-style);outline-width:2px}:is(:where(.peer):focus-visible~.peer-focus-visible\\:outline-offset-2){outline-offset:2px}:is(:where(.peer):focus-visible~.peer-focus-visible\\:outline-primary){outline-color:var(--color-primary)}.placeholder\\:text-muted::placeholder{color:var(--color-muted)}.last\\:border-b-0:last-child{border-bottom-style:var(--tw-border-style);border-bottom-width:0}.empty\\:hidden:empty{display:none}.focus-within\\:outline-2:focus-within{outline-style:var(--tw-outline-style);outline-width:2px}.focus-within\\:outline-offset-1:focus-within{outline-offset:1px}.focus-within\\:outline-offset-2:focus-within{outline-offset:2px}.focus-within\\:outline-primary:focus-within{outline-color:var(--color-primary)}@media (hover:hover){.hover\\:border-border:hover{border-color:var(--color-border)}.hover\\:border-primary-hover:hover{border-color:var(--color-primary-hover)}.hover\\:bg-danger\\/10:hover{background-color:var(--color-danger)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-danger\\/10:hover{background-color:color-mix(in oklab, var(--color-danger) 10%, transparent)}}.hover\\:bg-danger\\/90:hover{background-color:var(--color-danger)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-danger\\/90:hover{background-color:color-mix(in oklab, var(--color-danger) 90%, transparent)}}.hover\\:bg-info\\/10:hover{background-color:var(--color-info)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-info\\/10:hover{background-color:color-mix(in oklab, var(--color-info) 10%, transparent)}}.hover\\:bg-info\\/90:hover{background-color:var(--color-info)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-info\\/90:hover{background-color:color-mix(in oklab, var(--color-info) 90%, transparent)}}.hover\\:bg-muted\\/5:hover{background-color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-muted\\/5:hover{background-color:color-mix(in oklab, var(--color-muted) 5%, transparent)}}.hover\\:bg-muted\\/10:hover{background-color:var(--color-muted)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-muted\\/10:hover{background-color:color-mix(in oklab, var(--color-muted) 10%, transparent)}}.hover\\:bg-primary-hover:hover{background-color:var(--color-primary-hover)}.hover\\:bg-primary\\/10:hover{background-color:var(--color-primary)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-primary\\/10:hover{background-color:color-mix(in oklab, var(--color-primary) 10%, transparent)}}.hover\\:bg-slate-100:hover{background-color:var(--color-slate-100)}.hover\\:bg-slate-800:hover{background-color:var(--color-slate-800)}.hover\\:bg-slate-900\\/10:hover{background-color:#0f172b1a}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-slate-900\\/10:hover{background-color:color-mix(in oklab, var(--color-slate-900) 10%, transparent)}}.hover\\:bg-success\\/10:hover{background-color:var(--color-success)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-success\\/10:hover{background-color:color-mix(in oklab, var(--color-success) 10%, transparent)}}.hover\\:bg-success\\/90:hover{background-color:var(--color-success)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-success\\/90:hover{background-color:color-mix(in oklab, var(--color-success) 90%, transparent)}}.hover\\:bg-warning\\/10:hover{background-color:var(--color-warning)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-warning\\/10:hover{background-color:color-mix(in oklab, var(--color-warning) 10%, transparent)}}.hover\\:bg-warning\\/90:hover{background-color:var(--color-warning)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-warning\\/90:hover{background-color:color-mix(in oklab, var(--color-warning) 90%, transparent)}}.hover\\:bg-white\\/10:hover{background-color:#ffffff1a}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-white\\/10:hover{background-color:color-mix(in oklab, var(--color-white) 10%, transparent)}}.hover\\:text-primary:hover{color:var(--color-primary)}.hover\\:text-text:hover{color:var(--color-text)}.hover\\:underline:hover{text-decoration-line:underline}}.focus-visible\\:z-10:focus-visible{z-index:10}.focus-visible\\:outline-2:focus-visible{outline-style:var(--tw-outline-style);outline-width:2px}.focus-visible\\:-outline-offset-2:focus-visible{outline-offset:calc(2px * -1)}.focus-visible\\:outline-offset-2:focus-visible{outline-offset:2px}.focus-visible\\:outline-primary:focus-visible{outline-color:var(--color-primary)}.disabled\\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\\:opacity-40:disabled{opacity:.4}.disabled\\:opacity-50:disabled{opacity:.5}.disabled\\:opacity-60:disabled{opacity:.6}@media (prefers-reduced-motion:reduce){.motion-reduce\\:animate-none{animation:none}.motion-reduce\\:transition-none{transition-property:none}}@media (width>=40rem){.sm\\:text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}}@container (width>=32rem){.\\@lg\\:px-10{padding-inline:calc(var(--spacing) * 10)}}}@property --tw-border-spacing-x{syntax:\"<length>\";inherits:false;initial-value:0}@property --tw-border-spacing-y{syntax:\"<length>\";inherits:false;initial-value:0}@property --tw-translate-x{syntax:\"*\";inherits:false;initial-value:0}@property --tw-translate-y{syntax:\"*\";inherits:false;initial-value:0}@property --tw-translate-z{syntax:\"*\";inherits:false;initial-value:0}@property --tw-rotate-x{syntax:\"*\";inherits:false}@property --tw-rotate-y{syntax:\"*\";inherits:false}@property --tw-rotate-z{syntax:\"*\";inherits:false}@property --tw-skew-x{syntax:\"*\";inherits:false}@property --tw-skew-y{syntax:\"*\";inherits:false}@property --tw-border-style{syntax:\"*\";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:\"*\";inherits:false}@property --tw-gradient-from{syntax:\"<color>\";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:\"<color>\";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:\"<color>\";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:\"*\";inherits:false}@property --tw-gradient-via-stops{syntax:\"*\";inherits:false}@property --tw-gradient-from-position{syntax:\"<length-percentage>\";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:\"<length-percentage>\";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:\"<length-percentage>\";inherits:false;initial-value:100%}@property --tw-leading{syntax:\"*\";inherits:false}@property --tw-font-weight{syntax:\"*\";inherits:false}@property --tw-tracking{syntax:\"*\";inherits:false}@property --tw-ordinal{syntax:\"*\";inherits:false}@property --tw-slashed-zero{syntax:\"*\";inherits:false}@property --tw-numeric-figure{syntax:\"*\";inherits:false}@property --tw-numeric-spacing{syntax:\"*\";inherits:false}@property --tw-numeric-fraction{syntax:\"*\";inherits:false}@property --tw-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:\"*\";inherits:false}@property --tw-shadow-alpha{syntax:\"<percentage>\";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:\"*\";inherits:false}@property --tw-inset-shadow-alpha{syntax:\"<percentage>\";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:\"*\";inherits:false}@property --tw-ring-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:\"*\";inherits:false}@property --tw-inset-ring-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:\"*\";inherits:false}@property --tw-ring-offset-width{syntax:\"<length>\";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:\"*\";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:\"*\";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:\"*\";inherits:false;initial-value:solid}@property --tw-backdrop-blur{syntax:\"*\";inherits:false}@property --tw-backdrop-brightness{syntax:\"*\";inherits:false}@property --tw-backdrop-contrast{syntax:\"*\";inherits:false}@property --tw-backdrop-grayscale{syntax:\"*\";inherits:false}@property --tw-backdrop-hue-rotate{syntax:\"*\";inherits:false}@property --tw-backdrop-invert{syntax:\"*\";inherits:false}@property --tw-backdrop-opacity{syntax:\"*\";inherits:false}@property --tw-backdrop-saturate{syntax:\"*\";inherits:false}@property --tw-backdrop-sepia{syntax:\"*\";inherits:false}@property --tw-duration{syntax:\"*\";inherits:false}@property --tw-contain-size{syntax:\"*\";inherits:false}@property --tw-contain-layout{syntax:\"*\";inherits:false}@property --tw-contain-paint{syntax:\"*\";inherits:false}@property --tw-contain-style{syntax:\"*\";inherits:false}@keyframes spin{to{transform:rotate(360deg)}}");
+function Me(e) {
 	if (e && typeof CSSPropertyRule < "u" && window.CSS?.registerProperty) {
 		for (let t of e.cssRules) if (t instanceof CSSPropertyRule) try {
 			CSS.registerProperty({
@@ -534,10 +534,10 @@ function Ne(e) {
 		} catch {}
 	}
 }
-Ne(Me.styleSheet);
-var F = class extends je {
-	static styles = [Me];
-}, I = {
+Me(je.styleSheet);
+var I = class extends Ae {
+	static styles = [je];
+}, L = {
 	primary: "bg-primary text-surface border border-primary hover:bg-primary-hover hover:border-primary-hover",
 	secondary: "bg-surface text-text border border-border hover:bg-muted/10",
 	success: "bg-success text-white border border-success hover:bg-success/90",
@@ -547,7 +547,7 @@ var F = class extends je {
 	dark: "bg-slate-900 text-white border border-slate-700 hover:bg-slate-800",
 	light: "bg-white text-slate-900 border border-slate-200 hover:bg-slate-100",
 	ghost: "bg-transparent text-text border border-transparent hover:bg-muted/10"
-}, Pe = {
+}, Ne = {
 	primary: "bg-transparent text-primary border border-primary hover:bg-primary/10",
 	secondary: "bg-transparent text-muted border border-muted hover:bg-muted/10",
 	success: "bg-transparent text-success border border-success hover:bg-success/10",
@@ -556,18 +556,18 @@ var F = class extends je {
 	info: "bg-transparent text-info border border-info hover:bg-info/10",
 	dark: "bg-transparent text-slate-900 border border-slate-900 hover:bg-slate-900/10",
 	light: "bg-transparent text-white border border-white hover:bg-white/10",
-	ghost: I.ghost
-}, Fe = "inline-flex items-center justify-center whitespace-nowrap font-medium cursor-pointer select-none transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50", L = {
+	ghost: L.ghost
+}, Pe = "inline-flex items-center justify-center whitespace-nowrap font-medium cursor-pointer select-none transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50", R = {
 	sm: "px-3 py-1.5 text-sm gap-1.5",
 	md: "px-4 py-2 text-sm gap-2",
 	lg: "px-6 py-3 text-base gap-2"
-}, Ie = class extends F {
+}, Fe = class extends I {
 	static formAssociated = !0;
 	static shadowRootOptions = {
-		...F.shadowRootOptions,
+		...I.shadowRootOptions,
 		delegatesFocus: !0
 	};
-	static styles = [...F.styles, o`
+	static styles = [...I.styles, o`
       :host {
         display: inline-block;
         vertical-align: middle;
@@ -652,15 +652,15 @@ var F = class extends je {
 	};
 	render() {
 		let e = this.disabled || this.loading;
-		return O`
+		return A`
       <button
         part="button"
         type="button"
-        class="${Fe} w-full rounded-ui ${(this.outline ? Pe : I)[this.variant] ?? I.primary} ${L[this.size] ?? L.md}"
+        class="${Pe} w-full rounded-ui ${(this.outline ? Ne : L)[this.variant] ?? L.primary} ${R[this.size] ?? R.md}"
         ?disabled=${e}
-        aria-busy=${this.loading ? "true" : j}
+        aria-busy=${this.loading ? "true" : N}
       >
-        ${this.loading ? O`<svg
+        ${this.loading ? A`<svg
               part="spinner"
               class="size-4 animate-spin motion-reduce:animate-none"
               viewBox="0 0 24 24"
@@ -669,15 +669,15 @@ var F = class extends je {
             >
               <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"></circle>
               <path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
-            </svg>` : j}
+            </svg>` : N}
         <slot></slot>
       </button>
     `;
 	}
 };
-customElements.get("ui-button") || customElements.define("ui-button", Ie);
+customElements.get("ui-button") || customElements.define("ui-button", Fe);
 // src/popup.js
-function Le(e, t, { matchWidth: n = !0, align: r = "start" } = {}) {
+function Ie(e, t, { matchWidth: n = !0, align: r = "start" } = {}) {
 	let i = () => {
 		let i = t.getBoundingClientRect();
 		n ? e.style.width = `${i.width}px` : e.style.minWidth = `${i.width}px`;
@@ -691,8 +691,8 @@ function Le(e, t, { matchWidth: n = !0, align: r = "start" } = {}) {
 		window.removeEventListener("scroll", i, { capture: !0 }), window.removeEventListener("resize", i), e.matches(":popover-open") && e.hidePopover();
 	};
 }
-var Re = "fixed inset-auto m-0 rounded-ui border border-border bg-surface p-2 text-text shadow-lg", ze = class extends F {
-	static styles = [...F.styles, o`
+var Le = "fixed inset-auto m-0 rounded-ui border border-border bg-surface p-2 text-text shadow-lg", Re = class extends I {
+	static styles = [...I.styles, o`
       :host {
         /* Flex so a slotted trigger stretches to its row's height. */
         display: inline-flex;
@@ -797,13 +797,13 @@ var Re = "fixed inset-auto m-0 rounded-ui border border-border bg-surface p-2 te
 		if (!e.has("open")) return;
 		this.#l();
 		let t = this.renderRoot.querySelector("[part=menu]");
-		this.open ? this.#e ??= Le(t, this, {
+		this.open ? this.#e ??= Ie(t, this, {
 			matchWidth: !1,
 			align: this.align === "end" ? "end" : "start"
 		}) : (this.#e?.(), this.#e = null);
 	}
 	render() {
-		return O`
+		return A`
       <slot name="trigger" @slotchange=${this.#l}></slot>
       <div
         part="menu"
@@ -816,10 +816,10 @@ var Re = "fixed inset-auto m-0 rounded-ui border border-border bg-surface p-2 te
     `;
 	}
 };
-customElements.get("ui-menu") || customElements.define("ui-menu", ze);
+customElements.get("ui-menu") || customElements.define("ui-menu", Re);
 // src/components/menu/menu-item.js
-var Be = class extends F {
-	static styles = [...F.styles, o`
+var ze = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
         outline: none;
@@ -855,7 +855,7 @@ var Be = class extends F {
 		e.has("disabled") && (this.#e.ariaDisabled = String(this.disabled));
 	}
 	render() {
-		return O`
+		return A`
       <div
         part="item"
         class="flex items-center gap-3 px-4 py-2 text-sm text-text select-none transition-colors motion-reduce:transition-none ${this.disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:bg-muted/10"}"
@@ -868,14 +868,14 @@ var Be = class extends F {
     `;
 	}
 };
-customElements.get("ui-menu-item") || customElements.define("ui-menu-item", Be);
+customElements.get("ui-menu-item") || customElements.define("ui-menu-item", ze);
 // src/components/split-button/split-button.js
-var Ve = {
+var Be = {
 	sm: "px-2 py-1.5 text-sm",
 	md: "px-2.5 py-2 text-sm",
 	lg: "px-3 py-3 text-base"
-}, He = class extends F {
-	static styles = [...F.styles, o`
+}, Ve = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: inline-block;
         vertical-align: middle;
@@ -912,13 +912,13 @@ var Ve = {
 		super(), this.variant = "primary", this.outline = !1, this.size = "md", this.disabled = !1, this.align = "end", this.menuLabel = "More options";
 	}
 	render() {
-		let e = (this.outline ? Pe : I)[this.variant] ?? I.primary;
-		return O`
+		let e = (this.outline ? Ne : L)[this.variant] ?? L.primary;
+		return A`
       <div class="inline-flex">
         <button
           part="button"
           type="button"
-          class="${Fe} rounded-l-ui ${e} ${L[this.size] ?? L.md}"
+          class="${Pe} rounded-l-ui ${e} ${R[this.size] ?? R.md}"
           ?disabled=${this.disabled}
         >
           <slot name="label"></slot>
@@ -929,7 +929,7 @@ var Ve = {
             part="toggle"
             type="button"
             aria-label=${this.menuLabel}
-            class="${Fe} -ml-px rounded-r-ui ${e} ${this.outline ? "" : "border-l-white/30"} ${Ve[this.size] ?? Ve.md}"
+            class="${Pe} -ml-px rounded-r-ui ${e} ${this.outline ? "" : "border-l-white/30"} ${Be[this.size] ?? Be.md}"
             ?disabled=${this.disabled}
           >
             <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -942,34 +942,34 @@ var Ve = {
     `;
 	}
 };
-customElements.get("ui-split-button") || customElements.define("ui-split-button", He);
+customElements.get("ui-split-button") || customElements.define("ui-split-button", Ve);
 // src/components/card/card.js
-var Ue = {
+var He = {
 	default: "bg-surface text-text border-border",
 	soft: "bg-primary/10 text-text border-primary/20",
 	primary: "bg-primary text-surface border-primary",
 	gradient: "bg-linear-to-br from-primary to-info text-surface border-transparent",
 	danger: "bg-surface text-text border-danger/40"
-}, We = {
+}, Ue = {
 	default: "",
 	danger: "",
 	soft: "text-primary",
 	primary: "",
 	gradient: ""
-}, Ge = {
+}, We = {
 	primary: "bg-primary text-surface",
 	success: "bg-success text-white",
 	warning: "bg-warning text-white",
 	danger: "bg-danger text-white",
 	info: "bg-info text-white"
-}, Ke = {
+}, Ge = {
 	primary: "text-primary bg-primary/15",
 	success: "text-success bg-success/15",
 	warning: "text-warning bg-warning/15",
 	danger: "text-danger bg-danger/15",
 	info: "text-info bg-info/15"
-}, qe = "text-surface/40 bg-surface/15", Je = class extends F {
-	static styles = [...F.styles, o`
+}, Ke = "text-surface/40 bg-surface/15", qe = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -1038,22 +1038,22 @@ var Ue = {
 		};
 	};
 	render() {
-		let e = Ue[this.tone] ? this.tone : "default", t = e === "primary" || e === "gradient", n = this.progress == null || Number.isNaN(this.progress) ? null : Math.min(100, Math.max(0, this.progress));
-		return O`
+		let e = He[this.tone] ? this.tone : "default", t = e === "primary" || e === "gradient", n = this.progress == null || Number.isNaN(this.progress) ? null : Math.min(100, Math.max(0, this.progress));
+		return A`
       <div class="relative isolate h-full">
-        ${this.stacked ? O`<div aria-hidden="true" class="absolute inset-x-3 -top-1.5 bottom-3 -z-10 rounded-ui border ${Ue[e]}"></div>` : j}
-        <div part="card" class="relative flex h-full flex-col rounded-ui border ${Ue[e]}">
+        ${this.stacked ? A`<div aria-hidden="true" class="absolute inset-x-3 -top-1.5 bottom-3 -z-10 rounded-ui border ${He[e]}"></div>` : N}
+        <div part="card" class="relative flex h-full flex-col rounded-ui border ${He[e]}">
           <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" ?hidden=${!this._has.decoration}>
             <div
               part="decoration"
-              class="absolute -top-8 -right-8 flex size-32 items-center justify-center rounded-full ${t ? qe : Ke[this.decorationTone] ?? Ke.primary}"
+              class="absolute -top-8 -right-8 flex size-32 items-center justify-center rounded-full ${t ? Ke : Ge[this.decorationTone] ?? Ge.primary}"
             >
               <slot name="decoration" @slotchange=${this.#e}></slot>
             </div>
           </div>
           <div
             part="ribbon"
-            class="absolute -top-1.5 right-4 inline-flex h-10 min-w-10 items-center justify-center rounded-ui px-2 text-xs font-bold uppercase shadow-sm ${Ge[this.ribbonTone] ?? Ge.warning}"
+            class="absolute -top-1.5 right-4 inline-flex h-10 min-w-10 items-center justify-center rounded-ui px-2 text-xs font-bold uppercase shadow-sm ${We[this.ribbonTone] ?? We.warning}"
             ?hidden=${!this._has.ribbon}
           >
             <slot name="ribbon" @slotchange=${this.#e}></slot>
@@ -1062,7 +1062,7 @@ var Ue = {
             <slot name="cover" @slotchange=${this.#e}></slot>
           </div>
           <div class="relative flex flex-1 flex-col gap-4 p-6">
-            <div part="heading" class="pr-10 text-lg font-semibold ${We[e]}" ?hidden=${!this._has.heading}>
+            <div part="heading" class="pr-10 text-lg font-semibold ${Ue[e]}" ?hidden=${!this._has.heading}>
               <slot name="heading" @slotchange=${this.#e}></slot>
             </div>
             <slot></slot>
@@ -1070,7 +1070,7 @@ var Ue = {
           <div part="media" class="relative overflow-hidden rounded-b-[inherit]" ?hidden=${!this._has.media}>
             <slot name="media" @slotchange=${this.#e}></slot>
           </div>
-          ${n === null ? j : O`<div
+          ${n === null ? N : A`<div
                 part="progress"
                 role="progressbar"
                 aria-label=${this.progressLabel}
@@ -1086,26 +1086,26 @@ var Ue = {
     `;
 	}
 };
-customElements.get("ui-card") || customElements.define("ui-card", Je);
+customElements.get("ui-card") || customElements.define("ui-card", qe);
 // src/components/trend/trend.js
-var Ye = {
+var Je = {
 	up: "text-success",
 	down: "text-danger",
 	flat: "opacity-70"
-}, Xe = {
+}, Ye = {
 	up: "bg-success/10",
 	down: "bg-danger/10",
 	flat: "bg-muted/10"
+}, Xe = {
+	up: j`<path d="M12 19V5M5 12l7-7 7 7" />`,
+	down: j`<path d="M12 5v14M19 12l-7 7-7-7" />`,
+	flat: j`<path d="M5 12h14" />`
 }, Ze = {
-	up: k`<path d="M12 19V5M5 12l7-7 7 7" />`,
-	down: k`<path d="M12 5v14M19 12l-7 7-7-7" />`,
-	flat: k`<path d="M5 12h14" />`
-}, Qe = {
 	up: "increase",
 	down: "decrease",
 	flat: "no change"
-}, $e = class extends F {
-	static styles = [...F.styles, o`
+}, Qe = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: inline-flex;
         vertical-align: baseline;
@@ -1129,26 +1129,26 @@ var Ye = {
 		super(), this.value = "", this.direction = void 0, this.pill = !1;
 	}
 	get resolvedDirection() {
-		if (this.direction && this.direction in Ye) return this.direction;
+		if (this.direction && this.direction in Je) return this.direction;
 		let e = (this.value ?? "").trim();
 		return /^[-−]/.test(e) ? "down" : /^[+]?0+(?:[.,]0+)?(?![\d.,])/.test(e) ? "flat" : "up";
 	}
 	render() {
 		let e = this.resolvedDirection;
-		return O`
+		return A`
       <span
         part="trend"
-        class="inline-flex items-center gap-1 font-medium tabular-nums ${Ye[e]} ${this.pill ? `rounded-full px-3 py-1 ${Xe[e]}` : ""}"
+        class="inline-flex items-center gap-1 font-medium tabular-nums ${Je[e]} ${this.pill ? `rounded-full px-3 py-1 ${Ye[e]}` : ""}"
       >
         ${this.pill ? this.#e(e) : ""}
         <span>${this.value}</span>
         ${this.pill ? "" : this.#e(e)}
-        <span class="sr-only">${Qe[e]}</span>
+        <span class="sr-only">${Ze[e]}</span>
       </span>
     `;
 	}
 	#e(e) {
-		return O`<svg
+		return A`<svg
       part="arrow"
       class="size-[1em]"
       viewBox="0 0 24 24"
@@ -1159,29 +1159,29 @@ var Ye = {
       stroke-linejoin="round"
       aria-hidden="true"
     >
-      ${Ze[e]}
+      ${Xe[e]}
     </svg>`;
 	}
 };
-customElements.get("ui-trend") || customElements.define("ui-trend", $e);
+customElements.get("ui-trend") || customElements.define("ui-trend", Qe);
 // src/components/stat/stat.js
-var et = {
+var $e = {
 	sm: "text-xl",
 	md: "text-3xl",
 	lg: "text-5xl",
 	xl: "text-7xl"
-}, tt = {
+}, et = {
 	primary: "text-primary bg-primary/10 border-primary/20",
 	success: "text-success bg-success/10 border-success/20",
 	warning: "text-warning bg-warning/10 border-warning/20",
 	danger: "text-danger bg-danger/10 border-danger/20",
 	info: "text-info bg-info/10 border-info/20",
 	neutral: "text-muted bg-muted/10 border-muted/20"
-}, nt = {
+}, tt = {
 	start: "items-start text-left",
 	center: "items-center text-center"
-}, rt = class extends F {
-	static styles = [...F.styles, o`
+}, nt = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -1237,52 +1237,52 @@ var et = {
 		super(), this.label = "", this.value = "", this.delta = "", this.caption = "", this.size = "md", this.align = "start", this.labelBelow = !1, this.trendPill = !1, this.iconTone = "primary", this._hasIcon = !1, this._hasAction = !1;
 	}
 	render() {
-		let e = this.delta ? O`<ui-trend value=${this.delta} direction=${this.direction ?? j} ?pill=${this.trendPill}></ui-trend>` : j, t = this.label ? O`<div part="label" class="text-sm font-semibold uppercase tracking-wide opacity-70">${this.label}</div>` : j, n = !this._hasIcon && !this.trendPill;
-		return O`
-      <div class="flex flex-col gap-4 ${nt[this.align] ?? nt.start}">
+		let e = this.delta ? A`<ui-trend value=${this.delta} direction=${this.direction ?? N} ?pill=${this.trendPill}></ui-trend>` : N, t = this.label ? A`<div part="label" class="text-sm font-semibold uppercase tracking-wide opacity-70">${this.label}</div>` : N, n = !this._hasIcon && !this.trendPill;
+		return A`
+      <div class="flex flex-col gap-4 ${tt[this.align] ?? tt.start}">
         <div class="flex w-full items-start gap-4 ${this.align === "center" ? "justify-center" : ""}">
           <span
             part="icon"
-            class="inline-flex size-12 shrink-0 items-center justify-center rounded-ui border ${tt[this.iconTone] ?? tt.primary}"
+            class="inline-flex size-12 shrink-0 items-center justify-center rounded-ui border ${et[this.iconTone] ?? et.primary}"
             ?hidden=${!this._hasIcon}
           >
             <slot name="icon" @slotchange=${(e) => this._hasIcon = e.target.assignedElements().length > 0}></slot>
           </span>
-          <div class="flex min-w-0 flex-1 flex-col gap-1 ${nt[this.align] ?? nt.start}">
+          <div class="flex min-w-0 flex-1 flex-col gap-1 ${tt[this.align] ?? tt.start}">
             <div class="flex w-full items-start justify-between gap-4" ?hidden=${!this._hasAction && (this.labelBelow || !this.label)}>
-              ${this.labelBelow ? O`<span></span>` : t}
+              ${this.labelBelow ? A`<span></span>` : t}
               <slot name="action" @slotchange=${(e) => this._hasAction = e.target.assignedElements().length > 0}></slot>
             </div>
             <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span part="value" class="font-bold tracking-tight tabular-nums ${et[this.size] ?? et.md}"
+              <span part="value" class="font-bold tracking-tight tabular-nums ${$e[this.size] ?? $e.md}"
                 >${this.value}</span
               >
-              ${n ? e : j}
+              ${n ? e : N}
             </div>
-            ${this.labelBelow ? t : j}
-            ${this.caption || this.trendPill ? O`<div class="flex flex-wrap items-center gap-3">
-                  ${this.trendPill ? e : j}
-                  ${this.caption ? O`<p part="caption" class="m-0 opacity-70">${this.caption}</p>` : j}
-                </div>` : j}
+            ${this.labelBelow ? t : N}
+            ${this.caption || this.trendPill ? A`<div class="flex flex-wrap items-center gap-3">
+                  ${this.trendPill ? e : N}
+                  ${this.caption ? A`<p part="caption" class="m-0 opacity-70">${this.caption}</p>` : N}
+                </div>` : N}
           </div>
-          ${this._hasIcon && !this.trendPill ? O`<div class="self-center">${e}</div>` : j}
+          ${this._hasIcon && !this.trendPill ? A`<div class="self-center">${e}</div>` : N}
         </div>
         <div class="w-full empty:hidden"><slot></slot></div>
       </div>
     `;
 	}
 };
-customElements.get("ui-stat") || customElements.define("ui-stat", rt);
+customElements.get("ui-stat") || customElements.define("ui-stat", nt);
 // src/palette.js
-var it = [
+var rt = [
 	"var(--color-primary)",
 	"var(--color-info)",
 	"var(--color-success)",
 	"var(--color-warning)",
 	"var(--color-danger)",
 	"var(--color-muted)"
-], R = (e, t) => e.color ?? it[t % it.length], z = (e, t = 0, n = 100) => Math.min(n, Math.max(t, Number(e) || 0));
-function at(e, t, n = 6) {
+], z = (e, t) => e.color ?? rt[t % rt.length], B = (e, t = 0, n = 100) => Math.min(n, Math.max(t, Number(e) || 0));
+function it(e, t, n = 6) {
 	let r = t - e;
 	if (!(r > 0)) return [e, e + 1];
 	let i = r / n, a = 10 ** Math.floor(Math.log10(i)), o = [
@@ -1294,25 +1294,25 @@ function at(e, t, n = 6) {
 	for (let n = e; n < t + o && (s.push(Number(n.toPrecision(12))), !(n >= t)); n += o);
 	return s;
 }
-var B = (e, t = "justify-center") => O`<ul part="legend" class="m-0 flex list-none flex-wrap items-center gap-x-5 gap-y-2 p-0 text-sm ${t}" aria-hidden="true">
-    ${e.map((e) => O`<li class="flex items-center gap-2">
+var V = (e, t = "justify-center") => A`<ul part="legend" class="m-0 flex list-none flex-wrap items-center gap-x-5 gap-y-2 p-0 text-sm ${t}" aria-hidden="true">
+    ${e.map((e) => A`<li class="flex items-center gap-2">
         <span class="size-2.5 shrink-0 rounded-full" style="background: ${e.color}"></span>${e.label}
       </li>`)}
-  </ul>`, ot = {
+  </ul>`, at = {
 	sm: "h-1.5",
 	md: "h-3"
-}, st = {
+}, ot = {
 	primary: "bg-primary",
 	success: "bg-success",
 	warning: "bg-warning",
 	danger: "bg-danger",
 	info: "bg-info",
 	gradient: "bg-linear-to-r from-primary to-info"
-}, ct = {
+}, st = {
 	stacked: "grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2",
 	inline: "grid grid-cols-[auto_1fr_auto] items-center gap-x-6"
-}, lt = class extends F {
-	static styles = [...F.styles, o`
+}, ct = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -1352,31 +1352,31 @@ var B = (e, t = "justify-center") => O`<ul part="legend" class="m-0 flex list-no
 		super(), this.value = 0, this.max = 100, this.label = "", this.showValue = !1, this.layout = "stacked", this.size = "sm", this.tone = "primary";
 	}
 	render() {
-		let e = Math.round(z(this.value / (this.max || 100) * 100)), t = this.layout === "inline", n = this.label ? O`<span part="label">${this.label}</span>` : j, r = O`<span part="end" class="font-semibold tabular-nums"
-      ><slot name="end">${this.showValue ? `${e}%` : j}</slot></span
-    >`, i = O`<div
+		let e = Math.round(B(this.value / (this.max || 100) * 100)), t = this.layout === "inline", n = this.label ? A`<span part="label">${this.label}</span>` : N, r = A`<span part="end" class="font-semibold tabular-nums"
+      ><slot name="end">${this.showValue ? `${e}%` : N}</slot></span
+    >`, i = A`<div
       part="track"
       role="progressbar"
       aria-label=${this.label || "Progress"}
       aria-valuemin="0"
       aria-valuemax="100"
       aria-valuenow=${e}
-      class="w-full overflow-hidden rounded-full bg-muted/20 ${ot[this.size] ?? ot.sm} ${t ? "" : "col-span-2"}"
+      class="w-full overflow-hidden rounded-full bg-muted/20 ${at[this.size] ?? at.sm} ${t ? "" : "col-span-2"}"
     >
       <div
         part="bar"
-        class="h-full rounded-full transition-[width] duration-500 motion-reduce:transition-none ${st[this.tone] ?? st.primary}"
+        class="h-full rounded-full transition-[width] duration-500 motion-reduce:transition-none ${ot[this.tone] ?? ot.primary}"
         style="width: ${e}%"
       ></div>
     </div>`;
-		return O`<div class=${ct[t ? "inline" : "stacked"]}>
-      ${t ? O`${n}${i}${r}` : O`${n || O`<span></span>`}${r}${i}`}
+		return A`<div class=${st[t ? "inline" : "stacked"]}>
+      ${t ? A`${n}${i}${r}` : A`${n || A`<span></span>`}${r}${i}`}
     </div>`;
 	}
 };
-customElements.get("ui-progress") || customElements.define("ui-progress", lt);
+customElements.get("ui-progress") || customElements.define("ui-progress", ct);
 // src/components/progress-ring/progress-ring.js
-var ut = {
+var lt = {
 	full: {
 		span: 100,
 		rotate: -90
@@ -1385,14 +1385,14 @@ var ut = {
 		span: 75,
 		rotate: 135
 	}
-}, dt = {
+}, ut = {
 	primary: "stroke-primary",
 	success: "stroke-success",
 	warning: "stroke-warning",
 	danger: "stroke-danger",
 	info: "stroke-info"
-}, ft = class extends F {
-	static styles = [...F.styles, o`
+}, dt = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: inline-block;
         vertical-align: middle;
@@ -1428,8 +1428,8 @@ var ut = {
 		super(), this.value = 0, this.arc = "full", this.thickness = 8, this.tone = "primary", this.gradient = !1, this.label = "Progress";
 	}
 	render() {
-		let e = Math.round(z(this.value)), { span: t, rotate: n } = ut[this.arc] ?? ut.full, r = z(this.thickness, 1, 30), i = 50 - r / 2;
-		return O`
+		let e = Math.round(B(this.value)), { span: t, rotate: n } = lt[this.arc] ?? lt.full, r = B(this.thickness, 1, 30), i = 50 - r / 2;
+		return A`
       <div
         part="chart"
         role="progressbar"
@@ -1459,10 +1459,10 @@ var ut = {
             stroke-dasharray="${t} 100"
             transform="rotate(${n} 50 50)"
           ></circle>
-          ${e > 0 ? k`<circle
+          ${e > 0 ? j`<circle
                 part="arc"
-                class="transition-[stroke-dasharray] duration-500 motion-reduce:transition-none ${this.gradient ? "" : dt[this.tone] ?? dt.primary}"
-                stroke=${this.gradient ? "url(#g)" : j}
+                class="transition-[stroke-dasharray] duration-500 motion-reduce:transition-none ${this.gradient ? "" : ut[this.tone] ?? ut.primary}"
+                stroke=${this.gradient ? "url(#g)" : N}
                 cx="50"
                 cy="50"
                 r=${i}
@@ -1472,7 +1472,7 @@ var ut = {
                 pathLength="100"
                 stroke-dasharray="${t * e / 100} 100"
                 transform="rotate(${n} 50 50)"
-              ></circle>` : j}
+              ></circle>` : N}
         </svg>
         <div part="center" class="absolute inset-0 flex flex-col items-center justify-center text-center">
           <slot><span class="text-3xl font-bold tabular-nums">${e}%</span></slot>
@@ -1481,10 +1481,10 @@ var ut = {
     `;
 	}
 };
-customElements.get("ui-progress-ring") || customElements.define("ui-progress-ring", ft);
+customElements.get("ui-progress-ring") || customElements.define("ui-progress-ring", dt);
 // src/components/donut/donut.js
-var pt = class extends F {
-	static styles = [...F.styles, o`
+var ft = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -1518,14 +1518,14 @@ var pt = class extends F {
 	}
 	render() {
 		let e = Array.isArray(this.segments) ? this.segments.filter((e) => Number(e.value) > 0) : [], t = e.reduce((e, t) => e + Number(t.value), 0) || 1, n = (e) => Math.round(Number(e.value) / t * 100), r = e.length > 1 ? this.gap : 0, i = 50 - this.thickness / 2, a = 0, o = e.map((e, n) => {
-			let o = Number(e.value) / t * 100, s = k`<circle
-        cx="50" cy="50" r=${i} fill="none" stroke=${R(e, n)} stroke-width=${this.thickness}
+			let o = Number(e.value) / t * 100, s = j`<circle
+        cx="50" cy="50" r=${i} fill="none" stroke=${z(e, n)} stroke-width=${this.thickness}
         pathLength="100" stroke-dasharray="${Math.max(0, o - r)} 100" stroke-dashoffset=${-a}
         transform="rotate(-90 50 50)"
       ></circle>`;
 			return a += o, s;
 		}), s = e.map((e) => `${e.label} ${n(e)}%`).join(", "), c = this.legendPosition === "bottom";
-		return O`
+		return A`
       <div class="flex items-center gap-8 ${c ? "flex-col" : "flex-wrap"}">
         <div part="chart" role="img" aria-label="${this.label}: ${s}" class="relative aspect-square w-40 shrink-0">
           <svg viewBox="0 0 100 100" class="block size-full" aria-hidden="true">${o}</svg>
@@ -1533,28 +1533,28 @@ var pt = class extends F {
             <slot></slot>
           </div>
         </div>
-        ${this.legend && c ? B(e.map((e, t) => ({
+        ${this.legend && c ? V(e.map((e, t) => ({
 			label: e.label,
-			color: R(e, t)
-		}))) : j}
-        ${this.legend && !c ? O`<ul part="legend" class="m-0 flex min-w-40 flex-1 list-none flex-col gap-3 p-0" aria-hidden="true">
-              ${e.map((e, t) => O`<li class="flex items-center gap-3">
-                  <span class="size-3 shrink-0 rounded-sm" style="background: ${R(e, t)}"></span>
+			color: z(e, t)
+		}))) : N}
+        ${this.legend && !c ? A`<ul part="legend" class="m-0 flex min-w-40 flex-1 list-none flex-col gap-3 p-0" aria-hidden="true">
+              ${e.map((e, t) => A`<li class="flex items-center gap-3">
+                  <span class="size-3 shrink-0 rounded-sm" style="background: ${z(e, t)}"></span>
                   <span class="flex-1">${e.label}</span>
                   <span class="font-semibold tabular-nums">${n(e)}%</span>
                 </li>`)}
-            </ul>` : j}
+            </ul>` : N}
       </div>
     `;
 	}
 };
-customElements.get("ui-donut") || customElements.define("ui-donut", pt);
+customElements.get("ui-donut") || customElements.define("ui-donut", ft);
 // src/components/segment-bar/segment-bar.js
-var mt = {
+var pt = {
 	md: "h-2.5 gap-0.5 rounded-full",
 	lg: "h-10 rounded-ui"
-}, ht = class extends F {
-	static styles = [...F.styles, o`
+}, mt = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -1579,14 +1579,14 @@ var mt = {
 	}
 	render() {
 		let e = Array.isArray(this.segments) ? this.segments : [], t = e.reduce((e, t) => e + Math.max(0, Number(t.value) || 0), 0) || 1, n = (e) => Math.round(Math.max(0, Number(e.value) || 0) / t * 100), r = (e) => e.display ?? Number(e.value).toLocaleString(), i = this.size === "lg", a = e.map((e) => `${e.label} ${r(e)} (${n(e)}%)`).join(", ");
-		return O`
+		return A`
       <div class="flex flex-col gap-5">
-        <div part="bar" role="img" aria-label="${this.label}: ${a}" class="flex w-full overflow-hidden ${mt[i ? "lg" : "md"]}">
-          ${e.map((e, t) => O`<div
+        <div part="bar" role="img" aria-label="${this.label}: ${a}" class="flex w-full overflow-hidden ${pt[i ? "lg" : "md"]}">
+          ${e.map((e, t) => A`<div
               class="flex min-w-0 items-center justify-center text-sm font-bold text-white"
-              style="flex: ${Math.max(0, Number(e.value) || 0)} 1 0; background: ${R(e, t)}"
+              style="flex: ${Math.max(0, Number(e.value) || 0)} 1 0; background: ${z(e, t)}"
             >
-              ${i && n(e) >= 8 ? `${n(e)}%` : j}
+              ${i && n(e) >= 8 ? `${n(e)}%` : N}
             </div>`)}
         </div>
         ${this.#e(e, n, r)}
@@ -1594,45 +1594,45 @@ var mt = {
     `;
 	}
 	#e(e, t, n) {
-		return this.legend === "none" ? j : this.legend === "columns" ? O`<div part="legend" class="grid grid-flow-col auto-cols-fr gap-5" aria-hidden="true">
-        ${e.map((e, r) => O`<div class="flex flex-col gap-1 border-b-4 pb-1.5" style="border-color: ${R(e, r)}">
+		return this.legend === "none" ? N : this.legend === "columns" ? A`<div part="legend" class="grid grid-flow-col auto-cols-fr gap-5" aria-hidden="true">
+        ${e.map((e, r) => A`<div class="flex flex-col gap-1 border-b-4 pb-1.5" style="border-color: ${z(e, r)}">
             <span class="text-sm font-semibold uppercase opacity-70">${e.label}</span>
             <span class="flex items-baseline justify-between gap-2">
               <span class="text-lg font-bold tabular-nums">${n(e)}</span>
-              <span class="font-bold tabular-nums" style="color: ${R(e, r)}">${t(e)}%</span>
+              <span class="font-bold tabular-nums" style="color: ${z(e, r)}">${t(e)}%</span>
             </span>
           </div>`)}
-      </div>` : O`<ul part="legend" class="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0" aria-hidden="true">
-      ${e.map((e, t) => O`<li class="flex items-center gap-2">
-          <span class="size-2.5 rounded-full" style="background: ${R(e, t)}"></span>
+      </div>` : A`<ul part="legend" class="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0" aria-hidden="true">
+      ${e.map((e, t) => A`<li class="flex items-center gap-2">
+          <span class="size-2.5 rounded-full" style="background: ${z(e, t)}"></span>
           <span class="font-semibold">${e.label}</span>
           <span class="opacity-70 tabular-nums">${n(e)}</span>
         </li>`)}
     </ul>`;
 	}
 };
-customElements.get("ui-segment-bar") || customElements.define("ui-segment-bar", ht);
+customElements.get("ui-segment-bar") || customElements.define("ui-segment-bar", mt);
 // src/components/sparkline/sparkline.js
-var gt = 100, V = 40, _t = {
+var H = 100, U = 40, ht = {
 	primary: "stroke-primary",
 	success: "stroke-success",
 	warning: "stroke-warning",
 	danger: "stroke-danger",
 	info: "stroke-info"
-}, vt = {
+}, gt = {
 	primary: "fill-primary",
 	success: "fill-success",
 	warning: "fill-warning",
 	danger: "fill-danger",
 	info: "fill-info"
-}, yt = {
+}, _t = {
 	primary: "fill-primary/15",
 	success: "fill-success/15",
 	warning: "fill-warning/15",
 	danger: "fill-danger/15",
 	info: "fill-info/15"
 };
-function bt(e) {
+function vt(e) {
 	if (e.length < 2) return e.length ? `M${e[0][0]},${e[0][1]}` : "";
 	let t = `M${e[0][0]},${e[0][1]}`;
 	for (let n = 0; n < e.length - 1; n++) {
@@ -1646,8 +1646,8 @@ function bt(e) {
 	}
 	return t;
 }
-var xt = class extends F {
-	static styles = [...F.styles, o`
+var yt = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
         height: 4rem;
@@ -1673,23 +1673,23 @@ var xt = class extends F {
 		super(), this.values = [], this.compare = [], this.type = "line", this.tone = "primary", this.label = "Trend";
 	}
 	render() {
-		let e = (Array.isArray(this.values) ? this.values : []).map(Number).filter(Number.isFinite), t = (Array.isArray(this.compare) ? this.compare : []).map(Number).filter(Number.isFinite), n = _t[this.tone] ? this.tone : "primary", r = this.type === "bar", i = [...e, ...t], a = i.length ? Math.max(...i) : 1, o = r ? Math.min(0, ...i) : i.length ? Math.min(...i) : 0, s = a - o || 1, c = (e) => r ? V - (e - o) / s * V : 38 - (e - o) / s * 36, l = (e) => e.map((t, n) => [e.length > 1 ? n / (e.length - 1) * gt : gt / 2, c(t)]), u = j;
+		let e = (Array.isArray(this.values) ? this.values : []).map(Number).filter(Number.isFinite), t = (Array.isArray(this.compare) ? this.compare : []).map(Number).filter(Number.isFinite), n = ht[this.tone] ? this.tone : "primary", r = this.type === "bar", i = [...e, ...t], a = i.length ? Math.max(...i) : 1, o = r ? Math.min(0, ...i) : i.length ? Math.min(...i) : 0, s = a - o || 1, c = (e) => r ? U - (e - o) / s * U : 38 - (e - o) / s * 36, l = (e) => e.map((t, n) => [e.length > 1 ? n / (e.length - 1) * H : H / 2, c(t)]), u = N;
 		if (r) {
-			let t = gt / Math.max(1, e.length);
-			u = e.map((e, r) => k`<rect class=${vt[n]} x=${r * t + t * .2} width=${t * .6} y=${c(e)} height=${V - c(e)}></rect>`);
+			let t = H / Math.max(1, e.length);
+			u = e.map((e, r) => j`<rect class=${gt[n]} x=${r * t + t * .2} width=${t * .6} y=${c(e)} height=${U - c(e)}></rect>`);
 		} else if (e.length) {
-			let t = bt(l(e));
-			u = k`
-        ${this.type === "area" ? k`<path class=${yt[n]} d="${t} L${gt},${V} L0,${V} Z"></path>` : j}
-        <path class=${_t[n]} d=${t} fill="none" stroke-width="2.5" vector-effect="non-scaling-stroke"></path>
+			let t = vt(l(e));
+			u = j`
+        ${this.type === "area" ? j`<path class=${_t[n]} d="${t} L${H},${U} L0,${U} Z"></path>` : N}
+        <path class=${ht[n]} d=${t} fill="none" stroke-width="2.5" vector-effect="non-scaling-stroke"></path>
       `;
 		}
-		let d = t.length ? k`<path class="stroke-muted" d=${bt(l(t))} fill="none" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"></path>` : j;
-		return O`<svg
+		let d = t.length ? j`<path class="stroke-muted" d=${vt(l(t))} fill="none" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"></path>` : N;
+		return A`<svg
       part="chart"
       role="img"
       aria-label=${e.length ? `${this.label}: from ${e[0]} to ${e[e.length - 1]}` : this.label}
-      viewBox="0 0 ${gt} ${V}"
+      viewBox="0 0 ${H} ${U}"
       preserveAspectRatio="none"
       class="block size-full overflow-visible"
     >
@@ -1697,10 +1697,10 @@ var xt = class extends F {
     </svg>`;
 	}
 };
-customElements.get("ui-sparkline") || customElements.define("ui-sparkline", xt);
+customElements.get("ui-sparkline") || customElements.define("ui-sparkline", yt);
 // src/components/bar-chart/bar-chart.js
-var St = class extends F {
-	static styles = [...F.styles, o`
+var bt = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
         height: 14rem;
@@ -1722,35 +1722,35 @@ var St = class extends F {
 	}
 	render() {
 		let e = Array.isArray(this.data) ? this.data : [], t = e.map((e) => Math.max(0, Number(e.value) || 0)), n = Math.max(1, ...t), r = this.highlight ?? t.indexOf(Math.max(...t)), i = e.map((e) => `${e.label} ${e.value}`).join(", ");
-		return O`
+		return A`
       <div class="flex h-full flex-col gap-3" role="img" aria-label="${this.label}: ${i}">
         <div part="bars" class="flex min-h-0 flex-1 items-end gap-3 border-b border-border">
-          ${t.map((e, t) => O`<div
+          ${t.map((e, t) => A`<div
               part="bar"
               class="flex-1 rounded-t-ui transition-[height] duration-500 motion-reduce:transition-none ${t === r ? "bg-linear-to-br from-primary to-info" : "bg-primary/25"}"
               style="height: ${e / n * 100}%"
             ></div>`)}
         </div>
         <div part="labels" class="flex gap-3" aria-hidden="true">
-          ${e.map((e) => O`<span class="flex-1 text-center text-sm font-medium opacity-70">${e.label}</span>`)}
+          ${e.map((e) => A`<span class="flex-1 text-center text-sm font-medium opacity-70">${e.label}</span>`)}
         </div>
       </div>
     `;
 	}
 };
-customElements.get("ui-bar-chart") || customElements.define("ui-bar-chart", St);
+customElements.get("ui-bar-chart") || customElements.define("ui-bar-chart", bt);
 // src/components/error-page/error-page.js
-var Ct = {
+var xt = {
 	default: "bg-surface text-text",
 	primary: "bg-primary text-surface"
-}, wt = {
+}, St = {
 	default: "text-muted",
 	primary: "opacity-90"
-}, Tt = {
+}, Ct = {
 	default: "text-muted/10",
 	primary: "text-black/10"
-}, Et = class extends F {
-	static styles = [...F.styles, o`
+}, wt = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: flex;
       }
@@ -1778,43 +1778,43 @@ var Ct = {
 		super(), this.heading = "", this.code = "", this.tone = "default", this._hasIllustration = !1;
 	}
 	render() {
-		let e = Ct[this.tone] ? this.tone : "default";
-		return O`
-      <div part="page" class="relative isolate flex flex-1 items-center justify-center overflow-hidden px-6 py-16 ${Ct[e]}">
-        ${this.code ? O`<div
+		let e = xt[this.tone] ? this.tone : "default";
+		return A`
+      <div part="page" class="relative isolate flex flex-1 items-center justify-center overflow-hidden px-6 py-16 ${xt[e]}">
+        ${this.code ? A`<div
               part="watermark"
               aria-hidden="true"
-              class="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center text-[clamp(8rem,30vw,30rem)] leading-none font-black tracking-tighter select-none ${Tt[e]}"
+              class="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center text-[clamp(8rem,30vw,30rem)] leading-none font-black tracking-tighter select-none ${Ct[e]}"
             >
               ${this.code}
-            </div>` : j}
+            </div>` : N}
         <div class="flex max-w-xl flex-col items-center gap-4 text-center">
           <div part="illustration" class="mb-6" ?hidden=${!this._hasIllustration}>
             <slot name="illustration" @slotchange=${(e) => this._hasIllustration = e.target.assignedElements().length > 0}></slot>
           </div>
           <h1 part="heading" class="m-0 font-bold tracking-tight ${this.code ? "text-4xl" : "text-2xl"}">
-            ${this.heading}${this.code ? O`<span class="sr-only"> (error ${this.code})</span>` : j}
+            ${this.heading}${this.code ? A`<span class="sr-only"> (error ${this.code})</span>` : N}
           </h1>
-          <div part="description" class="text-lg leading-relaxed ${wt[e]}"><slot></slot></div>
+          <div part="description" class="text-lg leading-relaxed ${St[e]}"><slot></slot></div>
           <div part="actions" class="mt-6 flex flex-wrap justify-center gap-3"><slot name="actions"></slot></div>
         </div>
       </div>
     `;
 	}
 };
-customElements.get("ui-error-page") || customElements.define("ui-error-page", Et);
+customElements.get("ui-error-page") || customElements.define("ui-error-page", wt);
 // node_modules/.pnpm/lit-html@3.3.3/node_modules/lit-html/directive.js
-var H = {
+var W = {
 	ATTRIBUTE: 1,
 	CHILD: 2,
 	PROPERTY: 3,
 	BOOLEAN_ATTRIBUTE: 4,
 	EVENT: 5,
 	ELEMENT: 6
-}, Dt = (e) => (...t) => ({
+}, Tt = (e) => (...t) => ({
 	_$litDirective$: e,
 	values: t
-}), Ot = class {
+}), Et = class {
 	constructor(e) {}
 	get _$AU() {
 		return this._$AM._$AU;
@@ -1828,55 +1828,55 @@ var H = {
 	update(e, t) {
 		return this.render(...t);
 	}
-}, { I: kt } = Oe, At = (e) => e.strings === void 0, jt = {}, Mt = (e, t = jt) => e._$AH = t, U = Dt(class extends Ot {
+}, { I: Dt } = De, Ot = (e) => e.strings === void 0, kt = {}, At = (e, t = kt) => e._$AH = t, G = Tt(class extends Et {
 	constructor(e) {
-		if (super(e), e.type !== H.PROPERTY && e.type !== H.ATTRIBUTE && e.type !== H.BOOLEAN_ATTRIBUTE) throw Error("The `live` directive is not allowed on child or event bindings");
-		if (!At(e)) throw Error("`live` bindings can only contain a single expression");
+		if (super(e), e.type !== W.PROPERTY && e.type !== W.ATTRIBUTE && e.type !== W.BOOLEAN_ATTRIBUTE) throw Error("The `live` directive is not allowed on child or event bindings");
+		if (!Ot(e)) throw Error("`live` bindings can only contain a single expression");
 	}
 	render(e) {
 		return e;
 	}
 	update(e, [t]) {
-		if (t === A || t === j) return t;
+		if (t === M || t === N) return t;
 		let n = e.element, r = e.name;
-		if (e.type === H.PROPERTY) {
-			if (t === n[r]) return A;
-		} else if (e.type === H.BOOLEAN_ATTRIBUTE) {
-			if (!!t === n.hasAttribute(r)) return A;
-		} else if (e.type === H.ATTRIBUTE && n.getAttribute(r) === t + "") return A;
-		return Mt(e), t;
+		if (e.type === W.PROPERTY) {
+			if (t === n[r]) return M;
+		} else if (e.type === W.BOOLEAN_ATTRIBUTE) {
+			if (!!t === n.hasAttribute(r)) return M;
+		} else if (e.type === W.ATTRIBUTE && n.getAttribute(r) === t + "") return M;
+		return At(e), t;
 	}
-}), W = (e) => e ?? j, Nt = "flex items-center gap-2 rounded-ui border bg-surface px-3 transition-colors motion-reduce:transition-none focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-primary", G = {
+}), K = (e) => e ?? N, jt = "flex items-center gap-2 rounded-ui border bg-surface px-3 transition-colors motion-reduce:transition-none focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-primary", q = {
 	none: "border-border",
 	success: "border-success",
 	error: "border-danger"
-}, Pt = {
+}, Mt = {
 	none: "text-muted",
 	success: "text-success",
 	error: "text-danger"
-}, Ft = "min-w-0 flex-1 appearance-none bg-transparent py-2.5 text-text outline-none placeholder:text-muted disabled:cursor-not-allowed disabled:opacity-60", It = {
-	success: k`<circle cx="12" cy="12" r="10" class="fill-success stroke-success" /><path d="m8 12 3 3 5-6" class="stroke-white" />`,
-	error: k`<circle cx="12" cy="12" r="10" /><path d="M12 8v4M12 16h.01" />`
+}, Nt = "min-w-0 flex-1 appearance-none bg-transparent py-2.5 text-text outline-none placeholder:text-muted disabled:cursor-not-allowed disabled:opacity-60", Pt = {
+	success: j`<circle cx="12" cy="12" r="10" class="fill-success stroke-success" /><path d="m8 12 3 3 5-6" class="stroke-white" />`,
+	error: j`<circle cx="12" cy="12" r="10" /><path d="M12 8v4M12 16h.01" />`
 };
-function K({ label: e, description: t, message: n, status: r, counter: i, field: a }) {
-	return O`<div class="flex flex-col gap-1.5">
-    ${e || i ? O`<div class="flex items-baseline justify-between gap-4">
-          <label part="label" for="control" class="text-sm font-semibold">${e}</label>${i ?? j}
-        </div>` : j}
-    ${t ? O`<p id="description" part="description" class="m-0 text-sm text-muted">${t}</p>` : j}
+function Ft({ label: e, description: t, message: n, status: r, counter: i, field: a }) {
+	return A`<div class="flex flex-col gap-1.5">
+    ${e || i ? A`<div class="flex items-baseline justify-between gap-4">
+          <label part="label" for="control" class="text-sm font-semibold">${e}</label>${i ?? N}
+        </div>` : N}
+    ${t ? A`<p id="description" part="description" class="m-0 text-sm text-muted">${t}</p>` : N}
     ${a}
-    ${n ? O`<p id="message" part="message" class="m-0 text-sm ${Pt[r]}" role=${r === "error" ? "alert" : j}>
+    ${n ? A`<p id="message" part="message" class="m-0 text-sm ${Mt[r]}" role=${r === "error" ? "alert" : N}>
           ${n}
-        </p>` : j}
+        </p>` : N}
   </div>`;
 }
-var Lt = class extends F {
+var It = class extends I {
 	static formAssociated = !0;
 	static shadowRootOptions = {
-		...F.shadowRootOptions,
+		...I.shadowRootOptions,
 		delegatesFocus: !0
 	};
-	static styles = [...F.styles, o`
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -2003,46 +2003,46 @@ var Lt = class extends F {
 		}));
 	};
 	render() {
-		let e = G[this.status] ? this.status : "none", t = [this.description && "description", this.message && "message"].filter(Boolean).join(" ") || void 0, n = { class: `${Ft} ${this.multiline ? "resize-y" : ""}` }, r = this.multiline ? O`<textarea
+		let e = q[this.status] ? this.status : "none", t = [this.description && "description", this.message && "message"].filter(Boolean).join(" ") || void 0, n = { class: `${Nt} ${this.multiline ? "resize-y" : ""}` }, r = this.multiline ? A`<textarea
           id="control"
           part="control"
           class=${n.class}
-          name=${W(this.name)}
+          name=${K(this.name)}
           rows=${this.rows}
-          placeholder=${W(this.placeholder)}
-          maxlength=${W(this.maxlength)}
+          placeholder=${K(this.placeholder)}
+          maxlength=${K(this.maxlength)}
           ?required=${this.required}
           ?disabled=${this.disabled}
           ?readonly=${this.readonly}
-          aria-invalid=${e === "error" ? "true" : j}
-          aria-describedby=${W(t)}
-          .value=${U(this.value ?? "")}
+          aria-invalid=${e === "error" ? "true" : N}
+          aria-describedby=${K(t)}
+          .value=${G(this.value ?? "")}
           @input=${this.#n}
           @change=${this.#r}
-        ></textarea>` : O`<input
+        ></textarea>` : A`<input
           id="control"
           part="control"
           class=${n.class}
           type=${this.revealable && this._revealed ? "text" : this.type}
-          name=${W(this.name)}
-          placeholder=${W(this.placeholder)}
-          autocomplete=${W(this.autocomplete)}
-          inputmode=${W(this.inputmode)}
-          pattern=${W(this.pattern)}
-          maxlength=${W(this.maxlength)}
+          name=${K(this.name)}
+          placeholder=${K(this.placeholder)}
+          autocomplete=${K(this.autocomplete)}
+          inputmode=${K(this.inputmode)}
+          pattern=${K(this.pattern)}
+          maxlength=${K(this.maxlength)}
           ?required=${this.required}
           ?disabled=${this.disabled}
           ?readonly=${this.readonly}
-          aria-invalid=${e === "error" ? "true" : j}
-          aria-describedby=${W(t)}
-          .value=${U(this.value ?? "")}
+          aria-invalid=${e === "error" ? "true" : N}
+          aria-describedby=${K(t)}
+          .value=${G(this.value ?? "")}
           @input=${this.#n}
           @change=${this.#r}
-        />`, i = It[e], a = O`<div part="field" class="${Nt} ${G[e]} ${this.multiline ? "items-start" : ""}">
+        />`, i = Pt[e], a = A`<div part="field" class="${jt} ${q[e]} ${this.multiline ? "items-start" : ""}">
       <slot name="prefix"></slot>
       ${r}
       <slot name="suffix"></slot>
-      ${this.revealable && !this.multiline ? O`<button
+      ${this.revealable && !this.multiline ? A`<button
             type="button"
             part="reveal"
             class="-mr-1 inline-flex cursor-pointer rounded-sm p-1 text-muted hover:text-text focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-not-allowed"
@@ -2054,11 +2054,11 @@ var Lt = class extends F {
             <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
               <circle cx="12" cy="12" r="3"></circle>
-              ${this._revealed ? O`<path d="m3 3 18 18"></path>` : j}
+              ${this._revealed ? A`<path d="m3 3 18 18"></path>` : N}
             </svg>
-          </button>` : j}
-      ${i ? O`<svg
-            class="size-5 shrink-0 ${Pt[e]}"
+          </button>` : N}
+      ${i ? A`<svg
+            class="size-5 shrink-0 ${Mt[e]}"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -2068,11 +2068,11 @@ var Lt = class extends F {
             aria-hidden="true"
           >
             ${i}
-          </svg>` : j}
-    </div>`, o = this.counter && this.maxlength ? O`<span part="counter" class="text-sm tabular-nums opacity-70" aria-hidden="true"
+          </svg>` : N}
+    </div>`, o = this.counter && this.maxlength ? A`<span part="counter" class="text-sm tabular-nums opacity-70" aria-hidden="true"
             >${(this.value ?? "").length} / ${this.maxlength}</span
-          >` : j, s = this.querySelector(":scope > [slot=\"label-end\"]") === null ? o : O`${o}<slot name="label-end" class="text-sm"></slot>`;
-		return K({
+          >` : N, s = this.querySelector(":scope > [slot=\"label-end\"]") === null ? o : A`${o}<slot name="label-end" class="text-sm"></slot>`;
+		return Ft({
 			label: this.label,
 			description: this.description,
 			message: this.message,
@@ -2082,15 +2082,15 @@ var Lt = class extends F {
 		});
 	}
 };
-customElements.get("ui-input") || customElements.define("ui-input", Lt);
+customElements.get("ui-input") || customElements.define("ui-input", It);
 // src/components/select/select.js
-var Rt = class extends F {
+var Lt = class extends I {
 	static formAssociated = !0;
 	static shadowRootOptions = {
-		...F.shadowRootOptions,
+		...I.shadowRootOptions,
 		delegatesFocus: !0
 	};
-	static styles = [...F.styles, o`
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -2174,19 +2174,19 @@ var Rt = class extends F {
 		}));
 	};
 	render() {
-		let e = G[this.status] ? this.status : "none", t = [this.description && "description", this.message && "message"].filter(Boolean).join(" ") || void 0, n = O`<div part="field" class="${Nt} ${G[e]} relative">
+		let e = q[this.status] ? this.status : "none", t = [this.description && "description", this.message && "message"].filter(Boolean).join(" ") || void 0, n = A`<div part="field" class="${jt} ${q[e]} relative">
       <select
         id="control"
         part="control"
-        class="${Ft} cursor-pointer pr-8"
-        name=${W(this.name)}
+        class="${Nt} cursor-pointer pr-8"
+        name=${K(this.name)}
         ?required=${this.required}
         ?disabled=${this.disabled}
-        aria-invalid=${e === "error" ? "true" : j}
-        aria-describedby=${W(t)}
+        aria-invalid=${e === "error" ? "true" : N}
+        aria-describedby=${K(t)}
         @change=${this.#r}
       >
-        ${this._options.map((e) => O`<option value=${e.value} ?disabled=${e.disabled} ?selected=${e.value === this.value}>${e.label}</option>`)}
+        ${this._options.map((e) => A`<option value=${e.value} ?disabled=${e.disabled} ?selected=${e.value === this.value}>${e.label}</option>`)}
       </select>
       <svg
         class="pointer-events-none absolute right-3 size-4 opacity-70"
@@ -2202,7 +2202,7 @@ var Rt = class extends F {
       </svg>
       <div hidden><slot></slot></div>
     </div>`;
-		return K({
+		return Ft({
 			label: this.label,
 			description: this.description,
 			message: this.message,
@@ -2211,18 +2211,18 @@ var Rt = class extends F {
 		});
 	}
 };
-customElements.get("ui-select") || customElements.define("ui-select", Rt);
+customElements.get("ui-select") || customElements.define("ui-select", Lt);
 // src/components/switch/switch.js
-var zt = {
+var Rt = {
 	start: "flex items-center gap-3",
 	end: "flex flex-row-reverse items-center justify-between gap-6"
-}, Bt = class extends F {
+}, zt = class extends I {
 	static formAssociated = !0;
 	static shadowRootOptions = {
-		...F.shadowRootOptions,
+		...I.shadowRootOptions,
 		delegatesFocus: !0
 	};
-	static styles = [...F.styles, o`
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -2281,17 +2281,17 @@ var zt = {
 		}));
 	};
 	render() {
-		return O`
-      <label class="${zt[this.position] ?? zt.start} ${this.disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"}">
+		return A`
+      <label class="${Rt[this.position] ?? Rt.start} ${this.disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"}">
         <span class="relative inline-flex h-6 w-11 shrink-0">
           <input
             type="checkbox"
             role="switch"
             class="peer absolute inset-0 z-10 m-0 cursor-[inherit] opacity-0"
-            name=${W(this.name)}
-            .checked=${U(this.checked)}
+            name=${K(this.name)}
+            .checked=${G(this.checked)}
             ?disabled=${this.disabled}
-            aria-describedby=${this.description ? "description" : j}
+            aria-describedby=${this.description ? "description" : N}
             @change=${this.#n}
           />
           <span
@@ -2305,36 +2305,36 @@ var zt = {
         </span>
         <span class="flex flex-col">
           <span part="label" class="font-medium">${this.label}</span>
-          ${this.description ? O`<span id="description" part="description" class="text-sm text-muted">${this.description}</span>` : j}
+          ${this.description ? A`<span id="description" part="description" class="text-sm text-muted">${this.description}</span>` : N}
         </span>
       </label>
     `;
 	}
 };
-customElements.get("ui-switch") || customElements.define("ui-switch", Bt);
+customElements.get("ui-switch") || customElements.define("ui-switch", zt);
 // src/components/avatar/avatar.js
-var Vt = {
+var Bt = {
 	sm: "size-8 text-xs",
 	md: "size-10 text-sm",
 	lg: "size-16 text-xl",
 	xl: "size-24 text-3xl"
-}, Ht = {
+}, Vt = {
 	sm: "ring-2 ring-surface",
 	md: "ring-2 ring-surface",
 	lg: "ring-4 ring-surface",
 	xl: "ring-4 ring-surface"
-}, Ut = {
+}, Ht = {
 	sm: "size-2.5",
 	md: "size-3",
 	lg: "size-4",
 	xl: "size-5"
-}, Wt = {
+}, Ut = {
 	online: "bg-success",
 	busy: "bg-danger",
 	away: "bg-warning",
 	offline: "bg-muted"
-}, Gt = class extends F {
-	static styles = [...F.styles, o`
+}, Wt = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: inline-block;
         vertical-align: middle;
@@ -2374,29 +2374,29 @@ var Vt = {
 		return ((e[0]?.[0] ?? "") + (e.length > 1 ? e[e.length - 1][0] : "")).toUpperCase();
 	}
 	render() {
-		let e = Vt[this.size] ? this.size : "md", t = this.src && !this._broken;
-		return O`
+		let e = Bt[this.size] ? this.size : "md", t = this.src && !this._broken;
+		return A`
       <span class="relative inline-flex">
         <span
           part="avatar"
           role="img"
           aria-label=${this.name || "Avatar"}
-          class="inline-flex items-center justify-center overflow-hidden rounded-full bg-primary/15 font-semibold text-primary ${Vt[e]} ${this.ring ? Ht[e] : ""}"
+          class="inline-flex items-center justify-center overflow-hidden rounded-full bg-primary/15 font-semibold text-primary ${Bt[e]} ${this.ring ? Vt[e] : ""}"
         >
-          ${t ? O`<img class="size-full object-cover" src=${this.src} alt="" @error=${() => this._broken = !0} />` : O`<span aria-hidden="true">${this.initials}</span>`}
+          ${t ? A`<img class="size-full object-cover" src=${this.src} alt="" @error=${() => this._broken = !0} />` : A`<span aria-hidden="true">${this.initials}</span>`}
         </span>
-        ${Wt[this.status] ? O`<span
+        ${Ut[this.status] ? A`<span
               part="status"
-              class="absolute right-0 bottom-0 rounded-full ring-2 ring-surface ${Ut[e]} ${Wt[this.status]}"
-            ></span>` : j}
+              class="absolute right-0 bottom-0 rounded-full ring-2 ring-surface ${Ht[e]} ${Ut[this.status]}"
+            ></span>` : N}
       </span>
     `;
 	}
 };
-customElements.get("ui-avatar") || customElements.define("ui-avatar", Gt);
+customElements.get("ui-avatar") || customElements.define("ui-avatar", Wt);
 // src/components/tabs/tabs.js
-var Kt = 0, qt = class extends F {
-	static styles = [...F.styles, o`
+var Gt = 0, Kt = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -2417,9 +2417,9 @@ var Kt = 0, qt = class extends F {
 	#e = () => {
 		let { tabs: e, panels: t } = this;
 		e.forEach((e, n) => {
-			e.id ||= `ui-tab-${++Kt}`;
+			e.id ||= `ui-tab-${++Gt}`;
 			let r = t[n];
-			r && (r.id ||= `ui-tab-panel-${++Kt}`, e.setAttribute("aria-controls", r.id), r.setAttribute("aria-labelledby", e.id), r.hidden = n !== this.selected), e.toggleAttribute("selected", n === this.selected), e.setAttribute("aria-selected", String(n === this.selected)), e.tabIndex = n === this.selected ? 0 : -1;
+			r && (r.id ||= `ui-tab-panel-${++Gt}`, e.setAttribute("aria-controls", r.id), r.setAttribute("aria-labelledby", e.id), r.hidden = n !== this.selected), e.toggleAttribute("selected", n === this.selected), e.setAttribute("aria-selected", String(n === this.selected)), e.tabIndex = n === this.selected ? 0 : -1;
 		});
 	};
 	updated() {
@@ -2449,7 +2449,7 @@ var Kt = 0, qt = class extends F {
 		e.key in t && (e.preventDefault(), this.#t(t[e.key], !0));
 	};
 	render() {
-		return O`
+		return A`
       <div
         part="tablist"
         role="tablist"
@@ -2462,8 +2462,8 @@ var Kt = 0, qt = class extends F {
       <div class="pt-6"><slot @slotchange=${this.#e}></slot></div>
     `;
 	}
-}, Jt = class extends F {
-	static styles = [...F.styles, o`
+}, qt = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
         outline: none;
@@ -2485,15 +2485,15 @@ var Kt = 0, qt = class extends F {
 		super.connectedCallback(), this.slot = "tab", this.setAttribute("role", "tab");
 	}
 	render() {
-		return O`<div
+		return A`<div
       part="tab"
       class="flex cursor-pointer items-center justify-center gap-2 rounded-ui border px-4 py-2 font-medium transition-colors select-none motion-reduce:transition-none ${this.selected ? "border-border bg-surface text-text shadow-sm" : "border-transparent text-muted hover:text-text"}"
     >
       <slot></slot>
     </div>`;
 	}
-}, Yt = class extends F {
-	static styles = [...F.styles, o`
+}, Jt = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -2502,13 +2502,13 @@ var Kt = 0, qt = class extends F {
 		super.connectedCallback(), this.setAttribute("role", "tabpanel");
 	}
 	render() {
-		return O`<slot></slot>`;
+		return A`<slot></slot>`;
 	}
 };
-customElements.get("ui-tabs") || customElements.define("ui-tabs", qt), customElements.get("ui-tab") || customElements.define("ui-tab", Jt), customElements.get("ui-tab-panel") || customElements.define("ui-tab-panel", Yt);
+customElements.get("ui-tabs") || customElements.define("ui-tabs", Kt), customElements.get("ui-tab") || customElements.define("ui-tab", qt), customElements.get("ui-tab-panel") || customElements.define("ui-tab-panel", Jt);
 // src/components/nav/nav.js
-var Xt = 0, Zt = class extends F {
-	static styles = [...F.styles, o`
+var Yt = 0, Xt = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -2517,16 +2517,16 @@ var Xt = 0, Zt = class extends F {
 		type: String,
 		reflect: !0
 	} };
-	#e = `ui-nav-group-${++Xt}`;
+	#e = `ui-nav-group-${++Yt}`;
 	render() {
-		return O`<div role="group" aria-labelledby=${W(this.label ? this.#e : void 0)} class="flex flex-col gap-1">
-      ${this.label ? O`<div id=${this.#e} part="label" class="px-3 pb-1 text-xs font-semibold tracking-wider text-muted uppercase">
+		return A`<div role="group" aria-labelledby=${K(this.label ? this.#e : void 0)} class="flex flex-col gap-1">
+      ${this.label ? A`<div id=${this.#e} part="label" class="px-3 pb-1 text-xs font-semibold tracking-wider text-muted uppercase">
             ${this.label}
-          </div>` : j}
+          </div>` : N}
       <slot></slot>
     </div>`;
 	}
-}, Qt = {
+}, Zt = {
 	default: {
 		base: "rounded-ui px-3 py-2",
 		active: "border-primary/30 bg-primary/10 font-semibold text-primary",
@@ -2537,12 +2537,12 @@ var Xt = 0, Zt = class extends F {
 		active: "border-transparent bg-surface font-semibold text-primary",
 		idle: "border-transparent bg-transparent text-text hover:text-primary"
 	}
-}, $t = class extends F {
+}, Qt = class extends I {
 	static shadowRootOptions = {
-		...F.shadowRootOptions,
+		...I.shadowRootOptions,
 		delegatesFocus: !0
 	};
-	static styles = [...F.styles, o`
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -2597,7 +2597,7 @@ var Xt = 0, Zt = class extends F {
 		},
 		_hasChildren: { state: !0 }
 	};
-	#e = `ui-nav-item-${++Xt}`;
+	#e = `ui-nav-item-${++Yt}`;
 	constructor() {
 		super(), this.active = !1, this.boxed = !1, this.expanded = !1, this._hasChildren = !1;
 	}
@@ -2612,7 +2612,7 @@ var Xt = 0, Zt = class extends F {
 		}));
 	}
 	render() {
-		let e = Qt[this.variant] ?? Qt.default, t = `flex w-full cursor-pointer items-center gap-3 border text-left no-underline transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary ${e.base} ${this.active ? e.active : e.idle}`, n = this.boxed ? O`<span part="icon" class="flex size-8 shrink-0 items-center justify-center rounded-ui bg-primary/15 text-primary"><slot name="icon"></slot></span>` : O`<slot name="icon"></slot>`, r = this._hasChildren, i = O`${n}<span class="min-w-0 flex-1 truncate"><slot></slot></span>${r ? O`<svg
+		let e = Zt[this.variant] ?? Zt.default, t = `flex w-full cursor-pointer items-center gap-3 border text-left no-underline transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary ${e.base} ${this.active ? e.active : e.idle}`, n = this.boxed ? A`<span part="icon" class="flex size-8 shrink-0 items-center justify-center rounded-ui bg-primary/15 text-primary"><slot name="icon"></slot></span>` : A`<slot name="icon"></slot>`, r = this._hasChildren, i = A`${n}<span class="min-w-0 flex-1 truncate"><slot></slot></span>${r ? A`<svg
             class="size-4 shrink-0 text-muted transition-transform motion-reduce:transition-none ${this.expanded ? "rotate-90" : ""}"
             viewBox="0 0 24 24"
             fill="none"
@@ -2622,18 +2622,18 @@ var Xt = 0, Zt = class extends F {
             aria-hidden="true"
           >
             <path d="m9 18 6-6-6-6"></path>
-          </svg>` : j}`;
-		return O`${r || !this.href ? O`<button
+          </svg>` : N}`;
+		return A`${r || !this.href ? A`<button
             part="link"
             type="button"
             class=${t}
-            aria-expanded=${r ? String(this.expanded) : j}
-            aria-controls=${r ? this.#e : j}
-            aria-current=${this.active && !r ? "page" : j}
-            @click=${r ? this.#n : j}
+            aria-expanded=${r ? String(this.expanded) : N}
+            aria-controls=${r ? this.#e : N}
+            aria-current=${this.active && !r ? "page" : N}
+            @click=${r ? this.#n : N}
           >
             ${i}
-          </button>` : O`<a part="link" href=${this.href} aria-current=${this.active ? "page" : j} class=${t}>${i}</a>`}
+          </button>` : A`<a part="link" href=${this.href} aria-current=${this.active ? "page" : N} class=${t}>${i}</a>`}
       <div
         id=${this.#e}
         part="children"
@@ -2644,10 +2644,10 @@ var Xt = 0, Zt = class extends F {
       </div>`;
 	}
 };
-customElements.get("ui-nav-group") || customElements.define("ui-nav-group", Zt), customElements.get("ui-nav-item") || customElements.define("ui-nav-item", $t);
+customElements.get("ui-nav-group") || customElements.define("ui-nav-group", Xt), customElements.get("ui-nav-item") || customElements.define("ui-nav-item", Qt);
 // src/components/breadcrumbs/breadcrumbs.js
-var en = class extends F {
-	static styles = [...F.styles, o`
+var $t = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -2660,12 +2660,12 @@ var en = class extends F {
 		super(), this.label = "Breadcrumb";
 	}
 	render() {
-		return O`<nav aria-label=${this.label}>
+		return A`<nav aria-label=${this.label}>
       <div part="list" role="list" class="flex flex-wrap items-center gap-2"><slot></slot></div>
     </nav>`;
 	}
-}, tn = class extends F {
-	static styles = [...F.styles, o`
+}, en = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: inline-flex;
         align-items: center;
@@ -2683,30 +2683,30 @@ var en = class extends F {
 		super.connectedCallback(), this.setAttribute("role", "listitem");
 	}
 	render() {
-		return O`
+		return A`
       <span part="separator" class="text-muted/60" aria-hidden="true">/</span>
-      ${this.href ? O`<a
+      ${this.href ? A`<a
             part="link"
             href=${this.href}
             class="text-muted no-underline hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             ><slot></slot
-          ></a>` : O`<span part="link" aria-current="page" class="font-medium text-text"><slot></slot></span>`}
+          ></a>` : A`<span part="link" aria-current="page" class="font-medium text-text"><slot></slot></span>`}
     `;
 	}
 };
-customElements.get("ui-breadcrumbs") || customElements.define("ui-breadcrumbs", en), customElements.get("ui-breadcrumb-item") || customElements.define("ui-breadcrumb-item", tn);
+customElements.get("ui-breadcrumbs") || customElements.define("ui-breadcrumbs", $t), customElements.get("ui-breadcrumb-item") || customElements.define("ui-breadcrumb-item", en);
 // src/components/list-item/list-item.js
-var nn = {
-	...tt,
+var tn = {
+	...et,
 	none: "border-transparent"
-}, rn = {
+}, nn = {
 	action: "gap-4 py-4",
 	detail: "gap-4 py-3.5"
-}, an = {
+}, rn = {
 	action: "font-semibold",
 	detail: "text-muted"
-}, on = class extends F {
-	static styles = [...F.styles, o`
+}, an = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -2737,30 +2737,30 @@ var nn = {
 		super(), this.description = "", this.variant = "action", this.iconTone = "primary", this._hasIcon = !1;
 	}
 	render() {
-		let e = rn[this.variant] ? this.variant : "action";
-		return O`<div part="row" class="flex items-center ${rn[e]}">
+		let e = nn[this.variant] ? this.variant : "action";
+		return A`<div part="row" class="flex items-center ${nn[e]}">
       <span
         part="icon"
-        class="inline-flex shrink-0 items-center justify-center rounded-ui border ${this.iconTone === "none" ? "" : "size-12"} ${nn[this.iconTone] ?? nn.primary}"
+        class="inline-flex shrink-0 items-center justify-center rounded-ui border ${this.iconTone === "none" ? "" : "size-12"} ${tn[this.iconTone] ?? tn.primary}"
         ?hidden=${!this._hasIcon}
       >
         <slot name="icon" @slotchange=${(e) => this._hasIcon = e.target.assignedElements().length > 0}></slot>
       </span>
       <div class="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span part="title" class=${an[e]}><slot></slot></span>
-        ${this.description ? O`<span part="description" class="text-muted">${this.description}</span>` : j}
+        <span part="title" class=${rn[e]}><slot></slot></span>
+        ${this.description ? A`<span part="description" class="text-muted">${this.description}</span>` : N}
       </div>
       <slot name="end"></slot>
     </div>`;
 	}
 };
-customElements.get("ui-list-item") || customElements.define("ui-list-item", on);
+customElements.get("ui-list-item") || customElements.define("ui-list-item", an);
 // src/components/calendar/calendar.js
-var q = 864e5, sn = 3.5, cn = `${Fe} rounded-ui ${I.secondary} ${L.sm}`, ln = {
+var J = 864e5, on = 3.5, sn = `${Pe} rounded-ui ${L.secondary} ${R.sm}`, cn = {
 	day: "Day",
 	week: "Week",
 	month: "Month"
-}, J = (e) => {
+}, Y = (e) => {
 	let [t, n = ""] = String(e).split("T"), [r, i, a] = t.split("-").map(Number), [o = 0, s = 0] = n.split(":").map(Number);
 	return {
 		day: Date.UTC(r, i - 1, a),
@@ -2768,12 +2768,12 @@ var q = 864e5, sn = 3.5, cn = `${Fe} rounded-ui ${I.secondary} ${L.sm}`, ln = {
 		minute: s,
 		hasTime: !!n
 	};
-}, Y = (e) => new Date(e).toISOString().slice(0, 10), un = (e, t) => `${e % 12 || 12}${t ? `:${String(t).padStart(2, "0")}` : ""}${e < 12 ? "a" : "p"}`;
+}, ln = (e) => new Date(e).toISOString().slice(0, 10), un = (e, t) => `${e % 12 || 12}${t ? `:${String(t).padStart(2, "0")}` : ""}${e < 12 ? "a" : "p"}`;
 function dn(e, t, n = 7) {
-	let r = t + (n - 1) * q, i = [], a = [];
+	let r = t + (n - 1) * J, i = [], a = [];
 	for (let o of e) {
 		if (o.endDay < t || o.startDay > r) continue;
-		let e = Math.max(0, Math.round((o.startDay - t) / q)), s = Math.min(n - 1, Math.round((o.endDay - t) / q)), c = i.findIndex((t) => t < e);
+		let e = Math.max(0, Math.round((o.startDay - t) / J)), s = Math.min(n - 1, Math.round((o.endDay - t) / J)), c = i.findIndex((t) => t < e);
 		c === -1 && (c = i.length), i[c] = s, a.push({
 			event: o,
 			from: e,
@@ -2807,8 +2807,8 @@ function fn(e) {
 var pn = (e) => {
 	let t = e.color ?? "var(--color-primary)";
 	return e.variant === "solid" ? `background: ${t}; color: var(--color-surface)` : `border-left: 2px solid ${t}; background: color-mix(in srgb, ${t} 15%, var(--color-surface))`;
-}, mn = class extends F {
-	static styles = [...F.styles, o`
+}, mn = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -2874,7 +2874,7 @@ var pn = (e) => {
 	}
 	get #n() {
 		if (this.today?.includes("T")) {
-			let { hour: e, minute: t } = J(this.today);
+			let { hour: e, minute: t } = Y(this.today);
 			return e * 60 + t;
 		}
 		let e = /* @__PURE__ */ new Date();
@@ -2889,8 +2889,8 @@ var pn = (e) => {
 	#a(e) {
 		if (this.view === "month") {
 			let [t, n] = this.#r.split("-").map(Number);
-			this.#s(Y(Date.UTC(t, n - 1 + e, 1)).slice(0, 7));
-		} else this.#c(Y(J(this.#i).day + e * (this.view === "week" ? 7 : 1) * q));
+			this.#s(ln(Date.UTC(t, n - 1 + e, 1)).slice(0, 7));
+		} else this.#c(ln(Y(this.#i).day + e * (this.view === "week" ? 7 : 1) * J));
 	}
 	#o() {
 		this.view === "month" ? this.#s(this.#t.slice(0, 7)) : this.#c(this.#t);
@@ -2916,7 +2916,7 @@ var pn = (e) => {
 	}
 	get #f() {
 		return (Array.isArray(this.events) ? this.events : []).map((e) => {
-			let t = J(e.start), n = e.end ? J(e.end) : t, r = !e.allDay && t.hasTime;
+			let t = Y(e.start), n = e.end ? Y(e.end) : t, r = !e.allDay && t.hasTime;
 			return {
 				source: e,
 				startDay: t.day,
@@ -2938,7 +2938,7 @@ var pn = (e) => {
 				timeZone: "UTC"
 			}).format(Date.UTC(r, i - 1, 1)), n = this.#p(r, i);
 		} else {
-			let r = J(this.#i).day, i = this.view === "week" ? 7 : 1, a = this.view === "week" ? r - (new Date(r).getUTCDay() - this.weekStart % 7 + 7) % 7 * q : r, o = new Intl.DateTimeFormat(e, {
+			let r = Y(this.#i).day, i = this.view === "week" ? 7 : 1, a = this.view === "week" ? r - (new Date(r).getUTCDay() - this.weekStart % 7 + 7) % 7 * J : r, o = new Intl.DateTimeFormat(e, {
 				month: "short",
 				day: "numeric",
 				year: "numeric",
@@ -2947,73 +2947,73 @@ var pn = (e) => {
 			t = i === 1 ? new Intl.DateTimeFormat(e, {
 				dateStyle: "full",
 				timeZone: "UTC"
-			}).format(a) : o.formatRange(a, a + 6 * q), n = this.#m(a, i);
+			}).format(a) : o.formatRange(a, a + 6 * J), n = this.#m(a, i);
 		}
-		let r = this.view === "month" ? "month" : this.view, i = Array.isArray(this.views) ? this.views.filter((e) => e in ln) : [];
-		return O`
+		let r = this.view === "month" ? "month" : this.view, i = Array.isArray(this.views) ? this.views.filter((e) => e in cn) : [];
+		return A`
       <div part="header" class="mb-4 flex flex-wrap items-center gap-3">
         <h2 part="title" class="m-0 mr-auto text-lg font-semibold" aria-live="polite">${t}</h2>
         <div class="flex items-center gap-2">
-          <button type="button" class=${cn} @click=${this.#o}>Today</button>
-          <button type="button" class=${cn} aria-label="Previous ${r}" @click=${() => this.#a(-1)}>${hn("m15 18-6-6 6-6")}</button>
-          <button type="button" class=${cn} aria-label="Next ${r}" @click=${() => this.#a(1)}>${hn("m9 18 6-6-6-6")}</button>
+          <button type="button" class=${sn} @click=${this.#o}>Today</button>
+          <button type="button" class=${sn} aria-label="Previous ${r}" @click=${() => this.#a(-1)}>${hn("m15 18-6-6 6-6")}</button>
+          <button type="button" class=${sn} aria-label="Next ${r}" @click=${() => this.#a(1)}>${hn("m9 18 6-6-6-6")}</button>
         </div>
-        ${i.length > 1 ? O`<div class="flex rounded-ui bg-muted/10 p-1" role="group" aria-label="View">
-              ${i.map((e) => O`<button
+        ${i.length > 1 ? A`<div class="flex rounded-ui bg-muted/10 p-1" role="group" aria-label="View">
+              ${i.map((e) => A`<button
                     type="button"
                     class="cursor-pointer rounded-ui px-3 py-1 text-sm font-medium transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-primary ${e === this.view ? "bg-surface text-text shadow-sm" : "text-muted hover:text-text"}"
                     aria-pressed=${String(e === this.view)}
                     @click=${() => this.#l(e)}
                   >
-                    ${ln[e]}
+                    ${cn[e]}
                   </button>`)}
-            </div>` : j}
+            </div>` : N}
         <slot name="actions"></slot>
       </div>
       ${n}
     `;
 	}
 	#p(e, t) {
-		let n = this.#d, r = Date.UTC(e, t - 1, 1), i = r - (new Date(r).getUTCDay() - this.weekStart % 7 + 7) % 7 * q, a = J(this.#t).day, o = new Intl.DateTimeFormat(n, {
+		let n = this.#d, r = Date.UTC(e, t - 1, 1), i = r - (new Date(r).getUTCDay() - this.weekStart % 7 + 7) % 7 * J, a = Y(this.#t).day, o = new Intl.DateTimeFormat(n, {
 			weekday: "short",
 			timeZone: "UTC"
 		}), s = new Intl.DateTimeFormat(n, {
 			dateStyle: "full",
 			timeZone: "UTC"
-		}), c = this.#f, l = this.maxEvents > 0 ? this.maxEvents : 1e400, u = Array.from({ length: 6 }, (e, t) => i + t * 7 * q);
-		return O`<div part="grid" class="overflow-hidden rounded-ui border border-border">
+		}), c = this.#f, l = this.maxEvents > 0 ? this.maxEvents : 1e400, u = Array.from({ length: 6 }, (e, t) => i + t * 7 * J);
+		return A`<div part="grid" class="overflow-hidden rounded-ui border border-border">
       <div class="grid grid-cols-7 border-b border-border" aria-hidden="true">
-        ${Array.from({ length: 7 }, (e, t) => O`<div class="border-border py-2 text-center text-xs font-semibold tracking-wide text-muted uppercase ${t ? "border-l" : ""}">
-              ${o.format(i + t * q)}
+        ${Array.from({ length: 7 }, (e, t) => A`<div class="border-border py-2 text-center text-xs font-semibold tracking-wide text-muted uppercase ${t ? "border-l" : ""}">
+              ${o.format(i + t * J)}
             </div>`)}
       </div>
       ${u.map((e, n) => {
 			let { placed: r, laneCount: i } = dn(c, e), o = r.filter((e) => e.lane < l), u = Array.from({ length: 7 }, (e, t) => r.filter((e) => e.lane >= l && e.from <= t && e.to >= t).length), d = Math.min(i, l) + +!!u.some(Boolean);
-			return O`<div class="grid min-h-28 grid-cols-7 ${n ? "border-t border-border" : ""}" style="grid-template-rows: auto repeat(${d}, auto) 1fr">
+			return A`<div class="grid min-h-28 grid-cols-7 ${n ? "border-t border-border" : ""}" style="grid-template-rows: auto repeat(${d}, auto) 1fr">
           ${Array.from({ length: 7 }, (n, r) => {
-				let i = e + r * q, o = new Date(i).getUTCMonth() === t - 1, c = i === a;
-				return O`<div class="border-border ${r ? "border-l" : ""} ${o ? "" : "bg-muted/5"}" style="grid-column: ${r + 1}; grid-row: 1 / -1"></div>
+				let i = e + r * J, o = new Date(i).getUTCMonth() === t - 1, c = i === a;
+				return A`<div class="border-border ${r ? "border-l" : ""} ${o ? "" : "bg-muted/5"}" style="grid-column: ${r + 1}; grid-row: 1 / -1"></div>
               <button
                 type="button"
                 class="m-1 flex size-7 cursor-pointer items-center justify-center justify-self-start rounded-full text-sm tabular-nums focus-visible:outline-2 focus-visible:outline-primary ${c ? "bg-primary font-bold text-surface" : o ? "text-text hover:bg-muted/10" : "text-muted/60 hover:bg-muted/10"}"
                 style="grid-column: ${r + 1}; grid-row: 1"
                 aria-label=${s.format(i)}
-                aria-current=${c ? "date" : j}
-                @click=${() => this.#u("date-click", { date: Y(i) })}
+                aria-current=${c ? "date" : N}
+                @click=${() => this.#u("date-click", { date: ln(i) })}
               >
                 ${new Date(i).getUTCDate()}
               </button>
-              ${u[r] ? O`<button
+              ${u[r] ? A`<button
                     type="button"
                     class="mx-1 mb-1 cursor-pointer rounded-sm px-1.5 text-left text-xs font-medium text-muted hover:text-text focus-visible:outline-2 focus-visible:outline-primary"
                     style="grid-column: ${r + 1}; grid-row: ${d + 1}"
                     aria-label="${u[r]} more on ${s.format(i)}"
-                    @click=${() => this.#u("date-click", { date: Y(i) })}
+                    @click=${() => this.#u("date-click", { date: ln(i) })}
                   >
                     +${u[r]} more
-                  </button>` : j}`;
+                  </button>` : N}`;
 			})}
-          ${o.map(({ event: e, from: t, to: n, lane: r }) => O`<button
+          ${o.map(({ event: e, from: t, to: n, lane: r }) => A`<button
               type="button"
               part="event"
               class="mx-1 mb-1 cursor-pointer truncate rounded-sm px-1.5 py-0.5 text-left text-xs font-medium text-text focus-visible:outline-2 focus-visible:outline-primary"
@@ -3021,14 +3021,14 @@ var pn = (e) => {
               title=${e.source.title}
               @click=${() => this.#u("event-click", { event: e.source })}
             >
-              ${e.time ? O`<strong>${e.time}</strong> ` : j}${e.source.title}
+              ${e.time ? A`<strong>${e.time}</strong> ` : N}${e.source.title}
             </button>`)}
         </div>`;
 		})}
     </div>`;
 	}
 	#m(e, t) {
-		let n = this.#d, r = J(this.#t).day, i = Math.max(0, Math.min(23, this.dayStart)) * 60, a = Math.max(i + 60, Math.min(24, this.dayEnd) * 60), o = a - i, s = o / 60, c = new Intl.DateTimeFormat(n, {
+		let n = this.#d, r = Y(this.#t).day, i = Math.max(0, Math.min(23, this.dayStart)) * 60, a = Math.max(i + 60, Math.min(24, this.dayEnd) * 60), o = a - i, s = o / 60, c = new Intl.DateTimeFormat(n, {
 			weekday: "short",
 			timeZone: "UTC"
 		}), l = new Intl.DateTimeFormat(n, {
@@ -3041,18 +3041,18 @@ var pn = (e) => {
 			hour: "numeric",
 			minute: "2-digit",
 			timeZone: "UTC"
-		}), f = (e) => d.format(Date.UTC(1970, 0, 1, 0, e)), p = this.#f, m = dn(p.filter((e) => !e.timed), e, t), h = `grid-template-columns: 5rem repeat(${t}, minmax(0, 1fr))`, g = this.#n, _ = Math.round((r - e) / q), v = _ >= 0 && _ < t && g >= i && g <= a, y = (e) => (Math.min(Math.max(e, i), a) - i) / o * 100;
-		return O`<div part="grid" class="overflow-hidden rounded-ui border border-border">
+		}), f = (e) => d.format(Date.UTC(1970, 0, 1, 0, e)), p = this.#f, m = dn(p.filter((e) => !e.timed), e, t), h = `grid-template-columns: 5rem repeat(${t}, minmax(0, 1fr))`, g = this.#n, _ = Math.round((r - e) / J), v = _ >= 0 && _ < t && g >= i && g <= a, y = (e) => (Math.min(Math.max(e, i), a) - i) / o * 100;
+		return A`<div part="grid" class="overflow-hidden rounded-ui border border-border">
       <div class="grid border-b border-border" style=${h}>
         <div></div>
         ${Array.from({ length: t }, (t, n) => {
-			let i = e + n * q, a = i === r;
-			return O`<button
+			let i = e + n * J, a = i === r;
+			return A`<button
             type="button"
             class="flex cursor-pointer flex-col items-center gap-1 border-l border-border py-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
             aria-label=${l.format(i)}
-            aria-current=${a ? "date" : j}
-            @click=${() => this.#u("date-click", { date: Y(i) })}
+            aria-current=${a ? "date" : N}
+            @click=${() => this.#u("date-click", { date: ln(i) })}
           >
             <span class="text-xs font-semibold tracking-wide uppercase ${a ? "text-primary" : "text-muted"}">${c.format(i)}</span>
             <span class="flex size-9 items-center justify-center rounded-full text-xl font-semibold tabular-nums ${a ? "bg-primary text-surface" : ""}">
@@ -3061,9 +3061,9 @@ var pn = (e) => {
           </button>`;
 		})}
       </div>
-      ${m.placed.length ? O`<div class="grid border-b border-border py-1" style="${h}; grid-template-rows: repeat(${m.laneCount}, auto)">
+      ${m.placed.length ? A`<div class="grid border-b border-border py-1" style="${h}; grid-template-rows: repeat(${m.laneCount}, auto)">
             <div class="self-center px-2 text-right text-xs text-muted" style="grid-row: 1 / -1">All day</div>
-            ${m.placed.map(({ event: e, from: t, to: n, lane: r }) => O`<button
+            ${m.placed.map(({ event: e, from: t, to: n, lane: r }) => A`<button
                 type="button"
                 part="event"
                 class="mx-1 mb-0.5 cursor-pointer truncate rounded-sm px-1.5 py-0.5 text-left text-xs font-medium text-text focus-visible:outline-2 focus-visible:outline-primary"
@@ -3072,22 +3072,22 @@ var pn = (e) => {
               >
                 ${e.source.title}
               </button>`)}
-          </div>` : j}
-      <div class="relative grid" style="${h}; height: ${s * sn}rem">
+          </div>` : N}
+      <div class="relative grid" style="${h}; height: ${s * on}rem">
         <div class="relative" aria-hidden="true">
-          ${Array.from({ length: s + 1 }, (e, t) => O`<span class="absolute right-2 -translate-y-1/2 text-xs whitespace-nowrap text-muted ${t === 0 ? "translate-y-0" : t === s ? "-translate-y-full" : ""}" style="top: ${t / s * 100}%"
+          ${Array.from({ length: s + 1 }, (e, t) => A`<span class="absolute right-2 -translate-y-1/2 text-xs whitespace-nowrap text-muted ${t === 0 ? "translate-y-0" : t === s ? "-translate-y-full" : ""}" style="top: ${t / s * 100}%"
                 >${u.format(Date.UTC(1970, 0, 1, i / 60 + t))}</span
               >`)}
         </div>
         ${Array.from({ length: t }, (t, n) => {
-			let o = e + n * q, s = fn(p.filter((e) => e.timed && e.startDay === o && e.to > i && e.from < a));
-			return O`<div
+			let o = e + n * J, s = fn(p.filter((e) => e.timed && e.startDay === o && e.to > i && e.from < a));
+			return A`<div
             class="relative border-l border-border ${o === r ? "bg-primary/5" : ""}"
-            style="background-image: repeating-linear-gradient(to bottom, var(--color-border) 0 1px, transparent 1px ${sn}rem)"
+            style="background-image: repeating-linear-gradient(to bottom, var(--color-border) 0 1px, transparent 1px ${on}rem)"
           >
             ${s.map((e) => {
 				let t = e.to - e.from < 45, n = d.formatRange(Date.UTC(1970, 0, 1, 0, e.from), Date.UTC(1970, 0, 1, 0, e.to));
-				return O`<button
+				return A`<button
                 type="button"
                 part="event"
                 class="absolute flex cursor-pointer overflow-hidden rounded-ui px-2 py-1 text-left text-xs text-text focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-primary ${t ? "items-center gap-2 py-0" : "flex-col"}"
@@ -3101,16 +3101,16 @@ var pn = (e) => {
 			})}
           </div>`;
 		})}
-        ${v ? O`<div part="now" class="pointer-events-none absolute right-0 left-0 z-10 flex items-center" style="top: ${y(g)}%" aria-hidden="true">
+        ${v ? A`<div part="now" class="pointer-events-none absolute right-0 left-0 z-10 flex items-center" style="top: ${y(g)}%" aria-hidden="true">
               <span class="w-20 shrink-0 pr-1 text-right whitespace-nowrap"
                 ><span class="rounded-full bg-primary px-1.5 py-0.5 text-xs font-semibold text-surface tabular-nums">${f(g)}</span></span
               >
               <span class="h-0.5 flex-1 bg-primary"></span>
-            </div>` : j}
+            </div>` : N}
       </div>
     </div>`;
 	}
-}, hn = (e) => O`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${e}></path></svg>`;
+}, hn = (e) => A`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${e}></path></svg>`;
 customElements.get("ui-calendar") || customElements.define("ui-calendar", mn);
 // src/components/modal/modal.js
 var gn = {
@@ -3136,8 +3136,8 @@ var gn = {
 	between: "flex flex-wrap items-center justify-between gap-3",
 	end: "flex flex-wrap items-center justify-end gap-3",
 	stretch: "grid auto-cols-fr grid-flow-col gap-3"
-}, xn = class extends F {
-	static styles = [...F.styles, o`
+}, xn = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: contents;
       }
@@ -3267,24 +3267,24 @@ var gn = {
 		};
 	};
 	render() {
-		let e = vn[this.tone] ? this.tone : "default", t = this.centered, n = O`<span
+		let e = vn[this.tone] ? this.tone : "default", t = this.centered, n = A`<span
       class="inline-flex shrink-0 items-center justify-center ${vn[e]} ${t ? "" : `size-12 rounded-full ${yn[e]}`}"
       ?hidden=${!this._has.icon}
     >
       <slot name="icon" @slotchange=${this.#a}></slot>
     </span>`;
-		return O`
+		return A`
       <dialog
         part="dialog"
         class="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-hidden rounded-ui border border-border bg-surface p-0 text-text shadow-2xl ${gn[this.size] ?? gn.md} ${this.accent ? `border-t-2 ${_n[e]}` : ""}"
-        aria-labelledby=${this.heading ? "heading" : j}
-        aria-describedby=${this.description ? "description" : j}
+        aria-labelledby=${this.heading ? "heading" : N}
+        aria-describedby=${this.description ? "description" : N}
         @close=${this.#n}
         @cancel=${this.#r}
         @click=${this.#i}
       >
         <div class="relative flex max-h-[inherit] flex-col">
-          ${this.closable ? O`<button
+          ${this.closable ? A`<button
                 part="close"
                 type="button"
                 aria-label="Close"
@@ -3294,15 +3294,15 @@ var gn = {
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                   <path d="M18 6 6 18M6 6l12 12"></path>
                 </svg>
-              </button>` : j}
+              </button>` : N}
           <div
             part="header"
             class="flex gap-4 px-6 ${t ? "flex-col items-center pt-8 text-center" : "items-start pt-6"} ${this.divided ? "border-b border-border pb-5" : ""} ${this._has.body ? "" : "pb-6"} ${this.closable && !t ? "pr-14" : ""}"
           >
             ${n}
             <div class="flex min-w-0 flex-col gap-2">
-              ${this.heading ? O`<h2 id="heading" part="heading" class="m-0 text-lg font-semibold">${this.heading}</h2>` : j}
-              ${this.description ? O`<p id="description" class="m-0 text-muted">${this.description}</p>` : j}
+              ${this.heading ? A`<h2 id="heading" part="heading" class="m-0 text-lg font-semibold">${this.heading}</h2>` : N}
+              ${this.description ? A`<p id="description" class="m-0 text-muted">${this.description}</p>` : N}
             </div>
           </div>
           <div part="body" class="flex min-h-0 flex-col gap-5 overflow-y-auto px-6 py-6 ${t ? "text-center" : ""}" ?hidden=${!this._has.body}>
@@ -3318,13 +3318,13 @@ var gn = {
 };
 customElements.get("ui-modal") || customElements.define("ui-modal", xn);
 // src/components/checkbox/checkbox.js
-var Sn = class extends F {
+var Sn = class extends I {
 	static formAssociated = !0;
 	static shadowRootOptions = {
-		...F.shadowRootOptions,
+		...I.shadowRootOptions,
 		delegatesFocus: !0
 	};
-	static styles = [...F.styles, o`
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -3385,17 +3385,17 @@ var Sn = class extends F {
 		}));
 	};
 	render() {
-		return O`
+		return A`
       <label class="flex items-start gap-3 ${this.disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"}">
         <span class="relative mt-0.5 inline-flex size-5 shrink-0">
           <input
             type="checkbox"
             class="peer absolute inset-0 z-10 m-0 cursor-[inherit] opacity-0"
-            name=${W(this.name)}
-            .checked=${U(this.checked)}
+            name=${K(this.name)}
+            .checked=${G(this.checked)}
             ?required=${this.required}
             ?disabled=${this.disabled}
-            aria-describedby=${this.description ? "description" : j}
+            aria-describedby=${this.description ? "description" : N}
             @change=${this.#n}
           />
           <span
@@ -3417,7 +3417,7 @@ var Sn = class extends F {
         </span>
         <span class="flex flex-col">
           <span part="label"><slot>${this.label}</slot></span>
-          ${this.description ? O`<span id="description" part="description" class="text-sm text-muted">${this.description}</span>` : j}
+          ${this.description ? A`<span id="description" part="description" class="text-sm text-muted">${this.description}</span>` : N}
         </span>
       </label>
     `;
@@ -3430,9 +3430,9 @@ var Cn = {
 	inline: "flex flex-wrap gap-x-6 gap-y-2",
 	card: "grid grid-cols-[repeat(auto-fit,minmax(14rem,1fr))] gap-3",
 	segmented: "grid grid-flow-col auto-cols-fr gap-1 rounded-ui border border-border bg-muted/10 p-1"
-}, wn = class extends F {
+}, wn = class extends I {
 	static formAssociated = !0;
-	static styles = [...F.styles, o`
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -3509,8 +3509,8 @@ var Cn = {
 		r ? (e.preventDefault(), this.#r(t[(n + r + t.length) % t.length], !0)) : e.key === " " && (e.preventDefault(), this.#r(t[n], !1));
 	};
 	render() {
-		return O`
-      ${this.label ? O`<div part="label" class="mb-2 text-sm font-semibold">${this.label}</div>` : j}
+		return A`
+      ${this.label ? A`<div part="label" class="mb-2 text-sm font-semibold">${this.label}</div>` : N}
       <div part="options" role="presentation" class=${Cn[this.variant] ?? Cn.list}>
         <slot @slotchange=${this.#n}></slot>
       </div>
@@ -3519,8 +3519,8 @@ var Cn = {
 }, Tn = {
 	on: "border-primary bg-primary/10",
 	off: "border-border hover:bg-muted/10"
-}, En = class extends F {
-	static styles = [...F.styles, o`
+}, En = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
         outline: none;
@@ -3565,12 +3565,12 @@ var Cn = {
 	}
 	render() {
 		let e = this.variant === "card", t = this.disabled || this.hasAttribute("group-disabled");
-		return this.variant === "segmented" ? O`<div
+		return this.variant === "segmented" ? A`<div
         part="option"
         class="rounded-ui px-3 py-2 text-center font-medium transition-colors motion-reduce:transition-none ${this.checked ? "bg-surface text-text shadow-sm" : "text-muted hover:text-text"} ${t ? "cursor-not-allowed opacity-60" : "cursor-pointer"}"
       >
         <slot>${this.label}</slot>
-      </div>` : O`<div
+      </div>` : A`<div
       part="option"
       class="flex items-start gap-3 rounded-ui transition-colors motion-reduce:transition-none ${e ? `border p-4 ${this.checked ? Tn.on : Tn.off}` : ""} ${t ? "cursor-not-allowed opacity-60" : "cursor-pointer"}"
     >
@@ -3582,7 +3582,7 @@ var Cn = {
       </span>
       <span class="flex flex-col gap-0.5">
         <span class="font-medium ${e && this.checked ? "text-primary" : ""}"><slot>${this.label}</slot></span>
-        ${this.description ? O`<span class="text-sm text-muted">${this.description}</span>` : j}
+        ${this.description ? A`<span class="text-sm text-muted">${this.description}</span>` : N}
       </span>
     </div>`;
 	}
@@ -3592,8 +3592,8 @@ customElements.get("ui-radio-group") || customElements.define("ui-radio-group", 
 var Dn = {
 	top: "justify-end",
 	bottom: "justify-center"
-}, On = 7, kn = 12, An = class extends F {
-	static styles = [...F.styles, o`
+}, On = 7, kn = 12, An = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: flex;
         flex-direction: column;
@@ -3656,40 +3656,40 @@ var Dn = {
 	render() {
 		let e = Array.isArray(this.labels) ? this.labels : [], t = (Array.isArray(this.series) ? this.series : []).map((t, n) => ({
 			label: t.label,
-			color: R(t, n),
+			color: z(t, n),
 			values: e.map((e, n) => Number(t.values?.[n]) || 0)
-		})), n = Dn[this.legend] ? B(t, Dn[this.legend]) : j, r = new Intl.NumberFormat(this.locale).format;
-		return O`
-      ${this.legend === "top" ? n : j}
+		})), n = Dn[this.legend] ? V(t, Dn[this.legend]) : N, r = new Intl.NumberFormat(this.locale).format;
+		return A`
+      ${this.legend === "top" ? n : N}
       <div data-plot class="relative min-h-0 flex-1">
         <svg part="chart" class="absolute inset-0 block size-full overflow-visible" aria-hidden="true">
           ${this.#t(e, t, r)}
         </svg>
       </div>
-      ${this.legend === "bottom" ? n : j}
+      ${this.legend === "bottom" ? n : N}
       <table class="sr-only">
         <caption>${this.label}</caption>
         <tr>
           <th scope="col"></th>
-          ${t.map((e) => O`<th scope="col">${e.label}</th>`)}
+          ${t.map((e) => A`<th scope="col">${e.label}</th>`)}
         </tr>
-        ${e.map((e, n) => O`<tr>
+        ${e.map((e, n) => A`<tr>
             <th scope="row">${e}</th>
-            ${t.map((e) => O`<td>${r(e.values[n])}</td>`)}
+            ${t.map((e) => A`<td>${r(e.values[n])}</td>`)}
           </tr>`)}
       </table>
     `;
 	}
 	#t(e, t, n) {
 		let { width: r, height: i } = this._size, a = e.length;
-		if (!r || !i || !a || !t.length) return j;
-		let o = this.stacked && t.length > 1, s = e.map((e, n) => t.reduce((e, t) => e + t.values[n], 0)), c = Math.max(...o ? s : t.flatMap((e) => e.values)), l = Number.isFinite(this.min) ? this.min : 0, u = at(l, Math.max(c, l)), d = u[u.length - 1], f = this.horizontal && this.type === "bar", p = f ? e : u.map(n), m = {
+		if (!r || !i || !a || !t.length) return N;
+		let o = this.stacked && t.length > 1, s = e.map((e, n) => t.reduce((e, t) => e + t.values[n], 0)), c = Math.max(...o ? s : t.flatMap((e) => e.values)), l = Number.isFinite(this.min) ? this.min : 0, u = it(l, Math.max(c, l)), d = u[u.length - 1], f = this.horizontal && this.type === "bar", p = f ? e : u.map(n), m = {
 			left: Math.max(...p.map((e) => String(e).length)) * On + 12,
 			right: this.type === "bar" ? 8 : 16,
 			top: kn,
 			bottom: 26
-		}, h = m.left, g = Math.max(h + 1, r - m.right), _ = m.top, v = Math.max(_ + 1, i - m.bottom), y = (e) => (Math.min(Math.max(e, l), d) - l) / (d - l), b = (e) => v - y(e) * (v - _), x = (e) => h + y(e) * (g - h), ee = u.map((e) => f ? k`<line x1=${x(e)} x2=${x(e)} y1=${_} y2=${v} stroke="var(--color-border)" stroke-dasharray="4 4"></line>
-            <text x=${x(e)} y=${v + kn + 8} text-anchor="middle">${n(e)}</text>` : k`<line x1=${h} x2=${g} y1=${b(e)} y2=${b(e)} stroke="var(--color-border)" stroke-dasharray="4 4"></line>
+		}, h = m.left, g = Math.max(h + 1, r - m.right), _ = m.top, v = Math.max(_ + 1, i - m.bottom), y = (e) => (Math.min(Math.max(e, l), d) - l) / (d - l), b = (e) => v - y(e) * (v - _), x = (e) => h + y(e) * (g - h), ee = u.map((e) => f ? j`<line x1=${x(e)} x2=${x(e)} y1=${_} y2=${v} stroke="var(--color-border)" stroke-dasharray="4 4"></line>
+            <text x=${x(e)} y=${v + kn + 8} text-anchor="middle">${n(e)}</text>` : j`<line x1=${h} x2=${g} y1=${b(e)} y2=${b(e)} stroke="var(--color-border)" stroke-dasharray="4 4"></line>
             <text x=${h - 10} y=${b(e)} dy="0.35em" text-anchor="end">${n(e)}</text>`), S, C;
 		if (this.type === "bar") {
 			let n = (f ? v - _ : g - h) / a, r = n * .6, i = o || t.length === 1 ? r : r / t.length, s = e.map((e, t) => (f ? _ : h) + n * t + (n - r) / 2);
@@ -3697,23 +3697,23 @@ var Dn = {
 				let c = o ? t.slice(0, n).reduce((e, t) => e + t.values[a], 0) : l, u = o ? c + r : r, d = s[a] + (o ? 0 : n * i);
 				if (f) {
 					let t = x(c);
-					return k`<rect x=${t} y=${d} width=${Math.max(0, x(u) - t)} height=${i} fill=${e.color}></rect>`;
+					return j`<rect x=${t} y=${d} width=${Math.max(0, x(u) - t)} height=${i} fill=${e.color}></rect>`;
 				}
 				let p = b(c), m = b(u);
-				return k`<rect x=${d} y=${m} width=${i} height=${Math.max(0, p - m)} fill=${e.color}></rect>`;
-			})), C = e.map((e, t) => f ? k`<text x=${h - 10} y=${s[t] + r / 2} dy="0.35em" text-anchor="end">${e}</text>` : k`<text x=${s[t] + r / 2} y=${v + kn + 8} text-anchor="middle">${e}</text>`);
+				return j`<rect x=${d} y=${m} width=${i} height=${Math.max(0, p - m)} fill=${e.color}></rect>`;
+			})), C = e.map((e, t) => f ? j`<text x=${h - 10} y=${s[t] + r / 2} dy="0.35em" text-anchor="end">${e}</text>` : j`<text x=${s[t] + r / 2} y=${v + kn + 8} text-anchor="middle">${e}</text>`);
 		} else {
 			let n = e.map((e, t) => a > 1 ? h + (g - h) * t / (a - 1) : (h + g) / 2), r = e.map(() => 0), i = t.map((e) => {
-				let t = e.values.map((e, t) => o ? r[t] + e : e), i = bt(n.map((e, n) => [e, b(t[n])])), s = o ? bt(n.map((e, t) => [e, b(r[t])]).reverse()).replace(/^M/, "L") : `L${n[a - 1]},${b(l)} L${n[0]},${b(l)}`;
+				let t = e.values.map((e, t) => o ? r[t] + e : e), i = vt(n.map((e, n) => [e, b(t[n])])), s = o ? vt(n.map((e, t) => [e, b(r[t])]).reverse()).replace(/^M/, "L") : `L${n[a - 1]},${b(l)} L${n[0]},${b(l)}`;
 				return r = t, {
 					color: e.color,
 					line: i,
 					area: `${i} ${s} Z`
 				};
 			});
-			S = [this.type === "area" ? i.map((e) => k`<path d=${e.area} fill=${e.color} fill-opacity="0.18"></path>`) : j, i.map((e) => k`<path d=${e.line} fill="none" stroke=${e.color} stroke-width="2" stroke-linejoin="round"></path>`)], C = e.map((e, t) => k`<text x=${n[t]} y=${v + kn + 8} text-anchor="middle">${e}</text>`);
+			S = [this.type === "area" ? i.map((e) => j`<path d=${e.area} fill=${e.color} fill-opacity="0.18"></path>`) : N, i.map((e) => j`<path d=${e.line} fill="none" stroke=${e.color} stroke-width="2" stroke-linejoin="round"></path>`)], C = e.map((e, t) => j`<text x=${n[t]} y=${v + kn + 8} text-anchor="middle">${e}</text>`);
 		}
-		return k`
+		return j`
       <g fill="var(--color-muted)" font-size=${kn}>${ee}${C}</g>
       ${S}
     `;
@@ -3721,8 +3721,8 @@ var Dn = {
 };
 customElements.get("ui-chart") || customElements.define("ui-chart", An);
 // src/components/funnel/funnel.js
-var jn = class extends F {
-	static styles = [...F.styles, o`
+var jn = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: flex;
         flex-direction: column;
@@ -3751,11 +3751,11 @@ var jn = class extends F {
 		let e = (Array.isArray(this.steps) ? this.steps : []).map((e, t) => ({
 			...e,
 			value: Math.max(0, Number(e.value) || 0),
-			color: R(e, t)
+			color: z(e, t)
 		})), t = Math.max(1, ...e.map((e) => e.value)), n = new Intl.NumberFormat(this.locale).format;
-		return O`
+		return A`
       <ol part="list" aria-label=${this.label} class="m-0 flex list-none flex-col items-center gap-3 p-0">
-        ${e.map((e) => O`<li
+        ${e.map((e) => A`<li
             part="bar"
             class="flex min-w-12 items-center justify-center px-2 py-1.5 text-sm font-semibold text-white tabular-nums"
             style="width: ${e.value / t * 100}%; background: ${e.color}"
@@ -3763,14 +3763,14 @@ var jn = class extends F {
             <span class="sr-only">${e.label}: </span>${n(e.value)}
           </li>`)}
       </ol>
-      ${this.legend ? B(e) : ""}
+      ${this.legend ? V(e) : ""}
     `;
 	}
 };
 customElements.get("ui-funnel") || customElements.define("ui-funnel", jn);
 // src/components/radial-bars/radial-bars.js
-var Mn = 75, Nn = 135, Pn = class extends F {
-	static styles = [...F.styles, o`
+var Mn = 75, Nn = 135, Pn = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: flex;
         flex-direction: column;
@@ -3799,23 +3799,23 @@ var Mn = 75, Nn = 135, Pn = class extends F {
 	render() {
 		let e = (Array.isArray(this.items) ? this.items : []).map((e, t) => ({
 			...e,
-			value: z(e.value),
-			color: R(e, t)
+			value: B(e.value),
+			color: z(e, t)
 		})), t = this.thickness, n = e.map((e, n) => {
 			let r = 50 - t / 2 - n * (t + 2);
-			return r <= t / 2 ? "" : k`
+			return r <= t / 2 ? "" : j`
         <circle cx="50" cy="50" r=${r} fill="none" stroke-width=${t} pathLength="100" transform="rotate(${Nn} 50 50)"
           stroke="var(--color-muted)" stroke-opacity="0.25" stroke-dasharray="${Mn} 100"></circle>
         <circle cx="50" cy="50" r=${r} fill="none" stroke-width=${t} pathLength="100" transform="rotate(${Nn} 50 50)"
           stroke=${e.color} stroke-dasharray="${Mn * e.value / 100} 100"></circle>
       `;
 		}), r = e.map((e) => `${e.label} ${Math.round(e.value)}%`).join(", ");
-		return O`
+		return A`
       <div part="chart" role="img" aria-label="${this.label}: ${r}" class="relative aspect-square w-48 max-w-full">
         <svg viewBox="0 0 100 100" class="block size-full" aria-hidden="true">${n}</svg>
         <div class="absolute inset-0 flex flex-col items-center justify-center text-center"><slot></slot></div>
       </div>
-      ${this.legend ? B(e) : ""}
+      ${this.legend ? V(e) : ""}
     `;
 	}
 };
@@ -3824,8 +3824,8 @@ customElements.get("ui-radial-bars") || customElements.define("ui-radial-bars", 
 var Fn = 45, In = (e, t) => {
 	let n = e * Math.PI / 180;
 	return [50 + t * Math.cos(n), 50 + t * Math.sin(n)];
-}, Ln = class extends F {
-	static styles = [...F.styles, o`
+}, Ln = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: flex;
         flex-direction: column;
@@ -3851,36 +3851,36 @@ var Fn = 45, In = (e, t) => {
 		let e = (Array.isArray(this.segments) ? this.segments : []).map((e, t) => ({
 			...e,
 			value: Math.max(0, Number(e.value) || 0),
-			color: R(e, t)
-		})), t = e.length, n = at(0, Math.max(1, ...e.map((e) => e.value)), 5), r = n[n.length - 1], i = 360 / Math.max(t, 1), a = (e) => -90 + e * i, o = (e) => e / r * Fn, s = k`
-      ${n.slice(1).map((e) => k`<circle cx="50" cy="50" r=${o(e)} fill="none" stroke="var(--color-border)" stroke-width="0.4"></circle>`)}
-      ${e.map((e, t) => k`<line x1="50" y1="50" x2=${In(a(t), Fn)[0]} y2=${In(a(t), Fn)[1]} stroke="var(--color-border)" stroke-width="0.4"></line>`)}
+			color: z(e, t)
+		})), t = e.length, n = it(0, Math.max(1, ...e.map((e) => e.value)), 5), r = n[n.length - 1], i = 360 / Math.max(t, 1), a = (e) => -90 + e * i, o = (e) => e / r * Fn, s = j`
+      ${n.slice(1).map((e) => j`<circle cx="50" cy="50" r=${o(e)} fill="none" stroke="var(--color-border)" stroke-width="0.4"></circle>`)}
+      ${e.map((e, t) => j`<line x1="50" y1="50" x2=${In(a(t), Fn)[0]} y2=${In(a(t), Fn)[1]} stroke="var(--color-border)" stroke-width="0.4"></line>`)}
     `, c = e.map((e, n) => {
 			let r = o(e.value), s = +(i > 180);
-			return k`<path d=${t === 1 ? `M50,${50 - r} A${r},${r} 0 1 1 49.99,${50 - r} Z` : `M50,50 L${In(a(n), r)} A${r},${r} 0 ${s} 1 ${In(a(n + 1), r)} Z`} fill=${e.color} fill-opacity="0.75" stroke="var(--color-surface)" stroke-width="0.6"></path>`;
-		}), l = n.slice(1).map((e) => k`<text x="50" y=${50 - o(e)} dy="1.8" text-anchor="middle">${e}</text>`), u = e.map((e) => `${e.label} ${e.value}`).join(", ");
-		return O`
+			return j`<path d=${t === 1 ? `M50,${50 - r} A${r},${r} 0 1 1 49.99,${50 - r} Z` : `M50,50 L${In(a(n), r)} A${r},${r} 0 ${s} 1 ${In(a(n + 1), r)} Z`} fill=${e.color} fill-opacity="0.75" stroke="var(--color-surface)" stroke-width="0.6"></path>`;
+		}), l = n.slice(1).map((e) => j`<text x="50" y=${50 - o(e)} dy="1.8" text-anchor="middle">${e}</text>`), u = e.map((e) => `${e.label} ${e.value}`).join(", ");
+		return A`
       <div part="chart" role="img" aria-label="${this.label}: ${u}" class="aspect-square w-48 max-w-full">
         <svg viewBox="0 0 100 100" class="block size-full overflow-visible" aria-hidden="true">
           ${s}${c}
           <g fill="var(--color-muted)" font-size="5">${l}</g>
         </svg>
       </div>
-      ${this.legend ? B(e) : ""}
+      ${this.legend ? V(e) : ""}
     `;
 	}
 };
 customElements.get("ui-polar-chart") || customElements.define("ui-polar-chart", Ln);
 // src/components/combobox/combobox.js
-var Rn = O`<svg class="size-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+var Rn = A`<svg class="size-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <path d="m6 9 6 6 6-6"></path>
-</svg>`, zn = class extends F {
+</svg>`, zn = class extends I {
 	static formAssociated = !0;
 	static shadowRootOptions = {
-		...F.shadowRootOptions,
+		...I.shadowRootOptions,
 		delegatesFocus: !0
 	};
-	static styles = [...F.styles, o`
+	static styles = [...I.styles, o`
       :host {
         display: block;
         position: relative;
@@ -3986,7 +3986,7 @@ var Rn = O`<svg class="size-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="non
 	updated(e) {
 		this.#e.setFormValue(this.value ?? "");
 		let t = this.renderRoot.querySelector("#control");
-		this.required && !this.value ? this.#e.setValidity({ valueMissing: !0 }, "Please select an item in the list.", t ?? void 0) : this.#e.setValidity({}), e.has("open") && (this.#n(), this.open && (this.#n = Le(this.renderRoot.querySelector("[part=popup]"), this.renderRoot.querySelector("#control")), this.renderRoot.querySelector("[part=search]")?.focus())), e.has("_active") && this.renderRoot.querySelector(`#option-${this._active}`)?.scrollIntoView({ block: "nearest" });
+		this.required && !this.value ? this.#e.setValidity({ valueMissing: !0 }, "Please select an item in the list.", t ?? void 0) : this.#e.setValidity({}), e.has("open") && (this.#n(), this.open && (this.#n = Ie(this.renderRoot.querySelector("[part=popup]"), this.renderRoot.querySelector("#control")), this.renderRoot.querySelector("[part=search]")?.focus())), e.has("_active") && this.renderRoot.querySelector(`#option-${this._active}`)?.scrollIntoView({ block: "nearest" });
 	}
 	#o() {
 		if (this.disabled) return;
@@ -4023,29 +4023,29 @@ var Rn = O`<svg class="size-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="non
 		e.key !== "Tab" && e.preventDefault();
 	};
 	#f(e) {
-		return O`${e.avatar === null ? j : O`<ui-avatar size="sm" name=${e.label} src=${e.avatar || j} aria-hidden="true"></ui-avatar>`}<span
+		return A`${e.avatar === null ? N : A`<ui-avatar size="sm" name=${e.label} src=${e.avatar || N} aria-hidden="true"></ui-avatar>`}<span
         class="truncate"
         >${e.label}</span
       >`;
 	}
 	render() {
-		let e = G[this.status] ? this.status : "none", t = [this.description && "description", this.message && "message"].filter(Boolean).join(" ") || j, n = this._options.find((e) => e.value === this.value && this.value !== ""), r = this.#a, i = O`<div><button
+		let e = q[this.status] ? this.status : "none", t = [this.description && "description", this.message && "message"].filter(Boolean).join(" ") || N, n = this._options.find((e) => e.value === this.value && this.value !== ""), r = this.#a, i = A`<div><button
         id="control"
         part="field"
         type="button"
-        class="${Nt} ${G[e]} w-full cursor-pointer text-left disabled:cursor-not-allowed disabled:opacity-60"
+        class="${jt} ${q[e]} w-full cursor-pointer text-left disabled:cursor-not-allowed disabled:opacity-60"
         ?disabled=${this.disabled}
         aria-haspopup="listbox"
         aria-expanded=${String(this.open)}
-        aria-invalid=${e === "error" ? "true" : j}
+        aria-invalid=${e === "error" ? "true" : N}
         aria-describedby=${t}
         @click=${() => this.open ? this.#s() : this.#o()}
         @keydown=${this.#u}
       >
-        <span class="${Ft} flex items-center gap-3">${n ? this.#f(n) : O`<span class="text-muted">${this.placeholder}</span>`}</span>
+        <span class="${Nt} flex items-center gap-3">${n ? this.#f(n) : A`<span class="text-muted">${this.placeholder}</span>`}</span>
         ${Rn}
       </button>
-      <div part="popup" popover="manual" class=${Re}>
+      <div part="popup" popover="manual" class=${Le}>
         <input
           part="search"
           type="text"
@@ -4057,7 +4057,7 @@ var Rn = O`<svg class="size-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="non
           aria-controls="listbox"
           aria-expanded="true"
           aria-autocomplete="list"
-          aria-activedescendant=${r.length ? `option-${this._active}` : j}
+          aria-activedescendant=${r.length ? `option-${this._active}` : N}
           .value=${this._query}
           @input=${(e) => {
 			this._query = e.target.value, this._active = 0;
@@ -4065,7 +4065,7 @@ var Rn = O`<svg class="size-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="non
           @keydown=${this.#d}
         />
         <ul id="listbox" role="listbox" aria-label=${this.label || this.placeholder} class="m-0 mt-2 max-h-72 list-none overflow-y-auto p-0">
-          ${r.map((e, t) => O`<li
+          ${r.map((e, t) => A`<li
               id="option-${t}"
               part="option"
               role="option"
@@ -4076,12 +4076,12 @@ var Rn = O`<svg class="size-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="non
             >
               ${this.#f(e)}
             </li>`)}
-          ${r.length ? j : O`<li class="px-2 py-2 text-muted" role="presentation">${this.emptyText}</li>`}
+          ${r.length ? N : A`<li class="px-2 py-2 text-muted" role="presentation">${this.emptyText}</li>`}
         </ul>
       </div>
       </div>
       <div hidden><slot></slot></div>`;
-		return K({
+		return Ft({
 			label: this.label,
 			description: this.description,
 			message: this.message,
@@ -4101,15 +4101,15 @@ var X = 864e5, Z = (e) => {
 }, Hn = () => {
 	let e = /* @__PURE__ */ new Date();
 	return Date.UTC(e.getFullYear(), e.getMonth(), e.getDate());
-}, Un = "inline-flex size-9 cursor-pointer items-center justify-center rounded-ui text-text hover:bg-muted/10 focus-visible:outline-2 focus-visible:outline-primary", Wn = O`<svg class="size-5 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+}, Un = "inline-flex size-9 cursor-pointer items-center justify-center rounded-ui text-text hover:bg-muted/10 focus-visible:outline-2 focus-visible:outline-primary", Wn = A`<svg class="size-5 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path>
-</svg>`, Gn = class extends F {
+</svg>`, Gn = class extends I {
 	static formAssociated = !0;
 	static shadowRootOptions = {
-		...F.shadowRootOptions,
+		...I.shadowRootOptions,
 		delegatesFocus: !0
 	};
-	static styles = [...F.styles, o`
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -4209,7 +4209,7 @@ var X = 864e5, Z = (e) => {
 	updated(e) {
 		if (e.has("open") && (this.#r(), this.open)) {
 			let e = this.renderRoot.querySelector("[part=popup]");
-			this.#r = Le(e, this.renderRoot.querySelector("#control"), { matchWidth: !1 });
+			this.#r = Ie(e, this.renderRoot.querySelector("#control"), { matchWidth: !1 });
 		}
 		this.#e.setFormValue(this.value || "");
 		let t = this.renderRoot.querySelector("#control");
@@ -4256,7 +4256,7 @@ var X = 864e5, Z = (e) => {
 			timeZone: "UTC",
 			...e
 		}), d = u({ weekday: "short" }), f = u({ weekday: "long" }), p = u({ dateStyle: "full" });
-		return O`
+		return A`
       <div class="flex items-center justify-between gap-2 pb-2">
         <button type="button" class=${Un} aria-label="Previous month" @click=${() => this.#l(Vn(this._focus, -1), !1)}>
           <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
@@ -4274,15 +4274,15 @@ var X = 864e5, Z = (e) => {
           <tr>
             ${Array.from({ length: 7 }, (e, t) => {
 			let n = a + t * X;
-			return O`<th scope="col" class="pb-1 font-semibold text-muted"><abbr title=${f.format(n)} class="no-underline">${d.format(n)}</abbr></th>`;
+			return A`<th scope="col" class="pb-1 font-semibold text-muted"><abbr title=${f.format(n)} class="no-underline">${d.format(n)}</abbr></th>`;
 		})}
           </tr>
         </thead>
         <tbody>
-          ${Array.from({ length: s }, (e, t) => O`<tr>
+          ${Array.from({ length: s }, (e, t) => A`<tr>
               ${Array.from({ length: 7 }, (e, r) => {
 			let i = a + (t * 7 + r) * X, o = new Date(i).getUTCMonth() !== n, s = i === c;
-			return O`<td class="p-0.5">
+			return A`<td class="p-0.5">
                   <button
                     part="day"
                     type="button"
@@ -4291,7 +4291,7 @@ var X = 864e5, Z = (e) => {
                     class="inline-flex size-9 cursor-pointer items-center justify-center rounded-ui tabular-nums transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40 ${s ? "bg-primary font-semibold text-surface" : "hover:bg-muted/10"} ${o && !s ? "text-muted" : ""} ${i === l && !s ? "bg-primary/10 font-semibold text-primary" : ""}"
                     aria-label=${p.format(i)}
                     aria-pressed=${String(s)}
-                    aria-current=${i === l ? "date" : j}
+                    aria-current=${i === l ? "date" : N}
                     ?disabled=${!this.#a(i)}
                     @click=${() => this.#c(i)}
                   >
@@ -4305,29 +4305,29 @@ var X = 864e5, Z = (e) => {
     `;
 	}
 	render() {
-		let e = G[this.status] ? this.status : "none", t = [this.description && "description", this.message && "message"].filter(Boolean).join(" ") || j, n = Z(this.value), r = n === null ? this.placeholder : new Intl.DateTimeFormat(this.locale, {
+		let e = q[this.status] ? this.status : "none", t = [this.description && "description", this.message && "message"].filter(Boolean).join(" ") || N, n = Z(this.value), r = n === null ? this.placeholder : new Intl.DateTimeFormat(this.locale, {
 			timeZone: "UTC",
 			dateStyle: "medium"
-		}).format(n), i = this.iconPosition === "start", a = O`<div>
+		}).format(n), i = this.iconPosition === "start", a = A`<div>
       <button
         id="control"
         part="field"
         type="button"
-        class="${Nt} ${G[e]} w-full cursor-pointer text-left disabled:cursor-not-allowed disabled:opacity-60"
+        class="${jt} ${q[e]} w-full cursor-pointer text-left disabled:cursor-not-allowed disabled:opacity-60"
         ?disabled=${this.disabled}
         aria-haspopup="dialog"
         aria-expanded=${String(this.open)}
-        aria-invalid=${e === "error" ? "true" : j}
+        aria-invalid=${e === "error" ? "true" : N}
         aria-describedby=${t}
         @click=${() => this.open ? this.#s() : this.#o()}
       >
-        ${i ? Wn : j}<span class=${Ft}><span class=${n === null ? "text-muted" : ""}>${r}</span></span>${i ? j : Wn}
+        ${i ? Wn : N}<span class=${Nt}><span class=${n === null ? "text-muted" : ""}>${r}</span></span>${i ? N : Wn}
       </button>
-      <div part="popup" role="dialog" aria-modal="false" aria-label="Choose date" popover="manual" class="${Re} w-max" @keydown=${this.#f}>
-        ${this.open ? this.#p() : j}
+      <div part="popup" role="dialog" aria-modal="false" aria-label="Choose date" popover="manual" class="${Le} w-max" @keydown=${this.#f}>
+        ${this.open ? this.#p() : N}
       </div>
     </div>`;
-		return K({
+		return Ft({
 			label: this.label,
 			description: this.description,
 			message: this.message,
@@ -4443,13 +4443,13 @@ var Kn = [
 	code: e,
 	dial: t,
 	name: n
-})), qn = (e) => String.fromCodePoint(...[...e.toUpperCase()].map((e) => 127397 + e.charCodeAt(0))), Jn = class extends F {
+})), qn = (e) => String.fromCodePoint(...[...e.toUpperCase()].map((e) => 127397 + e.charCodeAt(0))), Jn = class extends I {
 	static formAssociated = !0;
 	static shadowRootOptions = {
-		...F.shadowRootOptions,
+		...I.shadowRootOptions,
 		delegatesFocus: !0
 	};
-	static styles = [...F.styles, o`
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -4537,7 +4537,7 @@ var Kn = [
 		}));
 	}
 	render() {
-		let e = G[this.status] ? this.status : "none", t = [this.description && "description", this.message && "message"].filter(Boolean).join(" ") || void 0, n = this.#n, r = O`<div part="field" class="${Nt} ${G[e]} gap-0 px-0">
+		let e = q[this.status] ? this.status : "none", t = [this.description && "description", this.message && "message"].filter(Boolean).join(" ") || void 0, n = this.#n, r = A`<div part="field" class="${jt} ${q[e]} gap-0 px-0">
       <span class="relative flex items-center gap-2 self-stretch border-r border-border pr-3 pl-3">
         <span aria-hidden="true" class="text-lg leading-none">${n ? qn(n.code) : ""}</span>
         <span aria-hidden="true" class="tabular-nums">+${n?.dial}</span>
@@ -4551,7 +4551,7 @@ var Kn = [
 			e.stopPropagation(), this.country = e.target.value, this.#i();
 		}}
         >
-          ${this.countries.map((e) => O`<option value=${e.code} ?selected=${e.code === this.country}>${e.name} (+${e.dial})</option>`)}
+          ${this.countries.map((e) => A`<option value=${e.code} ?selected=${e.code === this.country}>${e.name} (+${e.dial})</option>`)}
         </select>
       </span>
       <input
@@ -4560,13 +4560,13 @@ var Kn = [
         type="tel"
         autocomplete="tel-national"
         inputmode="tel"
-        class="${Ft} px-3"
-        placeholder=${this.placeholder || j}
-        .value=${U(this._national)}
+        class="${Nt} px-3"
+        placeholder=${this.placeholder || N}
+        .value=${G(this._national)}
         ?required=${this.required}
         ?disabled=${this.disabled}
-        aria-invalid=${e === "error" ? "true" : j}
-        aria-describedby=${W(t)}
+        aria-invalid=${e === "error" ? "true" : N}
+        aria-describedby=${K(t)}
         @input=${(e) => {
 			this._national = e.target.value, this.value = this.#r();
 		}}
@@ -4575,7 +4575,7 @@ var Kn = [
 		}}
       />
     </div>`;
-		return K({
+		return Ft({
 			label: this.label,
 			description: this.description,
 			message: this.message,
@@ -4611,8 +4611,8 @@ var Yn = {
 	], n = Number(e) || 0, r = 0;
 	for (; n >= 1024 && r < t.length - 1;) n /= 1024, r++;
 	return `${r ? n.toFixed(1) : n} ${t[r]}`;
-}, Zn = class extends F {
-	static styles = [...F.styles, o`
+}, Zn = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -4647,8 +4647,8 @@ var Yn = {
 		super(), this.name = "", this.size = 0, this.status = "none", this.progress = 0, this.message = "", this.removable = !1;
 	}
 	render() {
-		let e = (this.name.split(".").pop() ?? "").toLowerCase(), t = this.status === "uploading", n = z(this.progress);
-		return O`<div part="item" class="flex items-center gap-4 rounded-ui border border-border px-4 py-3">
+		let e = (this.name.split(".").pop() ?? "").toLowerCase(), t = this.status === "uploading", n = B(this.progress);
+		return A`<div part="item" class="flex items-center gap-4 rounded-ui border border-border px-4 py-3">
       <span class="relative inline-flex h-9 w-7 shrink-0 rounded-sm border border-muted/50" aria-hidden="true">
         <span class="absolute -bottom-0.5 -left-2 rounded-sm px-1 text-[0.625rem] leading-4 font-bold text-white uppercase ${Yn[e] ?? "bg-muted"}"
           >${e.slice(0, 4) || "file"}</span
@@ -4657,9 +4657,9 @@ var Yn = {
       <div class="flex min-w-0 flex-1 flex-col gap-1.5">
         <div class="flex items-baseline gap-4">
           <span class="min-w-0 flex-1 truncate font-semibold">${this.name}</span>
-          ${this.status === "error" ? O`<span class="shrink-0 text-sm text-danger" role="alert">${this.message || "Upload failed"}</span>` : O`<span class="shrink-0 text-sm text-muted">${Xn(this.size)}</span>`}
+          ${this.status === "error" ? A`<span class="shrink-0 text-sm text-danger" role="alert">${this.message || "Upload failed"}</span>` : A`<span class="shrink-0 text-sm text-muted">${Xn(this.size)}</span>`}
         </div>
-        ${t ? O`<div
+        ${t ? A`<div
               class="h-1 overflow-hidden rounded-full bg-muted/25"
               role="progressbar"
               aria-label="Uploading ${this.name}"
@@ -4668,10 +4668,10 @@ var Yn = {
               aria-valuenow=${n}
             >
               <div class="h-full bg-primary transition-[width] motion-reduce:transition-none" style="width: ${n}%"></div>
-            </div>` : j}
+            </div>` : N}
       </div>
-      ${this.status === "success" ? O`<span class="sr-only">Uploaded</span>` : j}
-      ${this.removable ? O`<button
+      ${this.status === "success" ? A`<span class="sr-only">Uploaded</span>` : N}
+      ${this.removable ? A`<button
             part="remove"
             type="button"
             aria-label="Remove ${this.name}"
@@ -4684,16 +4684,16 @@ var Yn = {
             <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <path d="M18 6 6 18M6 6l12 12"></path>
             </svg>
-          </button>` : j}
+          </button>` : N}
     </div>`;
 	}
-}, Qn = (e, t) => !t || t.split(",").map((e) => e.trim().toLowerCase()).some((t) => t.startsWith(".") ? e.name.toLowerCase().endsWith(t) : t.endsWith("/*") ? e.type.startsWith(t.slice(0, -1)) : e.type === t), $n = class extends F {
+}, Qn = (e, t) => !t || t.split(",").map((e) => e.trim().toLowerCase()).some((t) => t.startsWith(".") ? e.name.toLowerCase().endsWith(t) : t.endsWith("/*") ? e.type.startsWith(t.slice(0, -1)) : e.type === t), $n = class extends I {
 	static formAssociated = !0;
 	static shadowRootOptions = {
-		...F.shadowRootOptions,
+		...I.shadowRootOptions,
 		delegatesFocus: !0
 	};
-	static styles = [...F.styles, o`
+	static styles = [...I.styles, o`
       :host {
         display: flex;
         flex-direction: column;
@@ -4780,7 +4780,7 @@ var Yn = {
 		e.preventDefault(), this.disabled || (this._over = !0);
 	};
 	render() {
-		return O`
+		return A`
       <div
         part="zone"
         class="relative flex flex-col items-center justify-center gap-2 rounded-ui border border-dashed px-6 py-10 text-center transition-colors motion-reduce:transition-none focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary ${this._over ? "border-primary bg-primary/5" : "border-border hover:bg-muted/5"} ${this.disabled ? "opacity-60" : ""}"
@@ -4797,23 +4797,23 @@ var Yn = {
           </slot>
         </span>
         <span id="heading" class="font-semibold">${this.heading}</span>
-        ${this.hint ? O`<span id="hint" class="text-sm text-muted">${this.hint}</span>` : j}
+        ${this.hint ? A`<span id="hint" class="text-sm text-muted">${this.hint}</span>` : N}
         <div inert class="mt-2 empty:hidden"><slot name="action"></slot></div>
         <input
           type="file"
           class="absolute inset-0 cursor-pointer opacity-0 disabled:cursor-not-allowed"
-          accept=${W(this.accept || void 0)}
+          accept=${K(this.accept || void 0)}
           ?multiple=${this.multiple}
           ?disabled=${this.disabled}
           aria-labelledby="heading"
-          aria-describedby=${this.hint ? "hint" : j}
+          aria-describedby=${this.hint ? "hint" : N}
           @change=${(e) => {
 			e.stopPropagation(), this.#t(e.target.files), e.target.value = "";
 		}}
           @cancel=${(e) => e.stopPropagation()}
         />
       </div>
-      <div part="list" class="flex flex-col gap-2 empty:hidden" aria-live="polite">${this._entries.map((e, t) => O`<ui-file-item
+      <div part="list" class="flex flex-col gap-2 empty:hidden" aria-live="polite">${this._entries.map((e, t) => A`<ui-file-item
             .name=${e.file.name}
             .size=${e.file.size}
             status=${e.error ? "error" : "none"}
@@ -4843,8 +4843,8 @@ var er = {
 }, nr = {
 	sm: "px-1.5 py-0.5 text-xs",
 	md: "px-2.5 py-0.5 text-sm"
-}, rr = class extends F {
-	static styles = [...F.styles, o`
+}, rr = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: inline-flex;
         vertical-align: middle;
@@ -4873,7 +4873,7 @@ var er = {
 	}
 	render() {
 		let e = this.solid ? tr : er;
-		return O`<span
+		return A`<span
       part="badge"
       class="inline-flex items-center gap-1 font-semibold whitespace-nowrap ${this.pill ? "rounded-full" : "rounded-ui"} ${e[this.tone] ?? e.neutral} ${nr[this.size] ?? nr.sm}"
       ><slot></slot
@@ -4885,8 +4885,8 @@ customElements.get("ui-badge") || customElements.define("ui-badge", rr);
 var ir = {
 	sm: "size-8 text-xs",
 	md: "size-10 text-sm"
-}, ar = class extends F {
-	static styles = [...F.styles, o`
+}, ar = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: inline-flex;
         align-items: center;
@@ -4926,17 +4926,17 @@ var ir = {
 		}), this._hidden = Math.max(0, e.length - this.max);
 	};
 	render() {
-		return O`<slot @slotchange=${this.#e}></slot>${this._hidden ? O`<span
+		return A`<slot @slotchange=${this.#e}></slot>${this._hidden ? A`<span
             part="count"
             class="-ml-2 inline-flex items-center justify-center rounded-full bg-muted/25 font-semibold text-text ring-2 ring-surface ${ir[this.size] ?? ir.sm}"
             >+${this._hidden}<span class="sr-only"> more</span></span
-          >` : j}`;
+          >` : N}`;
 	}
 };
 customElements.get("ui-avatar-group") || customElements.define("ui-avatar-group", ar);
 // src/components/data-grid/data-grid.js
-var or = class extends F {
-	static styles = [...F.styles, o`
+var or = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--ui-data-grid-min, 12rem)), 1fr));
@@ -4944,10 +4944,10 @@ var or = class extends F {
       }
     `];
 	render() {
-		return O`<slot></slot>`;
+		return A`<slot></slot>`;
 	}
-}, sr = class extends F {
-	static styles = [...F.styles, o`
+}, sr = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: flex;
         flex-direction: column;
@@ -4963,7 +4963,7 @@ var or = class extends F {
 		super(), this.label = "";
 	}
 	render() {
-		return O`<span part="label" class="text-xs font-semibold tracking-wide text-muted uppercase">${this.label}</span>
+		return A`<span part="label" class="text-xs font-semibold tracking-wide text-muted uppercase">${this.label}</span>
       <div part="value" class="flex min-w-0 items-center gap-2"><slot></slot></div>`;
 	}
 };
@@ -4975,8 +4975,8 @@ function dr(e, t, n = 1) {
 	for (let i = 1; i <= t; i++) i === 1 || i === t || Math.abs(i - e) <= n ? r.push(i) : r[r.length - 1] !== "gap" && r.push("gap");
 	return r;
 }
-var fr = class extends F {
-	static styles = [...F.styles, o`
+var fr = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: inline-flex;
       }
@@ -5011,21 +5011,21 @@ var fr = class extends F {
 		})));
 	}
 	render() {
-		let e = Math.max(1, this.pages || 1), t = Math.min(Math.max(1, this.page || 1), e), n = (e) => O`<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d=${e}></path></svg>`;
-		return O`<nav part="nav" aria-label=${this.label}>
+		let e = Math.max(1, this.pages || 1), t = Math.min(Math.max(1, this.page || 1), e), n = (e) => A`<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d=${e}></path></svg>`;
+		return A`<nav part="nav" aria-label=${this.label}>
       <ul class="m-0 flex list-none flex-wrap items-center gap-1 p-0">
         <li>
           <button type="button" class="${cr} ${ur}" aria-label="Previous page" ?disabled=${t <= 1} @click=${() => this.#e(t - 1)}>
             ${n("m15 18-6-6 6-6")}
           </button>
         </li>
-        ${dr(t, e, this.siblings).map((e) => e === "gap" ? O`<li class="px-1 text-muted" aria-hidden="true">…</li>` : O`<li>
+        ${dr(t, e, this.siblings).map((e) => e === "gap" ? A`<li class="px-1 text-muted" aria-hidden="true">…</li>` : A`<li>
                 <button
                   part="page"
                   type="button"
                   class="${cr} ${e === t ? lr : ur}"
                   aria-label="Page ${e}"
-                  aria-current=${e === t ? "page" : j}
+                  aria-current=${e === t ? "page" : N}
                   @click=${() => this.#e(e)}
                 >
                   ${e}
@@ -5050,8 +5050,8 @@ var pr = {
 	start: "justify-start",
 	end: "justify-end",
 	center: "justify-center"
-}, hr = "size-4 cursor-pointer accent-primary", gr = class extends F {
-	static styles = [...F.styles, o`
+}, hr = "size-4 cursor-pointer accent-primary", gr = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
         container-type: inline-size;
@@ -5226,32 +5226,32 @@ var pr = {
 		};
 	};
 	#s(e, t, n, r) {
-		let i = t[e.key], a = e.sub ? t[e.sub] : void 0, o = (e) => a === void 0 ? e : O`<div class="flex min-w-0 flex-col"><span class="truncate">${e}</span><span class="truncate text-sm text-muted">${a}</span></div>`;
+		let i = t[e.key], a = e.sub ? t[e.sub] : void 0, o = (e) => a === void 0 ? e : A`<div class="flex min-w-0 flex-col"><span class="truncate">${e}</span><span class="truncate text-sm text-muted">${a}</span></div>`;
 		switch (e.type) {
-			case "person": return O`<div class="flex min-w-0 items-center gap-3">
-          <ui-avatar size=${a === void 0 ? "sm" : "md"} name=${i ?? ""} src=${e.avatar && t[e.avatar] ? t[e.avatar] : j} aria-hidden="true"></ui-avatar>
-          ${a === void 0 ? O`<span class="truncate">${i}</span>` : O`<div class="flex min-w-0 flex-col"><span class="truncate font-semibold">${i}</span><span class="truncate text-sm text-muted">${a}</span></div>`}
+			case "person": return A`<div class="flex min-w-0 items-center gap-3">
+          <ui-avatar size=${a === void 0 ? "sm" : "md"} name=${i ?? ""} src=${e.avatar && t[e.avatar] ? t[e.avatar] : N} aria-hidden="true"></ui-avatar>
+          ${a === void 0 ? A`<span class="truncate">${i}</span>` : A`<div class="flex min-w-0 flex-col"><span class="truncate font-semibold">${i}</span><span class="truncate text-sm text-muted">${a}</span></div>`}
         </div>`;
-			case "badge": return i === void 0 || i === "" ? j : O`<ui-badge tone=${e.tones?.[i] ?? "neutral"} ?solid=${e.solid} ?pill=${e.pill}>${i}</ui-badge>`;
-			case "tags": return O`<div class="flex flex-wrap gap-1.5">${(Array.isArray(i) ? i : []).map((e) => O`<ui-badge>${e}</ui-badge>`)}</div>`;
+			case "badge": return i === void 0 || i === "" ? N : A`<ui-badge tone=${e.tones?.[i] ?? "neutral"} ?solid=${e.solid} ?pill=${e.pill}>${i}</ui-badge>`;
+			case "tags": return A`<div class="flex flex-wrap gap-1.5">${(Array.isArray(i) ? i : []).map((e) => A`<ui-badge>${e}</ui-badge>`)}</div>`;
 			case "number": return typeof i == "number" ? new Intl.NumberFormat(this.locale, e.format).format(i) : i ?? "";
 			case "date": {
 				let e = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(i ?? ""));
-				return e ? O`<time datetime=${e[0]}>${new Intl.DateTimeFormat(this.locale, {
+				return e ? A`<time datetime=${e[0]}>${new Intl.DateTimeFormat(this.locale, {
 					dateStyle: "long",
 					timeZone: "UTC"
 				}).format(Date.UTC(+e[1], e[2] - 1, +e[3]))}</time>` : i ?? "";
 			}
 			case "progress": {
-				let e = z(i);
-				return O`<div class="flex items-center gap-3">
+				let e = B(i);
+				return A`<div class="flex items-center gap-3">
           <span class="w-10 text-right tabular-nums">${Math.round(e)}%</span>
           <span class="h-1.5 w-24 overflow-hidden rounded-full bg-muted/20" aria-hidden="true"><span class="block h-full rounded-full bg-primary" style="width: ${e}%"></span></span>
         </div>`;
 			}
 			case "split": {
-				let e = z(i);
-				return O`<div class="flex min-w-40 flex-col gap-1" role="img" aria-label="${Math.round(e)}% positive, ${Math.round(100 - e)}% negative">
+				let e = B(i);
+				return A`<div class="flex min-w-40 flex-col gap-1" role="img" aria-label="${Math.round(e)}% positive, ${Math.round(100 - e)}% negative">
           <div class="flex justify-between text-xs font-bold tabular-nums">
             <span class="text-success">${Math.round(e)}%</span><span class="text-danger">${Math.round(100 - e)}%</span>
           </div>
@@ -5262,23 +5262,23 @@ var pr = {
 			}
 			case "bar": {
 				let n = Number(t[e.value ?? ""] ?? 0);
-				return O`<div class="relative px-2 py-1">
+				return A`<div class="relative px-2 py-1">
           <span class="absolute inset-y-0 left-0 rounded-sm bg-primary/15" style="width: ${r.maxBar ? n / r.maxBar * 100 : 0}%" aria-hidden="true"></span>
           <span class="relative">${i}</span>
         </div>`;
 			}
 			case "link": {
 				let n = e.href ? t[e.href] : void 0;
-				return o(n ? O`<a href=${n} class="text-primary underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-primary">${i}</a>` : i ?? "");
+				return o(n ? A`<a href=${n} class="text-primary underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-primary">${i}</a>` : i ?? "");
 			}
 			case "sparkline": {
 				let n = t[e.spark ?? ""] ?? e.spark ?? "line", r = t[e.tone ?? ""] ?? e.tone ?? "primary";
-				return O`<ui-sparkline class="inline-block" style="height: 1.75rem; width: 6rem" .values=${Array.isArray(i) ? i : []} type=${n} tone=${r} label="${e.label ?? e.key} trend"></ui-sparkline>`;
+				return A`<ui-sparkline class="inline-block" style="height: 1.75rem; width: 6rem" .values=${Array.isArray(i) ? i : []} type=${n} tone=${r} label="${e.label ?? e.key} trend"></ui-sparkline>`;
 			}
-			case "select": return O`<select
+			case "select": return A`<select
           class="w-full cursor-pointer rounded-ui border border-transparent bg-transparent py-1.5 pr-2 text-text hover:border-border focus-visible:outline-2 focus-visible:outline-primary"
           aria-label="${e.label ?? e.key}, ${t[this.columns[0]?.key] ?? n}"
-          .value=${U(String(i ?? ""))}
+          .value=${G(String(i ?? ""))}
           @change=${(r) => {
 				t[e.key] = r.target.value, this.dispatchEvent(new CustomEvent("cell-change", {
 					detail: {
@@ -5291,35 +5291,35 @@ var pr = {
 				}));
 			}}
         >
-          ${(e.options ?? []).map((e) => O`<option ?selected=${e === i}>${e}</option>`)}
+          ${(e.options ?? []).map((e) => A`<option ?selected=${e === i}>${e}</option>`)}
         </select>`;
-			case "slot": return O`<slot name="${n}.${e.key}"></slot>`;
+			case "slot": return A`<slot name="${n}.${e.key}"></slot>`;
 			default: return o(i ?? "");
 		}
 	}
 	render() {
 		let e = Array.isArray(this.columns) ? this.columns : [], t = this.#n, n = this.pageSize > 0 ? this.pageSize : t.length || 1, r = Math.max(1, Math.ceil(t.length / n)), i = Math.min(Math.max(1, this.page || 1), r), a = this.pageSize > 0 ? t.slice((i - 1) * n, i * n) : t, o = Math.max(0, ...e.filter((e) => e.type === "bar").flatMap((e) => t.map(({ row: t }) => Number(t[e.value ?? ""] ?? 0)))), s = new Set(this.selected), c = a.map((e) => e.id), l = c.length > 0 && c.every((e) => s.has(e)), u = c.some((e) => s.has(e)), d = (e) => e.align ?? (["number", "progress"].includes(e.type ?? "") ? "end" : "start"), f = this.plain ? "px-3 py-3 text-sm font-semibold" : "px-3 py-2.5 text-xs font-semibold tracking-wide text-muted uppercase";
-		return O`
+		return A`
       <div part="toolbar" class="flex flex-wrap items-center justify-between gap-4 px-6 py-5 ${this._has.heading || this._has.description || this._has.actions || this.searchable ? "" : "hidden"}">
         <div class="flex min-w-0 flex-col">
           <span id="heading" class="font-semibold"><slot name="heading" @slotchange=${this.#o}></slot></span>
           <span class="text-sm text-muted"><slot name="description" @slotchange=${this.#o}></slot></span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          ${this.searchable ? O`<label class="flex h-10 items-center gap-2 rounded-ui border border-border bg-surface px-3 focus-within:outline-2 focus-within:outline-primary">
+          ${this.searchable ? A`<label class="flex h-10 items-center gap-2 rounded-ui border border-border bg-surface px-3 focus-within:outline-2 focus-within:outline-primary">
                 <svg class="size-4 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
                 <input
                   part="search"
                   type="search"
                   aria-label="Search table"
                   class="w-40 bg-transparent text-sm text-text outline-none"
-                  .value=${U(this.search)}
+                  .value=${G(this.search)}
                   @input=${(e) => {
 			this.search = e.target.value, this.page = 1;
 		}}
                 />
                 <kbd class="rounded-sm bg-muted/15 px-1.5 text-xs font-semibold text-muted" aria-hidden="true">Ctrl K</kbd>
-              </label>` : j}
+              </label>` : N}
           <slot name="actions" @slotchange=${this.#o}></slot>
         </div>
       </div>
@@ -5327,29 +5327,29 @@ var pr = {
         <table
           part="table"
           class="w-full border-collapse text-left"
-          aria-labelledby=${this._has.heading ? "heading" : j}
-          aria-label=${!this._has.heading && this.label ? this.label : j}
+          aria-labelledby=${this._has.heading ? "heading" : N}
+          aria-label=${!this._has.heading && this.label ? this.label : N}
         >
           <thead>
             <tr part="head" class="border-b border-border ${this.plain ? "" : "border-t bg-muted/5"}">
-              ${this.selectable ? O`<th class="w-12 px-3 pl-6">
+              ${this.selectable ? A`<th class="w-12 px-3 pl-6">
                     <input
                       type="checkbox"
                       class=${hr}
                       aria-label="Select all rows on this page"
-                      .checked=${U(l)}
+                      .checked=${G(l)}
                       .indeterminate=${u && !l}
                       @change=${(e) => this.#i(e.target.checked ? [.../* @__PURE__ */ new Set([...this.selected, ...c])] : this.selected.filter((e) => !c.includes(e)))}
                     />
-                  </th>` : j}
+                  </th>` : N}
               ${e.map((t, n) => {
 			let r = this.sort === t.key, i = d(t), a = !this.selectable && n === 0 ? "pl-6" : n === e.length - 1 ? "pr-6" : "";
-			return O`<th
+			return A`<th
                   scope="col"
                   class="${f} ${pr[i]} ${a} whitespace-nowrap"
-                  aria-sort=${r ? this.sortDirection === "desc" ? "descending" : "ascending" : j}
+                  aria-sort=${r ? this.sortDirection === "desc" ? "descending" : "ascending" : N}
                 >
-                  ${t.sortable ? O`<button
+                  ${t.sortable ? A`<button
                         type="button"
                         class="inline-flex cursor-pointer items-center gap-1.5 rounded-sm [text-transform:inherit] hover:text-text focus-visible:outline-2 focus-visible:outline-primary ${r ? "text-text" : ""}"
                         @click=${() => this.#r(t.key)}
@@ -5365,19 +5365,19 @@ var pr = {
             </tr>
           </thead>
           <tbody>
-            ${a.map(({ row: t, id: n }) => O`<tr part="row" class="border-b border-border last:border-b-0 ${s.has(n) ? "bg-primary/5" : ""}">
-                ${this.selectable ? O`<td class="px-3 py-3 pl-6" data-label="Select">
+            ${a.map(({ row: t, id: n }) => A`<tr part="row" class="border-b border-border last:border-b-0 ${s.has(n) ? "bg-primary/5" : ""}">
+                ${this.selectable ? A`<td class="px-3 py-3 pl-6" data-label="Select">
                       <input
                         type="checkbox"
                         class=${hr}
                         aria-label="Select row ${t[e[0]?.key] ?? n}"
-                        .checked=${U(s.has(n))}
+                        .checked=${G(s.has(n))}
                         @change=${(e) => this.#i(e.target.checked ? [...this.selected, n] : this.selected.filter((e) => e !== n))}
                       />
-                    </td>` : j}
+                    </td>` : N}
                 ${e.map((r, i) => {
 			let a = d(r), s = !this.selectable && i === 0 ? "pl-6" : i === e.length - 1 ? "pr-6" : "";
-			return O`<td
+			return A`<td
                     class="px-3 py-3 align-middle ${pr[a]} ${s} ${r.muted ? "text-muted" : ""} ${[
 				"number",
 				"date",
@@ -5385,30 +5385,30 @@ var pr = {
 			].includes(r.type ?? "") ? "whitespace-nowrap tabular-nums" : ""}"
                     data-label=${r.label ?? ""}
                   >
-                    ${r.type === "slot" ? O`<div class="flex items-center gap-2 ${mr[a]}">${this.#s(r, t, n, { maxBar: o })}</div>` : this.#s(r, t, n, { maxBar: o })}
+                    ${r.type === "slot" ? A`<div class="flex items-center gap-2 ${mr[a]}">${this.#s(r, t, n, { maxBar: o })}</div>` : this.#s(r, t, n, { maxBar: o })}
                   </td>`;
 		})}
               </tr>`)}
-            ${a.length ? j : O`<tr>
+            ${a.length ? N : A`<tr>
                   <td colspan=${e.length + +!!this.selectable} class="px-6 py-10 text-center text-muted"><slot name="empty">No results</slot></td>
                 </tr>`}
           </tbody>
         </table>
       </div>
-      ${this.pageSize > 0 ? O`<div part="footer" class="flex flex-wrap items-center justify-between gap-3 border-t border-border px-6 py-4">
-            ${this.pageSizes?.length ? O`<label class="flex items-center gap-2 text-sm">
+      ${this.pageSize > 0 ? A`<div part="footer" class="flex flex-wrap items-center justify-between gap-3 border-t border-border px-6 py-4">
+            ${this.pageSizes?.length ? A`<label class="flex items-center gap-2 text-sm">
                   <span class="sr-only">Rows per page</span>
                   <select
                     class="h-9 cursor-pointer rounded-ui border border-border bg-surface px-3 font-semibold text-text focus-visible:outline-2 focus-visible:outline-primary"
                     @change=${(e) => this.#a(1, Number(e.target.value))}
                   >
-                    ${this.pageSizes.map((e) => O`<option value=${e} ?selected=${e === this.pageSize}>${e} records</option>`)}
+                    ${this.pageSizes.map((e) => A`<option value=${e} ?selected=${e === this.pageSize}>${e} records</option>`)}
                   </select>
-                </label>` : O`<span class="text-sm text-muted">${t.length} records</span>`}
+                </label>` : A`<span class="text-sm text-muted">${t.length} records</span>`}
             <ui-pagination page=${i} pages=${r} @page-change=${(e) => {
 			e.stopPropagation(), this.#a(e.detail.page);
 		}}></ui-pagination>
-          </div>` : j}
+          </div>` : N}
     `;
 	}
 };
@@ -5502,8 +5502,8 @@ var Sr = {
 	currency: "text-right tabular-nums",
 	"signed-currency": "text-right tabular-nums",
 	percent: "text-right tabular-nums"
-}, Cr = class extends F {
-	static styles = [...F.styles, o`
+}, Cr = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: flex;
         flex-direction: column;
@@ -5735,7 +5735,7 @@ var Sr = {
 			typeof n == "number" && (o += n, s++);
 		}
 		let c = this.formats[i] ?? "text", l = s ? this.#i(o, c === "text" ? "number" : c === "signed-currency" ? "currency" : c).text : "", u = (e) => `${this.widths[e] ?? (e === 0 ? 14 : 8)}rem`;
-		return O`
+		return A`
       <div part="formula-bar" class="flex items-center gap-3 border-b border-border px-4 py-2">
         <output class="min-w-16 rounded-ui bg-muted/10 px-3 py-1 text-center text-sm font-semibold" aria-label="Selected cell">${Q(i)}${r + 1}</output>
         <span class="text-muted" aria-hidden="true">Σ</span>
@@ -5747,19 +5747,19 @@ var Sr = {
           aria-label=${this.label}
           aria-rowcount=${t + 1}
           aria-colcount=${e + 1}
-          aria-readonly=${this.readonly ? "true" : j}
+          aria-readonly=${this.readonly ? "true" : N}
           class="w-max min-w-full border-separate border-spacing-0 text-sm"
           style="table-layout: fixed"
           @keydown=${this.#u}
         >
           <colgroup>
             <col style="width: 3rem" />
-            ${Array.from({ length: e }, (e, t) => O`<col style="width: ${u(t)}" />`)}
+            ${Array.from({ length: e }, (e, t) => A`<col style="width: ${u(t)}" />`)}
           </colgroup>
           <thead>
             <tr>
               <th class="sticky top-0 left-0 z-20 border-r border-b border-border bg-muted/10 backdrop-blur" aria-hidden="true"></th>
-              ${Array.from({ length: e }, (e, t) => O`<th
+              ${Array.from({ length: e }, (e, t) => A`<th
                     scope="col"
                     class="sticky top-0 z-10 border-r border-b border-border py-2 text-center font-medium backdrop-blur ${t >= n.left && t <= n.right ? "bg-primary/15 text-primary" : "bg-muted/10 text-muted"}"
                   >
@@ -5770,7 +5770,7 @@ var Sr = {
           <tbody>
             ${Array.from({ length: t }, (t, o) => {
 			let s = o < this.headerRows, c = a.has(o + 1);
-			return O`<tr aria-rowindex=${o + 2}>
+			return A`<tr aria-rowindex=${o + 2}>
                 <th
                   scope="row"
                   class="sticky left-0 z-10 border-r border-b border-border py-3 text-center font-mono text-xs font-medium backdrop-blur ${o >= n.top && o <= n.bottom ? "bg-primary/15 text-primary" : "bg-muted/10 text-muted"}"
@@ -5779,7 +5779,7 @@ var Sr = {
                 </th>
                 ${Array.from({ length: e }, (e, t) => {
 				let a = s ? "text" : this.formats[t] ?? "text", l = o === r && t === i, u = o >= n.top && o <= n.bottom && t >= n.left && t <= n.right, { text: d, tone: f } = this.#i(this.value(o, t), a), p = s && (this.formats[t] ?? "text") !== "text" ? "text-right" : Sr[a];
-				return O`<td
+				return A`<td
                     role="gridcell"
                     aria-colindex=${t + 2}
                     aria-selected=${String(u)}
@@ -5788,7 +5788,7 @@ var Sr = {
                     @click=${(e) => this.#o(o, t, e.shiftKey)}
                     @dblclick=${() => this.#s()}
                   >
-                    ${l && this._editing ? O`<input
+                    ${l && this._editing ? A`<input
                           data-editor
                           aria-label="Edit ${Q(t)}${o + 1}"
                           class="absolute inset-0 w-full bg-surface px-3 text-text outline-2 -outline-offset-2 outline-primary ${Sr[a]}"
@@ -5805,7 +5805,7 @@ var Sr = {
       </div>
       <div part="status" class="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-2">
         <div class="flex items-center gap-1"><slot name="footer"></slot></div>
-        <span class="text-sm text-muted" aria-live="polite">${l ? O`Sum <strong class="ml-1 text-text tabular-nums">${l}</strong>` : j}</span>
+        <span class="text-sm text-muted" aria-live="polite">${l ? A`Sum <strong class="ml-1 text-text tabular-nums">${l}</strong>` : N}</span>
       </div>
     `;
 	}
@@ -5825,8 +5825,8 @@ var wr = {
 		nav: "py-4 pl-4 pr-0",
 		footer: ""
 	}
-}, Tr = class extends F {
-	static styles = [...F.styles, o`
+}, Tr = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: flex;
         flex-direction: column;
@@ -5864,7 +5864,7 @@ var wr = {
 	}
 	render() {
 		let e = wr[this.variant] ?? wr.default;
-		return O`<div class="flex h-full min-h-0 flex-1 flex-col text-text ${e.root}">
+		return A`<div class="flex h-full min-h-0 flex-1 flex-col text-text ${e.root}">
       <div part="brand" class="flex items-center justify-between gap-3 px-5 py-4 ${e.brand} ${this._has.brand ? "" : "hidden"}">
         <slot name="brand" @slotchange=${this.#e}></slot>
       </div>
@@ -5895,8 +5895,8 @@ var Er = 0, Dr = {
 		active: "bg-primary/10 text-primary",
 		idle: "bg-transparent text-text hover:bg-muted/10"
 	}
-}, Or = class extends F {
-	static styles = [...F.styles, o`
+}, Or = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
         container-type: inline-size;
@@ -5974,18 +5974,18 @@ var Er = 0, Dr = {
 		}));
 	}
 	render() {
-		let e = this.variant === "tabs", t = O`<div class="links-row flex items-center gap-4 ${this.inline ? "min-w-0 flex-1" : "row"} ${e ? "pt-1" : ""}">
+		let e = this.variant === "tabs", t = A`<div class="links-row flex items-center gap-4 ${this.inline ? "min-w-0 flex-1" : "row"} ${e ? "pt-1" : ""}">
       <nav id="links" part="links" aria-label=${this.label} class="flex min-w-0 flex-1 flex-wrap ${this.inline ? "items-center gap-1" : "items-end"}">
         <slot @slotchange=${this.#e}></slot>
       </nav>
       <slot name="end"></slot>
     </div>`;
-		return O`<header class="bg-surface text-text ${e ? "" : "border-b border-border"}">
-      ${this.accent ? O`<div class="h-0.5 bg-linear-to-r from-info via-primary to-danger" aria-hidden="true"></div>` : j}
+		return A`<header class="bg-surface text-text ${e ? "" : "border-b border-border"}">
+      ${this.accent ? A`<div class="h-0.5 bg-linear-to-r from-info via-primary to-danger" aria-hidden="true"></div>` : N}
       <div class="${e || this.inline ? "" : "border-b border-border"} px-6">
         <div part="bar" class="row flex min-h-16 flex-wrap items-center gap-x-4 gap-y-2 py-2">
           <slot name="brand"></slot>
-          ${this.inline ? t : j}
+          ${this.inline ? t : N}
           <div class="actions ml-auto flex flex-wrap items-center gap-2"><slot name="actions"></slot></div>
           <button
             part="toggle"
@@ -6002,15 +6002,15 @@ var Er = 0, Dr = {
           </button>
         </div>
       </div>
-      ${this.inline ? j : O`<div class="px-6">${t}</div>`}
+      ${this.inline ? N : A`<div class="px-6">${t}</div>`}
     </header>`;
 	}
-}, kr = class extends F {
+}, kr = class extends I {
 	static shadowRootOptions = {
-		...F.shadowRootOptions,
+		...I.shadowRootOptions,
 		delegatesFocus: !0
 	};
-	static styles = [...F.styles, o`
+	static styles = [...I.styles, o`
       :host {
         display: inline-flex;
       }
@@ -6067,7 +6067,7 @@ var Er = 0, Dr = {
 	updated(e) {
 		if (!e.has("open")) return;
 		let t = this.renderRoot.querySelector("[part=panel]");
-		this.open && this._hasPanel ? (this.#t = Le(t, this.closest("ui-navbar") ?? this), document.addEventListener("pointerdown", this.#r), document.addEventListener("keydown", this.#i)) : this.#o();
+		this.open && this._hasPanel ? (this.#t = Ie(t, this.closest("ui-navbar") ?? this), document.addEventListener("pointerdown", this.#r), document.addEventListener("keydown", this.#i)) : this.#o();
 	}
 	#o() {
 		this.#t?.(), this.#t = null, document.removeEventListener("pointerdown", this.#r), document.removeEventListener("keydown", this.#i);
@@ -6076,15 +6076,15 @@ var Er = 0, Dr = {
 		super.disconnectedCallback(), this.#o();
 	}
 	render() {
-		let e = Dr[this.variant] ?? Dr.underline, t = this._hasPanel, n = `inline-flex w-full cursor-pointer items-center gap-2 font-medium whitespace-nowrap no-underline transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary ${e.base} ${this.active || t && this.open ? e.active : e.idle}`, r = O`<slot name="icon"></slot><slot></slot>${this.dropdown || t ? O`<svg class="size-3.5 transition-transform motion-reduce:transition-none ${t && this.open ? "rotate-180" : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>` : j}`;
-		return O`${this.href && !t ? O`<a part="link" href=${this.href} class=${n} aria-current=${this.active ? "page" : j}>${r}</a>` : O`<button
+		let e = Dr[this.variant] ?? Dr.underline, t = this._hasPanel, n = `inline-flex w-full cursor-pointer items-center gap-2 font-medium whitespace-nowrap no-underline transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary ${e.base} ${this.active || t && this.open ? e.active : e.idle}`, r = A`<slot name="icon"></slot><slot></slot>${this.dropdown || t ? A`<svg class="size-3.5 transition-transform motion-reduce:transition-none ${t && this.open ? "rotate-180" : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>` : N}`;
+		return A`${this.href && !t ? A`<a part="link" href=${this.href} class=${n} aria-current=${this.active ? "page" : N}>${r}</a>` : A`<button
           part="link"
           type="button"
           class=${n}
-          aria-current=${this.active ? "page" : j}
-          aria-expanded=${t ? String(this.open) : j}
-          aria-controls=${t ? this.#e : j}
-          @click=${t ? () => this.#n(!this.open) : j}
+          aria-current=${this.active ? "page" : N}
+          aria-expanded=${t ? String(this.open) : N}
+          aria-controls=${t ? this.#e : N}
+          @click=${t ? () => this.#n(!this.open) : N}
         >
           ${r}
         </button>`}
@@ -6101,8 +6101,8 @@ var Er = 0, Dr = {
 };
 customElements.get("ui-navbar") || customElements.define("ui-navbar", Or), customElements.get("ui-navbar-link") || customElements.define("ui-navbar-link", kr);
 // src/components/footer/footer.js
-var Ar = class extends F {
-	static styles = [...F.styles, o`
+var Ar = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -6133,7 +6133,7 @@ var Ar = class extends F {
 		super(), this.label = "Footer";
 	}
 	render() {
-		return O`<footer class="border-t border-border px-6 py-6 text-text">
+		return A`<footer class="border-t border-border px-6 py-6 text-text">
       <div part="inner" class="mx-auto flex flex-wrap items-center justify-between gap-x-8 gap-y-4" style="max-width: var(--ui-footer-max-width, none)">
         <slot name="brand"></slot>
         <div class="flex flex-wrap items-center gap-6">
@@ -6152,8 +6152,8 @@ var jr = {
 	md: "gap-4",
 	lg: "gap-6",
 	xl: "gap-8"
-}, Mr = 12, Nr = class extends F {
-	static styles = [...F.styles, o`
+}, Mr = 12, Nr = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
         container: ui-grid / inline-size;
@@ -6174,7 +6174,7 @@ var jr = {
 	}
 	render() {
 		let e = Math.min(Mr, Math.max(1, Math.round(this.columns) || Mr));
-		return O`<div
+		return A`<div
       part="grid"
       class="grid ${jr[this.gap] ?? jr.md}"
       style="grid-template-columns: repeat(${e}, minmax(0, 1fr)); grid-auto-rows: minmax(var(--ui-grid-row-height, auto), auto)"
@@ -6182,8 +6182,8 @@ var jr = {
       <slot></slot>
     </div>`;
 	}
-}, Pr = Array.from({ length: Mr }, (e, t) => `:host([span="${t + 1}"]) { grid-column: span ${t + 1}; } :host([row-span="${t + 1}"]) { grid-row: span ${t + 1}; }`).join("\n"), Fr = class extends F {
-	static styles = [...F.styles, o`
+}, Pr = Array.from({ length: Mr }, (e, t) => `:host([span="${t + 1}"]) { grid-column: span ${t + 1}; } :host([row-span="${t + 1}"]) { grid-row: span ${t + 1}; }`).join("\n"), Fr = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: flex;
         flex-direction: column;
@@ -6216,13 +6216,13 @@ var jr = {
 		super(), this.span = 1, this.rowSpan = 1;
 	}
 	render() {
-		return O`<slot></slot>`;
+		return A`<slot></slot>`;
 	}
 };
 customElements.get("ui-grid") || customElements.define("ui-grid", Nr), customElements.get("ui-grid-item") || customElements.define("ui-grid-item", Fr);
 // src/components/steps/steps.js
-var Ir = class extends F {
-	static styles = [...F.styles, o`
+var Ir = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -6256,7 +6256,7 @@ var Ir = class extends F {
 	}
 	render() {
 		let e = this.orientation === "vertical";
-		return O`<div
+		return A`<div
       part="list"
       role="list"
       aria-label=${this.label}
@@ -6265,8 +6265,8 @@ var Ir = class extends F {
       <slot @slotchange=${this.#e}></slot>
     </div>`;
 	}
-}, Lr = class extends F {
-	static styles = [...F.styles, o`
+}, Lr = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -6295,23 +6295,23 @@ var Ir = class extends F {
 		e.has("state") && (this.setAttribute("role", "listitem"), this.state === "current" ? this.setAttribute("aria-current", "step") : this.removeAttribute("aria-current"));
 	}
 	render() {
-		let e = this.state === "complete", t = this.state === "current", n = O`<span class="sr-only">${e ? ", complete" : t ? ", current step" : ""}</span>`;
-		return this.orientation === "vertical" ? O`<div class="flex gap-4">
+		let e = this.state === "complete", t = this.state === "current", n = A`<span class="sr-only">${e ? ", complete" : t ? ", current step" : ""}</span>`;
+		return this.orientation === "vertical" ? A`<div class="flex gap-4">
       <div class="flex flex-col items-center gap-1">
         <span
           part="marker"
           class="flex size-10 shrink-0 items-center justify-center rounded-full border-2 text-sm font-semibold ${e ? "border-primary bg-primary text-surface" : t ? "border-primary bg-surface text-primary" : "border-border bg-surface text-muted"}"
           aria-hidden="true"
         >
-          ${e ? O`<svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>` : this.index}
+          ${e ? A`<svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>` : this.index}
         </span>
-        ${this.last ? j : O`<span class="mb-1 min-h-6 w-0.5 flex-1 rounded-full ${e ? "bg-primary" : "bg-border"}" aria-hidden="true"></span>`}
+        ${this.last ? N : A`<span class="mb-1 min-h-6 w-0.5 flex-1 rounded-full ${e ? "bg-primary" : "bg-border"}" aria-hidden="true"></span>`}
       </div>
       <div class="flex flex-col gap-0.5 pt-1.5 ${this.last ? "" : "pb-6"}">
         <span class="font-semibold ${e || t ? "text-text" : "text-muted"}"><slot>${this.label}</slot>${n}</span>
-        ${this.description ? O`<span class="text-sm text-muted">${this.description}</span>` : j}
+        ${this.description ? A`<span class="text-sm text-muted">${this.description}</span>` : N}
       </div>
-    </div>` : O`<div class="flex flex-col gap-2">
+    </div>` : A`<div class="flex flex-col gap-2">
         <span part="marker" class="h-1 rounded-full ${e || t ? "bg-primary" : "bg-border"}" aria-hidden="true"></span>
         <span class="text-sm ${t ? "font-semibold text-text" : e ? "text-text" : "text-muted"}"><slot>${this.label}</slot>${n}</span>
       </div>`;
@@ -6319,8 +6319,8 @@ var Ir = class extends F {
 };
 customElements.get("ui-steps") || customElements.define("ui-steps", Ir), customElements.get("ui-step") || customElements.define("ui-step", Lr);
 // src/components/divider/divider.js
-var Rr = class extends F {
-	static styles = [...F.styles, o`
+var Rr = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -6336,9 +6336,9 @@ var Rr = class extends F {
 		super.connectedCallback(), this.hasAttribute("role") || this.setAttribute("role", "separator");
 	}
 	render() {
-		return O`<div class="flex items-center gap-3">
+		return A`<div class="flex items-center gap-3">
       <span part="line" class="h-px flex-1 bg-border"></span>
-      ${this.label || this.textContent.trim() ? O`<span part="label" class="text-sm text-muted"><slot>${this.label}</slot></span><span part="line" class="h-px flex-1 bg-border"></span>` : j}
+      ${this.label || this.textContent.trim() ? A`<span part="label" class="text-sm text-muted"><slot>${this.label}</slot></span><span part="line" class="h-px flex-1 bg-border"></span>` : N}
     </div>`;
 	}
 };
@@ -6416,8 +6416,8 @@ var Vr = [
 		bars: 4,
 		tone: "bg-success"
 	}
-], Hr = class extends F {
-	static styles = [...F.styles, o`
+], Hr = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
       }
@@ -6457,7 +6457,7 @@ var Vr = [
 	}
 	render() {
 		let e = Br(this.value, Array.isArray(this.personal) ? this.personal : []), t = e.filter((e) => e.ok).length, n = this.value ? Vr[t <= 2 ? 1 : t - 1] : Vr[0];
-		return O`<div class="flex flex-col gap-4">
+		return A`<div class="flex flex-col gap-4">
       <div class="flex items-end justify-between gap-4">
         <span class="text-xs font-semibold tracking-wider text-muted uppercase">${this.label}</span>
         <span part="level" class="text-2xl font-bold ${this.value ? "text-text" : "text-muted"}" aria-live="polite">${n.label}</span>
@@ -6477,15 +6477,15 @@ var Vr = [
 			1,
 			2,
 			3
-		].map((e) => O`<span class="h-1.5 rounded-full transition-colors motion-reduce:transition-none ${e < n.bars ? n.tone : "bg-border"}"></span>`)}
+		].map((e) => A`<span class="h-1.5 rounded-full transition-colors motion-reduce:transition-none ${e < n.bars ? n.tone : "bg-border"}"></span>`)}
       </div>
       <ul part="rules" class="m-0 flex list-none flex-col p-0">
-        ${e.map((e, t) => O`<li class="flex items-center gap-3 py-2.5 ${t ? "border-t border-border" : ""}">
+        ${e.map((e, t) => A`<li class="flex items-center gap-3 py-2.5 ${t ? "border-t border-border" : ""}">
             <span
               class="flex size-6 shrink-0 items-center justify-center rounded-full border transition-colors motion-reduce:transition-none ${e.ok ? "border-success bg-success text-surface" : "border-border"}"
               aria-hidden="true"
             >
-              ${e.ok ? O`<svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>` : j}
+              ${e.ok ? A`<svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>` : N}
             </span>
             <span class=${e.ok ? "text-text" : "text-muted"}>${e.label}<span class="sr-only">${e.ok ? ": met" : ": not met"}</span></span>
           </li>`)}
@@ -6496,8 +6496,8 @@ var Vr = [
 };
 customElements.get("ui-password-strength") || customElements.define("ui-password-strength", Hr);
 // src/components/auth-layout/auth-layout.js
-var Ur = class extends F {
-	static styles = [...F.styles, o`
+var Ur = class extends I {
+	static styles = [...I.styles, o`
       :host {
         display: block;
         container-type: inline-size;
@@ -6602,16 +6602,16 @@ var Ur = class extends F {
 		};
 	};
 	render() {
-		let e = this.brandPosition !== "form", t = O`<slot name="brand" @slotchange=${this.#e}></slot>`;
-		return O`<div class="layout bg-surface text-text">
+		let e = this.brandPosition !== "form", t = A`<slot name="brand" @slotchange=${this.#e}></slot>`;
+		return A`<div class="layout bg-surface text-text">
       <div part="header" class="flex flex-wrap items-center justify-between gap-4 px-6 pt-6 @lg:px-10 ${e && this._has.brand || this._has["header-end"] ? "" : "hidden"}">
-        ${e ? t : O`<span></span>`}
+        ${e ? t : A`<span></span>`}
         <div class="text-sm text-muted"><slot name="header-end" @slotchange=${this.#e}></slot></div>
       </div>
       <div part="main" class="flex flex-col px-6 py-8 @lg:px-10">
         <div class="${this._has.top ? "" : "hidden"}"><slot name="top" @slotchange=${this.#e}></slot></div>
         <div class="flex flex-1 flex-col items-center justify-center gap-6 py-6">
-          ${e ? "" : O`<div class="flex justify-center">${t}</div>`}
+          ${e ? "" : A`<div class="flex justify-center">${t}</div>`}
           <div
             part="form"
             class="w-full ${this.card ? "rounded-ui border border-border bg-surface p-8 shadow-sm" : ""}"
@@ -6629,4 +6629,209 @@ var Ur = class extends F {
 	}
 };
 customElements.get("ui-auth-layout") || customElements.define("ui-auth-layout", Ur);
-export { Kn as COUNTRIES, F as TwElement, Ur as UiAuthLayout, Gt as UiAvatar, ar as UiAvatarGroup, rr as UiBadge, St as UiBarChart, tn as UiBreadcrumbItem, en as UiBreadcrumbs, Ie as UiButton, mn as UiCalendar, Je as UiCard, An as UiChart, Sn as UiCheckbox, zn as UiCombobox, or as UiDataGrid, sr as UiDataGridItem, Gn as UiDatePicker, Rr as UiDivider, pt as UiDonut, $n as UiDropzone, Et as UiErrorPage, Zn as UiFileItem, Ar as UiFooter, jn as UiFunnel, Nr as UiGrid, Fr as UiGridItem, Lt as UiInput, on as UiListItem, ze as UiMenu, Be as UiMenuItem, xn as UiModal, Zt as UiNavGroup, $t as UiNavItem, Or as UiNavbar, kr as UiNavbarLink, fr as UiPagination, Hr as UiPasswordStrength, Jn as UiPhoneInput, Ln as UiPolarChart, lt as UiProgress, ft as UiProgressRing, Pn as UiRadialBars, En as UiRadio, wn as UiRadioGroup, ht as UiSegmentBar, Rt as UiSelect, Tr as UiSidebar, xt as UiSparkline, He as UiSplitButton, Cr as UiSpreadsheet, rt as UiStat, Lr as UiStep, Ir as UiSteps, Bt as UiSwitch, Jt as UiTab, Yt as UiTabPanel, gr as UiTable, qt as UiTabs, $e as UiTrend, Br as passwordRules };
+// src/components/page-header/page-header.js
+var Wr = class extends I {
+	static styles = [...I.styles, o`
+      :host {
+        display: block;
+      }
+      ::slotted(p) {
+        margin: 0;
+      }
+    `];
+	static properties = { _has: { state: !0 } };
+	constructor() {
+		super(), this._has = {
+			breadcrumbs: !1,
+			"": !1,
+			meta: !1,
+			actions: !1
+		};
+	}
+	#e = (e) => {
+		let t = e.target.assignedNodes({ flatten: !0 }).some((e) => e.nodeType === Node.ELEMENT_NODE || e.textContent.trim());
+		this._has = {
+			...this._has,
+			[e.target.name]: t
+		};
+	};
+	render() {
+		return A`
+      <div class="flex flex-col gap-3">
+        <div part="breadcrumbs" ?hidden=${!this._has.breadcrumbs}>
+          <slot name="breadcrumbs" @slotchange=${this.#e}></slot>
+        </div>
+        <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+          <div class="flex min-w-0 max-w-3xl grow flex-col gap-2">
+            <h1 part="heading" class="m-0 text-3xl font-semibold tracking-tight text-text text-balance sm:text-4xl">
+              <slot name="heading"></slot>
+            </h1>
+            <div part="meta" class="flex flex-wrap items-center gap-3 text-sm text-muted" ?hidden=${!this._has.meta}>
+              <slot name="meta" @slotchange=${this.#e}></slot>
+            </div>
+            <div part="description" class="text-base text-muted text-pretty" ?hidden=${!this._has[""]}>
+              <slot @slotchange=${this.#e}></slot>
+            </div>
+          </div>
+          <div part="actions" class="flex flex-wrap items-center gap-2" ?hidden=${!this._has.actions}>
+            <slot name="actions" @slotchange=${this.#e}></slot>
+          </div>
+        </div>
+      </div>
+    `;
+	}
+};
+customElements.get("ui-page-header") || customElements.define("ui-page-header", Wr);
+// src/components/alert/alert.js
+var Gr = {
+	info: "border-info/30 bg-info/10 text-text",
+	success: "border-success/30 bg-success/10 text-text",
+	warning: "border-warning/30 bg-warning/10 text-text",
+	danger: "border-danger/30 bg-danger/10 text-text"
+}, Kr = {
+	info: "text-info",
+	success: "text-success",
+	warning: "text-warning",
+	danger: "text-danger"
+}, qr = {
+	info: j`<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>`,
+	success: j`<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>`,
+	warning: j`<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>`,
+	danger: j`<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>`
+}, Jr = class extends I {
+	static styles = [...I.styles, o`
+      :host {
+        display: block;
+      }
+      ::slotted(p) {
+        margin: 0;
+      }
+    `];
+	static properties = {
+		tone: {
+			type: String,
+			reflect: !0
+		},
+		_has: { state: !0 }
+	};
+	#e = !1;
+	constructor() {
+		super(), this.tone = "info", this._has = {
+			heading: !1,
+			"": !1
+		};
+	}
+	connectedCallback() {
+		super.connectedCallback(), this.#e = !this.hasAttribute("role") || this.#e;
+	}
+	updated(e) {
+		e.has("tone") && this.#e && this.setAttribute("role", this.tone === "danger" || this.tone === "warning" ? "alert" : "status");
+	}
+	#t = (e) => {
+		let t = e.target.assignedNodes({ flatten: !0 }).some((e) => e.nodeType === Node.ELEMENT_NODE || e.textContent.trim());
+		this._has = {
+			...this._has,
+			[e.target.name]: t
+		};
+	};
+	render() {
+		let e = Gr[this.tone] ? this.tone : "info";
+		return A`
+      <div part="alert" class="flex gap-3 rounded-ui border px-4 py-3 text-sm ${Gr[e]}" ?hidden=${!this._has.heading && !this._has[""]}>
+        <span part="icon" class="mt-px shrink-0 ${Kr[e]}" aria-hidden="true">
+          <slot name="icon">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${qr[e]}</svg>
+          </slot>
+        </span>
+        <div class="flex min-w-0 flex-col gap-1">
+          <div part="heading" class="font-semibold" ?hidden=${!this._has.heading}>
+            <slot name="heading" @slotchange=${this.#t}></slot>
+          </div>
+          <div part="body"><slot @slotchange=${this.#t}></slot></div>
+        </div>
+      </div>
+    `;
+	}
+};
+customElements.get("ui-alert") || customElements.define("ui-alert", Jr);
+// src/components/timeline/timeline.js
+var Yr = {
+	neutral: "bg-muted",
+	primary: "bg-primary",
+	success: "bg-success",
+	warning: "bg-warning",
+	danger: "bg-danger",
+	info: "bg-info"
+}, Xr = class extends I {
+	static styles = [...I.styles, o`
+      :host {
+        display: block;
+      }
+    `];
+	static properties = { label: {
+		type: String,
+		reflect: !0
+	} };
+	constructor() {
+		super(), this.label = "";
+	}
+	connectedCallback() {
+		super.connectedCallback(), this.hasAttribute("role") || this.setAttribute("role", "list");
+	}
+	updated(e) {
+		e.has("label") && (this.label ? this.setAttribute("aria-label", this.label) : this.removeAttribute("aria-label"));
+	}
+	render() {
+		return A`<div class="flex flex-col"><slot></slot></div>`;
+	}
+}, Zr = class extends I {
+	static styles = [...I.styles, o`
+      :host {
+        display: block;
+      }
+      :host(:last-of-type) [part='line'] {
+        display: none;
+      }
+      :host(:last-of-type) [part='content'] {
+        padding-bottom: 0;
+      }
+      ::slotted(p) {
+        margin: 0;
+      }
+    `];
+	static properties = {
+		tone: {
+			type: String,
+			reflect: !0
+		},
+		_hasBody: { state: !0 }
+	};
+	constructor() {
+		super(), this.tone = "neutral", this._hasBody = !1;
+	}
+	connectedCallback() {
+		super.connectedCallback(), this.hasAttribute("role") || this.setAttribute("role", "listitem");
+	}
+	#e = (e) => {
+		this._hasBody = e.target.assignedNodes({ flatten: !0 }).some((e) => e.nodeType === Node.ELEMENT_NODE || e.textContent.trim());
+	};
+	render() {
+		return A`
+      <div class="relative flex gap-3">
+        <div class="relative flex w-3 shrink-0 justify-center" aria-hidden="true">
+          <span part="dot" class="relative z-10 mt-1.5 size-2.5 rounded-full ring-4 ring-surface ${Yr[this.tone] ?? Yr.neutral}"></span>
+          <span part="line" class="absolute top-4 -bottom-1.5 w-px bg-border"></span>
+        </div>
+        <div part="content" class="flex min-w-0 flex-1 flex-col gap-1 pb-5 text-sm">
+          <div part="heading" class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span class="font-semibold text-text"><slot name="heading"></slot></span>
+            <span class="text-xs text-muted"><slot name="meta"></slot></span>
+          </div>
+          <div part="body" class="text-text" ?hidden=${!this._hasBody}><slot @slotchange=${this.#e}></slot></div>
+        </div>
+      </div>
+    `;
+	}
+};
+customElements.get("ui-timeline") || customElements.define("ui-timeline", Xr), customElements.get("ui-timeline-item") || customElements.define("ui-timeline-item", Zr);
+export { Kn as COUNTRIES, I as TwElement, Jr as UiAlert, Ur as UiAuthLayout, Wt as UiAvatar, ar as UiAvatarGroup, rr as UiBadge, bt as UiBarChart, en as UiBreadcrumbItem, $t as UiBreadcrumbs, Fe as UiButton, mn as UiCalendar, qe as UiCard, An as UiChart, Sn as UiCheckbox, zn as UiCombobox, or as UiDataGrid, sr as UiDataGridItem, Gn as UiDatePicker, Rr as UiDivider, ft as UiDonut, $n as UiDropzone, wt as UiErrorPage, Zn as UiFileItem, Ar as UiFooter, jn as UiFunnel, Nr as UiGrid, Fr as UiGridItem, It as UiInput, an as UiListItem, Re as UiMenu, ze as UiMenuItem, xn as UiModal, Xt as UiNavGroup, Qt as UiNavItem, Or as UiNavbar, kr as UiNavbarLink, Wr as UiPageHeader, fr as UiPagination, Hr as UiPasswordStrength, Jn as UiPhoneInput, Ln as UiPolarChart, ct as UiProgress, dt as UiProgressRing, Pn as UiRadialBars, En as UiRadio, wn as UiRadioGroup, mt as UiSegmentBar, Lt as UiSelect, Tr as UiSidebar, yt as UiSparkline, Ve as UiSplitButton, Cr as UiSpreadsheet, nt as UiStat, Lr as UiStep, Ir as UiSteps, zt as UiSwitch, qt as UiTab, Jt as UiTabPanel, gr as UiTable, Kt as UiTabs, Xr as UiTimeline, Zr as UiTimelineItem, Qe as UiTrend, Br as passwordRules };

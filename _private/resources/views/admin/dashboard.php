@@ -116,13 +116,11 @@ $statusTones = array_combine(array_map(fn($s) => ucfirst(str_replace('_', ' ', $
 ?>
   <main class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-7">
 
-    <div class="flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <h1 class="text-3xl font-semibold tracking-tight text-white">Dashboard</h1>
-        <p class="mt-1 text-neutral-400">Here is what is happening with the amenities.</p>
-      </div>
-      <a href="<?= url('/admin/reservations') ?>" class="inline-flex h-10 items-center rounded-xl border border-white/10 bg-[#262626] px-4 text-sm font-semibold text-neutral-200 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">Open schedule</a>
-    </div>
+    <ui-page-header>
+      <span slot="heading">Dashboard</span>
+      Here is what is happening with the amenities.
+      <a slot="actions" href="<?= url('/admin/reservations') ?>" class="inline-flex h-10 items-center rounded-xl border border-white/10 bg-[#262626] px-4 text-sm font-semibold text-neutral-200 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">Open schedule</a>
+    </ui-page-header>
 
     <section class="grid grid-cols-2 gap-3.5 lg:grid-cols-4" aria-label="Key numbers">
       <?php foreach ($kpis as [$label, $value, $note]): ?>

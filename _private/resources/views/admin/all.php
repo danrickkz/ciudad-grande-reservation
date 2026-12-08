@@ -52,12 +52,12 @@ $title = $approvals ? 'Approvals' : 'All reservations';
 require __DIR__ . '/_head.php';
 ?>
   <main class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-7">
-    <div>
-      <h1 class="text-3xl font-semibold tracking-tight text-white"><?= e($title) ?></h1>
-      <p class="mt-2 text-neutral-400"><?= $approvals
+    <ui-page-header>
+      <span slot="heading"><?= e($title) ?></span>
+      <?= $approvals
           ? e($total . ' ' . ($total === 1 ? 'reservation is' : 'reservations are') . ' waiting for review, soonest first.')
-          : e($total . ' ' . ($total === 1 ? 'reservation' : 'reservations') . ($q !== '' || $status !== '' || $amenity !== '' ? ' match your filters.' : ' in total, newest first.')) ?></p>
-    </div>
+          : e($total . ' ' . ($total === 1 ? 'reservation' : 'reservations') . ($q !== '' || $status !== '' || $amenity !== '' ? ' match your filters.' : ' in total, newest first.')) ?>
+    </ui-page-header>
 
     <form method="get" action="<?= $self ?>" class="flex flex-wrap items-end gap-3 rounded-2xl border border-white/10 bg-[#262626] p-4">
       <ui-input class="min-w-56 flex-1" type="search" name="q" label="Search" value="<?= e($q) ?>" placeholder="Name, reference, email or phone"></ui-input>

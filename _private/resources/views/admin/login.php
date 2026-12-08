@@ -83,8 +83,6 @@ if (current_admin()) {
     form { display: flex; flex-direction: column; gap: 1.25rem; }
     h1 { margin: 0; font-size: 2rem; line-height: 1.1; font-weight: 650; letter-spacing: -.035em; }
     .lead { margin: .5rem 0 0; color: var(--ui-muted); }
-    .formerr { margin: 0; color: var(--ui-danger); font-size: .875rem; }
-    .formerr:empty { display: none; }
     .fine { margin: 0; color: var(--ui-muted); font-size: .8125rem; text-align: center; }
     .promo { display: grid; place-items: center; height: 100%; padding: clamp(2rem, 6vw, 5rem); text-align: center; text-wrap: balance;
       background: radial-gradient(70% 60% at 12% 0%, var(--light) 0%, transparent 62%), radial-gradient(60% 60% at 100% 100%, rgba(156,175,136,.55) 0%, transparent 65%), var(--off);
@@ -104,7 +102,7 @@ if (current_admin()) {
       </div>
       <ui-input id="email" label="Email" name="email" type="email" autocomplete="username" placeholder="admin@ciudadgrande.ph" required></ui-input>
       <ui-input id="password" label="Password" name="password" type="password" autocomplete="current-password" placeholder="Your password" revealable required></ui-input>
-      <p class="formerr" role="alert"></p>
+      <ui-alert class="formerr" tone="danger"></ui-alert>
       <ui-button id="go" type="submit" size="lg">Sign in</ui-button>
       <p class="fine">Admins only. Ask the system administrator if you need access.</p>
     </form>
