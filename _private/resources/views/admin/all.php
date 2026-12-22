@@ -85,7 +85,7 @@ require __DIR__ . '/_head.php';
         ['key' => 'date', 'label' => 'When', 'sub' => 'time'],
         ['key' => 'rate', 'label' => 'Rate', 'align' => 'end'],
         ['key' => 'submitted', 'label' => 'Submitted', 'muted' => true],
-        ['key' => 'status', 'label' => 'Status', 'type' => 'slot'],
+        ['key' => 'status', 'label' => 'Status', 'type' => 'slot', 'align' => 'center'],
         ['key' => 'actions', 'label' => 'Actions', 'type' => 'slot', 'align' => 'end'],
     ];
     $tableRows = array_map(function ($r) use ($hourText, $pesoText, $today) {
@@ -118,7 +118,7 @@ require __DIR__ . '/_head.php';
       </a>
       <span slot="empty"><?= $approvals ? 'Nothing waiting for review.' : 'No reservations found.' ?></span>
       <?php foreach ($rows as $r): $id = (int)$r['id']; ?>
-      <span slot="<?= $id ?>.status">
+      <span slot="<?= $id ?>.status" class="text-center">
         <ui-badge tone="<?= $tone[$r['status']] ?>" pill><?= e(ucfirst(str_replace('_', ' ', $r['status']))) ?></ui-badge>
         <?php if ($r['status'] === 'approved' && $r['payment_submitted_at']): ?><span class="mt-1 block text-xs text-info">Payment to check</span><?php endif ?>
       </span>

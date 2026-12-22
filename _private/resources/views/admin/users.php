@@ -100,13 +100,19 @@ require __DIR__ . '/_head.php';
 // ui-input error state for a field
 $err = fn(string $k) => isset($errors[$k]) ? ' status="error" message="' . e($errors[$k]) . '"' : '';
 $columns = [
-    ['key' => 'name', 'label' => 'Name', 'type' => 'slot'],
-    ['key' => 'email', 'label' => 'Email'],
-    ['key' => 'login', 'label' => 'Last sign-in', 'muted' => true],
-    ['key' => 'active', 'label' => 'Active', 'type' => 'slot'],
+    ['key' => 'name', 'label' => 'User', 'type' => 'slot'],
     ['key' => 'role', 'label' => 'Role', 'type' => 'slot'],
-    ['key' => 'edit', 'label' => 'Edit', 'type' => 'slot', 'align' => 'end'],
+    ['key' => 'active', 'label' => 'Status', 'type' => 'slot', 'align' => 'center'],
+    ['key' => 'login', 'label' => 'Last sign-in', 'muted' => true],
+    ['key' => 'edit', 'label' => 'Actions', 'type' => 'slot', 'align' => 'end'],
 ];
+// What each role can do, shown as cards above the table with how many active users have it
+$roleInfo = [
+    'admin'   => 'Everything, including Users, Rates and reading the Audit page. Can edit reservations.',
+    'staff'   => 'The daily work: approvals, schedule, reservations, payments and reports.',
+    'auditor' => 'Works from the Audit page: checks approved and paid reservations, marks them verified or flagged, and can edit a reservation (every edit is logged with a reason).',
+];
+$roleCount = array_count_values(array_map(fn($u) => $u['role'] ?? 'staff', array_filter($users, fn($u) => $u['is_active'])));
 $tableRows = array_map(fn($u) => ['id' => (int)$u['id'], 'email' => $u['email'],
     'login' => $u['last_login_at'] ? date('M j, Y g:i A', strtotime($u['last_login_at'])) : 'Never'], $users);
 $hidden = fn(string $action, int $id) => '<input type="hidden" name="csrf" value="' . e(csrf_token()) . '"><input type="hidden" name="action" value="' . $action . '"><input type="hidden" name="id" value="' . $id . '">';
@@ -114,13 +120,34 @@ $hidden = fn(string $action, int $id) => '<input type="hidden" name="csrf" value
   <main class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-7">
     <ui-page-header>
       <span slot="heading">Users</span>
-      Who can sign in to the admin. <strong class="text-foreground">Admins</strong> can do everything, including Users, Rates and reading the Audit page. <strong class="text-foreground">Staff</strong> can do the daily work: approvals, schedule, reservations, payments and reports. <strong class="text-foreground">Auditors</strong> work from the Audit page: they check approved and paid reservations, mark them verified or flagged, and can edit a reservation's details and status (every edit is logged with a reason). Admins can edit reservations too. Disabled users can't sign in, and anyone signed in is signed out at once.
+      Who can sign in to the admin, and what they can do.
+      <?php if (!$editing): ?>
+      <a slot="actions" href="#user-form" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>Add user
+      </a>
+      <?php endif ?>
     </ui-page-header>
+
+    <section class="grid gap-4 md:grid-cols-3" aria-label="Roles">
+      <?php foreach (ROLES as $key => $label): ?>
+      <div class="card flex flex-col gap-2 p-5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold"><?= e($label) ?></h2>
+          <ui-badge pill><?= (int)($roleCount[$key] ?? 0) ?> active</ui-badge>
+        </div>
+        <p class="text-sm leading-relaxed text-muted-foreground"><?= e($roleInfo[$key] ?? '') ?></p>
+      </div>
+      <?php endforeach ?>
+    </section>
 
     <ui-table label="Users" plain responsive columns="<?= e(json_encode($columns)) ?>" rows="<?= e(json_encode($tableRows)) ?>">
       <?php foreach ($users as $u): $id = (int)$u['id']; $self = $id === $admin['id']; $lock = $self ? ' disabled title="You can\'t change your own access"' : ''; ?>
-      <span slot="<?= $id ?>.name" class="flex items-center gap-2 font-semibold <?= $u['is_active'] ? '' : 'opacity-60' ?>">
-        <ui-avatar size="sm" name="<?= e($u['full_name']) ?>"></ui-avatar><?= e($u['full_name']) ?><?= $self ? ' <ui-badge pill>You</ui-badge>' : '' ?>
+      <span slot="<?= $id ?>.name" class="flex items-center gap-3 <?= $u['is_active'] ? '' : 'opacity-60' ?>">
+        <ui-avatar size="sm" name="<?= e($u['full_name']) ?>"></ui-avatar>
+        <span class="min-w-0">
+          <span class="flex items-center gap-1.5 font-medium text-foreground"><?= e($u['full_name']) ?><?= $self ? ' <ui-badge pill>You</ui-badge>' : '' ?></span>
+          <span class="block truncate text-xs text-muted-foreground"><?= e($u['email']) ?></span>
+        </span>
       </span>
       <form slot="<?= $id ?>.active" method="post" action="<?= url('/admin/users') ?>"<?= $u['is_active'] ? ' data-confirm="They will be signed out and can\'t sign in until enabled again." data-confirm-title="Disable this user?" data-confirm-label="Disable"' : '' ?>>
         <?= $hidden('toggle_active', $id) ?>
@@ -135,21 +162,26 @@ $hidden = fn(string $action, int $id) => '<input type="hidden" name="csrf" value
       <a slot="<?= $id ?>.edit" href="<?= url('/admin/users') ?>?edit=<?= $id ?>#user-form" aria-label="Edit <?= e($u['full_name']) ?>" class="btn btn-outline btn-sm">Edit</a>
       <?php endforeach ?>
     </ui-table>
+    <p class="-mt-3 text-xs text-muted-foreground">Disabled users can't sign in, and anyone signed in is signed out at once.</p>
 
-    <ui-card id="user-form" class="block scroll-mt-24">
-      <span slot="heading"><?= $editing ? 'Edit ' . e($editing['full_name']) : 'Add user' ?></span>
+    <section id="user-form" class="grid scroll-mt-24 gap-6 border-t border-border pt-8 lg:grid-cols-[18rem_minmax(0,1fr)]" aria-labelledby="user-form-h">
+      <div>
+        <h2 id="user-form-h" class="text-base font-semibold"><?= $editing ? 'Edit ' . e($editing['full_name']) : 'Add user' ?></h2>
+        <p class="mt-1 text-sm text-muted-foreground"><?= $editing ? 'Change their name, email or password. Their role and access are set in the table above.' : 'They sign in with this email and password. Share the password with them yourself.' ?></p>
+      </div>
+    <ui-card class="block">
       <form method="post" action="<?= url('/admin/users') ?>" class="space-y-4" novalidate>
         <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
         <input type="hidden" name="action" value="<?= $editing ? 'edit' : 'add' ?>">
         <?php if ($editing): ?><input type="hidden" name="id" value="<?= (int)$editing['id'] ?>"><?php endif ?>
-        <div class="grid gap-4 sm:grid-cols-3">
+        <div class="grid gap-4 sm:grid-cols-2">
           <ui-input name="full_name" label="Full name" value="<?= e($old['full_name']) ?>" maxlength="150" required autocomplete="off" <?= $editing ? 'autofocus' : '' ?><?= $err('full_name') ?>></ui-input>
           <ui-input type="email" name="email" label="Email" value="<?= e($old['email']) ?>" maxlength="254" required autocomplete="off"<?= $err('email') ?>></ui-input>
           <ui-input type="password" name="password" label="<?= $editing ? 'New password' : 'Password' ?>" description="<?= $editing ? 'Leave blank to keep' : '12+ characters' ?>" maxlength="72" <?= $editing ? '' : 'required' ?> autocomplete="new-password" revealable<?= $err('password') ?>></ui-input>
         </div>
         <div class="flex flex-wrap items-end justify-between gap-3">
           <?php if ($editing): ?>
-          <a href="<?= url('/admin/users') ?>" class="text-sm font-semibold text-foreground underline underline-offset-4">Cancel</a>
+          <a href="<?= url('/admin/users') ?>" class="btn btn-ghost">Cancel</a>
           <?php else: ?>
           <ui-select name="role" label="Role">
             <?php foreach (['staff' => 'Staff', 'admin' => 'Admin (manages users and rates)', 'auditor' => 'Auditor (Audit page, edits reservations)'] as $key => $label): ?>
@@ -161,6 +193,7 @@ $hidden = fn(string $action, int $id) => '<input type="hidden" name="csrf" value
         </div>
       </form>
     </ui-card>
+    </section>
   </main>
 
   <style>.row-role::part(label){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} /* label kept for screen readers */</style>

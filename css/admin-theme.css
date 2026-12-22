@@ -72,6 +72,7 @@ ui-table::part(head) { background: transparent; }
 ui-table::part(row) { transition: background-color .15s; }
 ui-table::part(row):hover { background: color-mix(in srgb, var(--muted) 50%, transparent); }
 ui-bar-chart { --ui-info: var(--primary); } /* solid highlighted bar, no gradient */
+ui-navbar::part(links) { column-gap: 1rem; } /* breathing room between the tabs */
 ui-navbar::part(link) { font-size: .875rem; }
 ui-page-header::part(heading) { font-size: 1.875rem; line-height: 1.2; font-weight: 600; letter-spacing: -.025em; }
 ui-page-header::part(description) { color: var(--muted-foreground); }

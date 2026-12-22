@@ -154,7 +154,7 @@ $statusTones = array_combine(array_map(fn($s) => ucfirst(str_replace('_', ' ', $
             ['key' => 'amenity', 'label' => 'Amenity'],
             ['key' => 'when', 'label' => 'When'],
             ['key' => 'rate', 'label' => 'Rate', 'align' => 'end'],
-            ['key' => 'status', 'label' => 'Status', 'type' => 'badge', 'pill' => true, 'tones' => $statusTones],
+            ['key' => 'status', 'label' => 'Status', 'type' => 'badge', 'pill' => true, 'tones' => $statusTones, 'align' => 'center'],
         ])) ?>"
         rows="<?= e(json_encode($tableRows)) ?>">
         <span slot="heading">Recent reservations</span>
