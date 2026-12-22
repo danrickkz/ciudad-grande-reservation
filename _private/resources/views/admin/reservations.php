@@ -8,10 +8,6 @@ $admin = require_staff(); // auditors go to /admin/audit
 $title = 'Schedule';
 require __DIR__ . '/_head.php';
 ?>
-  <style>
-    #rows [style*="linear-gradient"]{background-image:linear-gradient(90deg,rgba(38,55,42,.08) 1px,transparent 1px)!important}
-    [class*="bg-blue-600"]{color:#fff!important}
-  </style>
 
   <main class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-7">
 
@@ -19,21 +15,21 @@ require __DIR__ . '/_head.php';
       <span slot="heading">Schedule</span>
       Review, approve and manage bookings by day.
       <div slot="actions" class="flex flex-wrap items-center gap-2">
-        <ui-button id="prev" variant="secondary" outline size="sm" aria-label="Previous day"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></ui-button>
-        <b id="range" class="min-w-44 text-center text-sm font-semibold text-white" aria-live="polite"></b>
-        <ui-button id="next" variant="secondary" outline size="sm" aria-label="Next day"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></ui-button>
-        <ui-button id="today" variant="secondary" outline size="sm">Today</ui-button>
-        <a href="<?= url('/reserve') ?>" class="inline-flex h-9 items-center gap-2 rounded-xl bg-linear-to-br from-blue-600 to-blue-400 px-4 text-sm font-semibold active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">
+        <ui-button id="prev" variant="secondary" size="sm" aria-label="Previous day"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></ui-button>
+        <b id="range" class="min-w-44 text-center text-sm font-semibold text-foreground" aria-live="polite"></b>
+        <ui-button id="next" variant="secondary" size="sm" aria-label="Next day"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></ui-button>
+        <ui-button id="today" variant="secondary" size="sm">Today</ui-button>
+        <a href="<?= url('/reserve') ?>" class="btn btn-primary btn-sm">
           <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>New reservation
         </a>
       </div>
     </ui-page-header>
 
     <section class="grid grid-cols-2 gap-3.5 lg:grid-cols-4" aria-label="Key numbers">
-      <ui-card><ui-stat id="k-pending" label="Pending review" value="–" caption="Upcoming, all days" size="lg"></ui-stat></ui-card>
-      <ui-card><ui-stat id="k-count" label="Bookings" value="–" size="lg"></ui-stat></ui-card>
-      <ui-card><ui-stat id="k-occ" label="Courts booked" value="–" size="lg"></ui-stat></ui-card>
-      <ui-card><ui-stat id="k-rev" label="Approved revenue" value="–" size="lg"></ui-stat></ui-card>
+      <ui-card><ui-stat id="k-pending" label="Pending review" value="–" caption="Upcoming, all days"></ui-stat></ui-card>
+      <ui-card><ui-stat id="k-count" label="Bookings" value="–"></ui-stat></ui-card>
+      <ui-card><ui-stat id="k-occ" label="Courts booked" value="–"></ui-stat></ui-card>
+      <ui-card><ui-stat id="k-rev" label="Approved revenue" value="–"></ui-stat></ui-card>
     </section>
 
     <ui-card>
@@ -44,7 +40,7 @@ require __DIR__ . '/_head.php';
     <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]">
 
       <!-- Timeline: amenities x hours -->
-      <section class="min-w-0 rounded-2xl border border-white/10 bg-[#262626] px-3.5 pb-3.5 pt-2.5" aria-label="Amenity schedule">
+      <section class="card min-w-0 px-4 pb-4 pt-2.5" aria-label="Amenity schedule">
         <div class="overflow-x-auto" tabindex="0">
           <div class="min-w-[46rem]">
             <div class="grid h-11 grid-cols-[8rem_1fr] items-center">
@@ -57,13 +53,13 @@ require __DIR__ . '/_head.php';
             </div>
           </div>
         </div>
-        <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 px-1 text-xs text-neutral-400">
-          <span class="inline-flex items-center gap-1.5"><i class="size-2.5 rounded-sm bg-amber-500/30 ring-1 ring-amber-400/60"></i>Pending</span>
-          <span class="inline-flex items-center gap-1.5"><i class="size-2.5 rounded-sm bg-blue-500/30 ring-1 ring-blue-400/60"></i>Approved</span>
-          <span class="inline-flex items-center gap-1.5"><i class="size-2.5 rounded-sm bg-blue-600"></i>In use now</span>
-          <span class="inline-flex items-center gap-1.5"><i class="size-2.5 rounded-sm bg-white/10"></i>Finished</span>
+        <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 px-1 text-xs text-muted-foreground">
+          <span class="inline-flex items-center gap-1.5"><i class="size-2.5 rounded-sm bg-warning/20 ring-1 ring-warning/50"></i>Pending</span>
+          <span class="inline-flex items-center gap-1.5"><i class="size-2.5 rounded-sm bg-info/15 ring-1 ring-info/40"></i>Approved</span>
+          <span class="inline-flex items-center gap-1.5"><i class="size-2.5 rounded-sm bg-primary"></i>In use now</span>
+          <span class="inline-flex items-center gap-1.5"><i class="size-2.5 rounded-sm bg-muted ring-1 ring-border"></i>Finished</span>
         </div>
-        <p id="empty" hidden class="px-1 pt-3 text-sm text-neutral-500">No bookings on this day.</p>
+        <p id="empty" hidden class="px-1 pt-3 text-sm text-muted-foreground">No bookings on this day.</p>
       </section>
 
       <!-- Pending review -->
@@ -76,8 +72,8 @@ require __DIR__ . '/_head.php';
 
   <!-- Reservation details -->
   <ui-modal id="detail" size="lg" closable divided actions="end">
-    <dl id="d-rows" class="rounded-xl border border-[var(--ui-border)] px-4 py-1 text-sm"></dl>
-    <p class="mt-5 text-sm font-semibold text-[var(--ui-text)]">Verification</p>
+    <dl id="d-rows" class="rounded-lg border border-border px-4 py-1 text-sm"></dl>
+    <p class="mt-5 text-sm font-semibold text-foreground">Verification</p>
     <div id="d-files" class="mt-2 grid gap-3 sm:grid-cols-2"></div>
     <div slot="footer" id="d-actions" class="flex flex-wrap justify-end gap-2"></div>
   </ui-modal>
@@ -102,10 +98,10 @@ require __DIR__ . '/_head.php';
     let date = null;   // day on screen, YYYY-MM-DD
 
     const barStyle = {
-      pending: 'bg-amber-500/15 text-amber-200 ring-1 ring-amber-400/50 hover:bg-amber-500/25',
-      upcoming: 'bg-blue-500/15 text-blue-300 ring-1 ring-blue-400/40 hover:bg-blue-500/25',
-      live: 'bg-blue-600 text-white shadow-md shadow-blue-600/25 hover:bg-blue-500',
-      done: 'bg-white/5 text-neutral-500 ring-1 ring-white/10 hover:bg-white/10',
+      pending: 'bg-warning/15 text-warning ring-1 ring-warning/40 hover:bg-warning/25',
+      upcoming: 'bg-info/10 text-info ring-1 ring-info/30 hover:bg-info/20',
+      live: 'bg-primary text-primary-foreground shadow-sm hover:bg-primary/90',
+      done: 'bg-muted text-muted-foreground ring-1 ring-border hover:bg-accent',
     };
     function state(b) {
       if (b.status === 'pending' || b.status === 'cancel_requested') return 'pending'; // needs review
@@ -137,11 +133,11 @@ require __DIR__ . '/_head.php';
       hoursEl.style.setProperty('--cols', COLS);
       hoursEl.innerHTML = Array.from({ length: COLS }, (_, c) => {
         const h = FIRST + c, now = isToday && h === view.now;
-        return `<span class="text-center text-[11px] font-semibold ${now ? 'text-blue-300' : 'text-neutral-500'}">${hourLabel(h, true)}</span>`;
+        return `<span class="text-center text-[11px] font-semibold ${now ? 'text-foreground' : 'text-muted-foreground'}">${hourLabel(h, true)}</span>`;
       }).join('');
       const nowCol = view.now - FIRST;
       $('#shade').innerHTML = isToday && nowCol >= 0 && nowCol < COLS
-        ? `<i class="absolute inset-y-0 bg-blue-500/10" style="left:${nowCol / COLS * 100}%;width:${100 / COLS}%"></i>` : '';
+        ? `<i class="absolute inset-y-0 bg-muted" style="left:${nowCol / COLS * 100}%;width:${100 / COLS}%"></i>` : '';
 
       // Amenity rows with booking bars
       $('#rows').innerHTML = Object.entries(AMENITIES).map(([key, name]) => {
@@ -149,12 +145,12 @@ require __DIR__ . '/_head.php';
         const used = list.reduce((t, b) => t + b.hours, 0);
         const bars = list.map(b => `
           <button type="button" data-open="${b.id}" title="${esc(b.name)}, ${hourLabel(b.start)} – ${hourLabel(b.start + b.hours)} (${b.status})"
-            class="absolute inset-y-1.5 flex items-center gap-1.5 overflow-hidden whitespace-nowrap rounded-lg px-2.5 text-left text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-400 ${barStyle[state(b)]}"
+            class="absolute inset-y-1.5 flex items-center gap-1.5 overflow-hidden whitespace-nowrap rounded-lg px-2.5 text-left text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring ${barStyle[state(b)]}"
             style="left:calc(${(b.start - FIRST) / COLS * 100}% + 2px);width:calc(${b.hours / COLS * 100}% - 4px)">
             <span class="truncate">${esc(b.name)}</span><small class="font-medium opacity-80">${b.hours}h</small></button>`).join('');
-        return `<div class="grid h-16 grid-cols-[8rem_1fr] border-t border-white/10">
-          <div class="flex flex-col justify-center"><b class="text-[13px] font-semibold text-white">${esc(name)}</b><small class="text-xs text-neutral-500">${used} of ${COLS} hours</small></div>
-          <div class="relative" style="background-image:linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:calc(100%/${COLS}) 100%">${bars}</div></div>`;
+        return `<div class="grid h-16 grid-cols-[8rem_1fr] border-t border-border">
+          <div class="flex flex-col justify-center"><b class="text-[13px] font-semibold text-foreground">${esc(name)}</b><small class="text-xs text-muted-foreground">${used} of ${COLS} hours</small></div>
+          <div class="relative" style="background-image:linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:calc(100%/${COLS}) 100%">${bars}</div></div>`;
       }).join('');
       $('#empty').hidden = view.day.length > 0;
 
@@ -178,14 +174,14 @@ require __DIR__ . '/_head.php';
       $('#pending').innerHTML = view.pending.length ? view.pending.map(b => `
         <ui-list-item icon-tone="none" description="${esc(LABELS[b.amenity] ?? b.amenity)} · ${shortDate(b.date)} · ${hourLabel(b.start, true)} – ${hourLabel(b.start + b.hours, true)}${b.status === 'cancel_requested' ? ' · wants to cancel' : ''}">
           <ui-avatar slot="icon" size="sm" name="${esc(b.name)}"></ui-avatar>
-          <button type="button" data-open="${b.id}" class="max-w-full truncate rounded text-left font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-[var(--ui-primary)]">${esc(b.name)}</button>
+          <button type="button" data-open="${b.id}" class="max-w-full truncate rounded text-left font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-ring">${esc(b.name)}</button>
           <span slot="end" class="flex flex-col gap-1">${b.status === 'cancel_requested' ? `
             <ui-button size="sm" variant="danger" data-act="approve_cancel" data-id="${b.id}">Cancel it</ui-button>
-            <ui-button size="sm" variant="secondary" outline data-act="deny_cancel" data-id="${b.id}">Keep</ui-button>` : `
+            <ui-button size="sm" variant="secondary" data-act="deny_cancel" data-id="${b.id}">Keep</ui-button>` : `
             <ui-button size="sm" data-act="approve" data-id="${b.id}">Approve</ui-button>
             <ui-button size="sm" variant="danger" outline data-act="reject" data-id="${b.id}">Reject</ui-button>`}
           </span>
-        </ui-list-item>`).join('') : '<p class="py-6 text-center text-sm text-[var(--ui-muted)]">Nothing waiting for review.</p>';
+        </ui-list-item>`).join('') : '<p class="py-6 text-center text-sm text-muted-foreground">Nothing waiting for review.</p>';
     }
 
     // ---------- Details ----------
@@ -208,32 +204,32 @@ require __DIR__ . '/_head.php';
           ['When', `${esc(asDate(r.date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }))}<br>${hourLabel(r.start)} – ${hourLabel(r.start + r.hours)} (${r.hours} ${r.hours === 1 ? 'hour' : 'hours'})`],
           ['Resident status', r.resident === 'homeowner' ? 'Homeowner (HOA)' : 'Non-member (guest)'],
           ...(r.purpose ? [['Purpose', esc(r.purpose === 'Others' && r.purposeOther ? `Others: ${r.purposeOther}` : r.purpose)]] : []),
-          ...(r.fee > 0 ? [['Court rate', peso(r.total - r.fee)], ['Reservation fee', `${peso(r.fee)} <span class="text-xs font-normal text-[var(--ui-muted)]">non-refundable</span>`], ['Total', peso(r.total)]] : [['Rate', peso(r.total)]]),
-          ['Email', `<a class="text-[var(--ui-primary)] hover:underline" href="mailto:${esc(r.email)}">${esc(r.email)}</a>`],
-          ['Contact no.', `<a class="text-[var(--ui-primary)] hover:underline" href="tel:${esc(r.contact)}">${esc(r.contact)}</a>`],
+          ...(r.fee > 0 ? [['Court rate', peso(r.total - r.fee)], ['Reservation fee', `${peso(r.fee)} <span class="text-xs font-normal text-muted-foreground">non-refundable</span>`], ['Total', peso(r.total)]] : [['Rate', peso(r.total)]]),
+          ['Email', `<a class="text-primary underline-offset-4 hover:underline" href="mailto:${esc(r.email)}">${esc(r.email)}</a>`],
+          ['Contact no.', `<a class="text-primary underline-offset-4 hover:underline" href="tel:${esc(r.contact)}">${esc(r.contact)}</a>`],
           ['Address', esc(r.address ?? '—')],
           ...(r.status === 'cancel_requested' || r.cancelReason ? [['Cancel reason', esc(r.cancelReason || '—')]] : []),
           ['Submitted', esc(new Date(r.createdAt.replace(' ', 'T')).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }))],
         ];
-        $('#d-rows').innerHTML = rows.map(([k, v]) => `<div class="flex justify-between gap-4 border-b border-[var(--ui-border)] py-2.5 last:border-b-0"><dt class="text-[var(--ui-muted)]">${k}</dt><dd class="text-right font-semibold text-[var(--ui-text)]">${v}</dd></div>`).join('');
+        $('#d-rows').innerHTML = rows.map(([k, v]) => `<div class="flex justify-between gap-4 border-b border-border py-2.5 last:border-b-0"><dt class="text-muted-foreground">${k}</dt><dd class="text-right font-semibold text-foreground">${v}</dd></div>`).join('');
         $('#d-files').innerHTML = [['validId', 'Valid ID'], ['selfie', 'Selfie']].map(([kind, label]) => {
           const url = `<?= url('/admin/file') ?>?id=${r.id}&kind=${kind}`;
-          return `<figure class="overflow-hidden rounded-xl border border-[var(--ui-border)] bg-[var(--off)]">
+          return `<figure class="overflow-hidden rounded-lg border border-border bg-muted">
             ${r.files[kind] === 'pdf'
-              ? `<a href="${url}" target="_blank" rel="noopener" class="grid h-48 place-items-center text-sm font-semibold text-[var(--ui-primary)] hover:underline">Open PDF</a>`
+              ? `<a href="${url}" target="_blank" rel="noopener" class="grid h-48 place-items-center text-sm font-semibold text-primary underline-offset-4 hover:underline">Open PDF</a>`
               : `<a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${label} of ${esc(r.name)}" class="h-48 w-full object-contain" loading="lazy"></a>`}
-            <figcaption class="border-t border-[var(--ui-border)] px-3 py-2 text-xs text-[var(--ui-muted)]">${label}</figcaption></figure>`;
+            <figcaption class="border-t border-border px-3 py-2 text-xs text-muted-foreground">${label}</figcaption></figure>`;
         }).join('');
         $('#d-actions').innerHTML = (r.status === 'pending'
           ? `<ui-button variant="danger" outline data-act="reject" data-id="${r.id}">Reject</ui-button>
              <ui-button data-act="approve" data-id="${r.id}">Approve</ui-button>`
           : r.status === 'cancel_requested'
-          ? `<ui-button variant="secondary" outline data-act="deny_cancel" data-id="${r.id}">Keep booking</ui-button>
+          ? `<ui-button variant="secondary" data-act="deny_cancel" data-id="${r.id}">Keep booking</ui-button>
              <ui-button variant="danger" data-act="approve_cancel" data-id="${r.id}">Approve cancellation</ui-button>`
           : ['approved', 'paid'].includes(r.status)
-          ? `<a href="<?= url('/admin/reservations/view') ?>?id=${r.id}" class="inline-flex h-10 items-center rounded-xl border border-[var(--ui-border)] px-4 text-sm font-semibold text-[var(--ui-primary)] hover:bg-[var(--off)]">${r.status === 'approved' ? 'Payment details' : 'Open details'}</a>
+          ? `<a href="<?= url('/admin/reservations/view') ?>?id=${r.id}" class="btn btn-outline">${r.status === 'approved' ? 'Payment details' : 'Open details'}</a>
              <ui-button variant="danger" outline data-act="cancel" data-id="${r.id}">Cancel reservation</ui-button>` : '')
-          + `<ui-button variant="secondary" outline data-modal-close>Close</ui-button>`;
+          + `<ui-button variant="secondary" data-modal-close>Close</ui-button>`;
         if (!dialog.open) dialog.show();
       } catch (err) {
         say(err.message || 'Could not open this reservation.', true);
@@ -274,7 +270,7 @@ require __DIR__ . '/_head.php';
       if (a) return act(+a.dataset.id, a.dataset.act, a);
     });
 
-    const say = (msg, bad) => modal(msg, { type: bad ? 'danger' : 'success' });
+    const say = (msg, bad) => toast(msg, { type: bad ? 'danger' : 'success' });
 
     const move = n => { const d = asDate(date); d.setDate(d.getDate() + n); load(iso(d)); };
     $('#prev').addEventListener('click', () => move(-1));

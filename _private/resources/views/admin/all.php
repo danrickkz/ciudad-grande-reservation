@@ -59,7 +59,7 @@ require __DIR__ . '/_head.php';
           : e($total . ' ' . ($total === 1 ? 'reservation' : 'reservations') . ($q !== '' || $status !== '' || $amenity !== '' ? ' match your filters.' : ' in total, newest first.')) ?>
     </ui-page-header>
 
-    <form method="get" action="<?= $self ?>" class="flex flex-wrap items-end gap-3 rounded-2xl border border-white/10 bg-[#262626] p-4">
+    <form method="get" action="<?= $self ?>" class="card flex flex-wrap items-end gap-3 p-4">
       <ui-input class="min-w-56 flex-1" type="search" name="q" label="Search" value="<?= e($q) ?>" placeholder="Name, reference, email or phone"></ui-input>
       <?php if (!$approvals): ?>
       <ui-select name="status" label="Status">
@@ -73,7 +73,7 @@ require __DIR__ . '/_head.php';
       </ui-select>
       <ui-button type="submit">Filter</ui-button>
       <?php if ($q !== '' || $status !== '' || $amenity !== ''): ?>
-      <a href="<?= $self ?>" class="inline-flex h-10 items-center rounded-xl border border-white/10 px-4 text-sm font-semibold text-neutral-300 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">Clear</a>
+      <a href="<?= $self ?>" class="btn btn-outline">Clear</a>
       <?php endif ?>
     </form>
 
@@ -105,14 +105,14 @@ require __DIR__ . '/_head.php';
         ];
     }, $rows);
     ?>
-    <ui-table label="<?= e($title) ?>" bordered striped gridlines responsive columns="<?= e(json_encode($columns)) ?>" rows="<?= e(json_encode($tableRows)) ?>">
+    <ui-table label="<?= e($title) ?>" plain responsive columns="<?= e(json_encode($columns)) ?>" rows="<?= e(json_encode($tableRows)) ?>">
       <?php if ($approvals): ?>
-      <a slot="actions" href="<?= url('/admin/reports') ?>?set=pending" download class="inline-flex h-9 items-center gap-2 rounded-xl border border-[var(--ui-border)] px-3 text-sm font-semibold text-[var(--ui-text)] hover:bg-[var(--off)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-primary)]">
+      <a slot="actions" href="<?= url('/admin/reports') ?>?set=pending" download class="btn btn-outline btn-sm">
         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
         Download pending (.xlsx)
       </a>
       <?php endif ?>
-      <a slot="actions" href="<?= url('/admin/reports') ?>?set=approved" download class="inline-flex h-9 items-center gap-2 rounded-xl border border-[var(--ui-border)] px-3 text-sm font-semibold text-[var(--ui-text)] hover:bg-[var(--off)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-primary)]">
+      <a slot="actions" href="<?= url('/admin/reports') ?>?set=approved" download class="btn btn-outline btn-sm">
         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
         Download approved (.xlsx)
       </a>
@@ -120,14 +120,14 @@ require __DIR__ . '/_head.php';
       <?php foreach ($rows as $r): $id = (int)$r['id']; ?>
       <span slot="<?= $id ?>.status">
         <ui-badge tone="<?= $tone[$r['status']] ?>" pill><?= e(ucfirst(str_replace('_', ' ', $r['status']))) ?></ui-badge>
-        <?php if ($r['status'] === 'approved' && $r['payment_submitted_at']): ?><span class="mt-1 block text-xs text-[var(--ui-info)]">Payment to check</span><?php endif ?>
+        <?php if ($r['status'] === 'approved' && $r['payment_submitted_at']): ?><span class="mt-1 block text-xs text-info">Payment to check</span><?php endif ?>
       </span>
       <div slot="<?= $id ?>.actions" class="flex flex-wrap justify-end gap-1.5">
-        <a href="<?= url('/admin/reservations/view') . '?id=' . $id ?>" class="inline-flex h-8 items-center rounded-lg border border-[var(--ui-border)] px-3 text-xs font-semibold text-[var(--ui-text)] hover:bg-[var(--off)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-primary)]">View</a>
+        <a href="<?= url('/admin/reservations/view') . '?id=' . $id ?>" class="btn btn-outline btn-sm">View</a>
         <?php if ($approvals && $r['status'] === 'cancel_requested'): ?>
         <form method="post" action="<?= url('/admin/reservations/action') ?>">
           <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="id" value="<?= $id ?>"><input type="hidden" name="action" value="deny_cancel"><input type="hidden" name="back" value="approvals">
-          <ui-button type="submit" size="sm" variant="secondary" outline>Keep booking</ui-button>
+          <ui-button type="submit" size="sm" variant="secondary">Keep booking</ui-button>
         </form>
         <form method="post" action="<?= url('/admin/reservations/action') ?>" data-confirm-title="Approve this cancellation?" data-confirm="The time slot will open up for others and the guest will be emailed." data-confirm-label="Approve cancellation">
           <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="id" value="<?= $id ?>"><input type="hidden" name="action" value="approve_cancel"><input type="hidden" name="back" value="approvals">
@@ -149,7 +149,7 @@ require __DIR__ . '/_head.php';
 
     <?php if ($pages > 1): ?>
     <div class="flex items-center justify-between text-sm">
-      <span class="text-neutral-500">Page <?= $page ?> of <?= $pages ?></span>
+      <span class="text-muted-foreground">Page <?= $page ?> of <?= $pages ?></span>
       <ui-pagination data-server label="Pages" page="<?= $page ?>" pages="<?= $pages ?>"></ui-pagination>
     </div>
     <?php endif ?>

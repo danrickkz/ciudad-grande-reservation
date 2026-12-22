@@ -72,20 +72,20 @@ require __DIR__ . '/_head.php';
     <ui-page-header>
       <span slot="heading">Audit</span>
       Approved and paid reservations. Check each amount, payment method, account name and reference number against the bank or e-wallet records, then mark it
-        <strong class="text-neutral-200">verified</strong>, or <strong class="text-neutral-200">flag</strong> it with a note from the reservation page.
+        <strong class="text-foreground">verified</strong>, or <strong class="text-foreground">flag</strong> it with a note from the reservation page.
         If a reservation's status or payment changes later, its audit is cleared and it comes back to <em>To audit</em>.<?= $admin['is_auditor'] ? '' : ' You are viewing this page as an admin, so it is read-only.' ?>
     </ui-page-header>
 
-    <nav class="flex flex-wrap gap-2" aria-label="Audit status">
+    <nav class="inline-flex h-9 w-fit flex-wrap items-center rounded-lg bg-muted p-[3px] text-muted-foreground" aria-label="Audit status">
       <?php foreach ($tabs as $key => [$label]): $on = $key === $tab; ?>
       <a href="<?= e($link(['show' => $key, 'page' => null])) ?>" <?= $on ? 'aria-current="page"' : '' ?>
-         class="inline-flex h-9 items-center gap-2 rounded-full border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 <?= $on ? 'border-transparent bg-linear-to-br from-blue-600 to-blue-400' : 'border-white/10 bg-[#262626] text-neutral-300 hover:bg-white/5' ?>">
-        <?= e($label) ?> <ui-badge pill tone="<?= $on ? 'neutral' : 'primary' ?>"><?= (int)$counts[$key] ?></ui-badge>
+         class="inline-flex h-[calc(100%-1px)] items-center gap-1.5 rounded-md border border-transparent px-3 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 <?= $on ? 'bg-background text-foreground shadow-sm dark:border-border dark:bg-muted' : 'hover:text-foreground' ?>">
+        <?= e($label) ?> <ui-badge pill><?= (int)$counts[$key] ?></ui-badge>
       </a>
       <?php endforeach ?>
     </nav>
 
-    <form method="get" action="<?= $self ?>" class="flex flex-wrap items-end gap-3 rounded-2xl border border-white/10 bg-[#262626] p-4">
+    <form method="get" action="<?= $self ?>" class="card flex flex-wrap items-end gap-3 p-4">
       <input type="hidden" name="show" value="<?= e($tab) ?>">
       <ui-input class="min-w-56 flex-1" type="search" name="q" label="Search" value="<?= e($q) ?>" placeholder="Name, reference, email, payment ref. or account name"></ui-input>
       <ui-select name="status" label="Status">
@@ -99,7 +99,7 @@ require __DIR__ . '/_head.php';
       </ui-select>
       <ui-button type="submit">Filter</ui-button>
       <?php if ($q !== '' || $status !== '' || $amenity !== ''): ?>
-      <a href="<?= e($link(['q' => null, 'status' => null, 'amenity' => null, 'page' => null])) ?>" class="inline-flex h-10 items-center rounded-xl border border-white/10 px-4 text-sm font-semibold text-neutral-300 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">Clear</a>
+      <a href="<?= e($link(['q' => null, 'status' => null, 'amenity' => null, 'page' => null])) ?>" class="btn btn-outline">Clear</a>
       <?php endif ?>
     </form>
 
@@ -121,8 +121,8 @@ require __DIR__ . '/_head.php';
         'amount' => $pesoText((float)$r['total_amount']),
     ], $rows);
     ?>
-    <ui-table label="Reservations to audit" bordered striped gridlines responsive columns="<?= e(json_encode($columns)) ?>" rows="<?= e(json_encode($tableRows)) ?>">
-      <a slot="actions" href="<?= url('/admin/reports') ?>?set=approved" download class="inline-flex h-9 items-center gap-2 rounded-xl border border-[var(--ui-border)] px-3 text-sm font-semibold text-[var(--ui-text)] hover:bg-[var(--off)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-primary)]">
+    <ui-table label="Reservations to audit" plain responsive columns="<?= e(json_encode($columns)) ?>" rows="<?= e(json_encode($tableRows)) ?>">
+      <a slot="actions" href="<?= url('/admin/reports') ?>?set=approved" download class="btn btn-outline btn-sm">
         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
         Download audit report (.xlsx)
       </a>
@@ -131,25 +131,25 @@ require __DIR__ . '/_head.php';
         $proofBy = !$r['payment_proof_path'] ? 'No proof yet' : ($r['payment_added_by'] ? 'Proof added by ' . ($r['payment_added_by_name'] ?? 'a removed user') : 'Proof from guest'); ?>
       <span slot="<?= $id ?>.status">
         <ui-badge tone="<?= $tone[$r['status']] ?>" pill><?= e(ucfirst($r['status'])) ?></ui-badge>
-        <span class="mt-1 block text-xs text-[var(--ui-muted)]"><?= $r['status'] === 'paid' ? e('Paid ' . date('M j, g:i A', strtotime((string)$r['paid_at']))) : ($r['payment_submitted_at'] ? 'Payment to check' : 'Awaiting payment') ?></span>
+        <span class="mt-1 block text-xs text-muted-foreground"><?= $r['status'] === 'paid' ? e('Paid ' . date('M j, g:i A', strtotime((string)$r['paid_at']))) : ($r['payment_submitted_at'] ? 'Payment to check' : 'Awaiting payment') ?></span>
       </span>
       <span slot="<?= $id ?>.payment" class="block text-xs leading-5">
         <span class="block font-semibold"><?= e(PAYMENT_METHOD_LABELS[$r['payment_method'] ?? ''] ?? '—') ?></span>
         <?php if ($r['payment_reference']): ?><span class="block font-mono"><?= e($r['payment_reference']) ?></span><?php endif ?>
-        <?php if ($r['payment_account_name']): ?><span class="block text-[var(--ui-muted)]"><?= e($r['payment_account_name']) ?></span><?php endif ?>
-        <span class="block text-[var(--ui-muted)]"><?= e($proofBy) ?></span>
+        <?php if ($r['payment_account_name']): ?><span class="block text-muted-foreground"><?= e($r['payment_account_name']) ?></span><?php endif ?>
+        <span class="block text-muted-foreground"><?= e($proofBy) ?></span>
       </span>
       <span slot="<?= $id ?>.audit" class="block text-xs leading-5">
         <?php if ($r['audit_result']): ?>
         <ui-badge tone="<?= $auditTone[$r['audit_result']] ?>" pill><?= e(AUDIT_RESULTS[$r['audit_result']]) ?></ui-badge>
-        <span class="mt-1 block text-[var(--ui-muted)]"><?= e(($r['audited_by_name'] ?? 'Removed user') . ' · ' . date('M j, g:i A', strtotime((string)$r['audited_at']))) ?></span>
+        <span class="mt-1 block text-muted-foreground"><?= e(($r['audited_by_name'] ?? 'Removed user') . ' · ' . date('M j, g:i A', strtotime((string)$r['audited_at']))) ?></span>
         <?php if ($r['audit_note']): ?><span class="block max-w-56"><?= e($r['audit_note']) ?></span><?php endif ?>
         <?php else: ?>
-        <span class="text-[var(--ui-muted)]">Not audited</span>
+        <span class="text-muted-foreground">Not audited</span>
         <?php endif ?>
       </span>
       <div slot="<?= $id ?>.actions" class="flex flex-wrap justify-end gap-1.5">
-        <a href="<?= url('/admin/reservations/view') . '?id=' . $id ?>" class="inline-flex h-8 items-center rounded-lg border border-[var(--ui-border)] px-3 text-xs font-semibold text-[var(--ui-text)] hover:bg-[var(--off)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-primary)]"><?= $admin['is_auditor'] ? 'Review' : 'View' ?></a>
+        <a href="<?= url('/admin/reservations/view') . '?id=' . $id ?>" class="btn btn-outline btn-sm"><?= $admin['is_auditor'] ? 'Review' : 'View' ?></a>
         <?php if ($admin['is_auditor'] && $r['audit_result'] !== 'verified'): ?>
         <form method="post" action="<?= url('/admin/audit/action') ?>" data-confirm-title="Mark <?= e($r['reference']) ?> as verified?"
               data-confirm="Only if the amount, method, account name and reference number match the payment records." data-confirm-label="Verify">
@@ -163,7 +163,7 @@ require __DIR__ . '/_head.php';
 
     <?php if ($pages > 1): ?>
     <div class="flex items-center justify-between text-sm">
-      <span class="text-neutral-500">Page <?= $page ?> of <?= $pages ?></span>
+      <span class="text-muted-foreground">Page <?= $page ?> of <?= $pages ?></span>
       <ui-pagination data-server label="Pages" page="<?= $page ?>" pages="<?= $pages ?>"></ui-pagination>
     </div>
     <?php endif ?>

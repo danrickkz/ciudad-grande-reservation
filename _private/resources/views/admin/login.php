@@ -70,30 +70,29 @@ if (current_admin()) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Admin sign in · Ciudad Grande</title>
-  <link rel="icon" type="image/png" href="<?= url('/assets/logo/ciudad-logo.png') ?>">
-  <link rel="stylesheet" href="<?= url('/css/admin-theme.css') ?>">
-  <script type="module" src="<?= url('/assets/vendor/ui/ui.js') ?>"></script>
+<?php require __DIR__ . '/_theme.php'; ?>
   <style>
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ui-text); background: var(--off); }
+    body { margin: 0; }
     ui-auth-layout { --ui-auth-min-height: 100dvh; }
-    .brand { display: flex; align-items: center; gap: .625rem; font-weight: 650; font-size: 1.125rem; color: var(--ui-text); text-decoration: none; }
-    .brand img { width: 2.25rem; height: 2.25rem; object-fit: contain; }
-    .back { color: var(--ui-primary); font-weight: 600; text-decoration: none; }
-    .back:hover { text-decoration: underline; }
+    .brand { display: flex; align-items: center; gap: .5rem; font-weight: 600; font-size: .9375rem; color: var(--foreground); text-decoration: none; }
+    .brand img { width: 1.75rem; height: 1.75rem; object-fit: contain; }
+    .back { color: var(--muted-foreground); font-size: .875rem; font-weight: 500; text-decoration: none; }
+    .back:hover { color: var(--foreground); }
     form { display: flex; flex-direction: column; gap: 1.25rem; }
-    h1 { margin: 0; font-size: 2rem; line-height: 1.1; font-weight: 650; letter-spacing: -.035em; }
-    .lead { margin: .5rem 0 0; color: var(--ui-muted); }
-    .fine { margin: 0; color: var(--ui-muted); font-size: .8125rem; text-align: center; }
-    .promo { display: grid; place-items: center; height: 100%; padding: clamp(2rem, 6vw, 5rem); text-align: center; text-wrap: balance;
-      background: radial-gradient(70% 60% at 12% 0%, var(--light) 0%, transparent 62%), radial-gradient(60% 60% at 100% 100%, rgba(156,175,136,.55) 0%, transparent 65%), var(--off);
-      font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1.05; font-weight: 650; letter-spacing: -.04em; color: var(--ui-text); }
+    h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; font-weight: 600; letter-spacing: -.025em; }
+    .lead { margin: .375rem 0 0; color: var(--muted-foreground); font-size: .875rem; }
+    .fine { margin: 0; color: var(--muted-foreground); font-size: .8125rem; text-align: center; }
+    .promo { display: flex; flex-direction: column; justify-content: flex-end; gap: 1rem; height: 100%; box-sizing: border-box; padding: clamp(2rem, 5vw, 3.5rem);
+      background: var(--muted); color: var(--foreground); }
+    .promo blockquote { margin: 0; font-size: 1.125rem; line-height: 1.5; font-weight: 500; letter-spacing: -.01em; text-wrap: balance; }
+    .promo span { color: var(--muted-foreground); font-size: .875rem; }
   </style>
 </head>
-<body>
+<body class="bg-background font-sans text-foreground antialiased">
   <ui-auth-layout aside-position="start">
-    <span slot="brand" class="brand"><img src="<?= url('/assets/logo/ciudad-logo.png') ?>" alt="">Ciudad Grande <ui-badge tone="primary" pill>Admin</ui-badge></span>
-    <a slot="header-end" class="back" href="<?= url('/') ?>">← Back to site</a>
-    <div slot="aside" class="promo">Reservations, approvals and schedules, all in one place.</div>
+    <span slot="brand" class="brand"><img src="<?= url('/assets/logo/ciudad-logo.png') ?>" alt="">Ciudad Grande <ui-badge pill>Admin</ui-badge></span>
+    <a slot="header-end" class="back" href="<?= url('/') ?>">Back to site</a>
+    <div slot="aside" class="promo"><blockquote>“Reservations, approvals and schedules, all in one place.”</blockquote><span>Ciudad Grande Executive Village</span></div>
     <form novalidate aria-label="Admin sign in">
       <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
       <div>
@@ -103,7 +102,7 @@ if (current_admin()) {
       <ui-input id="email" label="Email" name="email" type="email" autocomplete="username" placeholder="admin@ciudadgrande.ph" required></ui-input>
       <ui-input id="password" label="Password" name="password" type="password" autocomplete="current-password" placeholder="Your password" revealable required></ui-input>
       <ui-alert class="formerr" tone="danger"></ui-alert>
-      <ui-button id="go" type="submit" size="lg">Sign in</ui-button>
+      <ui-button id="go" type="submit">Sign in</ui-button>
       <p class="fine">Admins only. Ask the system administrator if you need access.</p>
     </form>
   </ui-auth-layout>

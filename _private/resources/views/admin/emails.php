@@ -83,10 +83,10 @@ require __DIR__ . '/_head.php';
       <?php endif ?>
     </ui-page-header>
 
-    <nav class="flex gap-2" aria-label="Email status">
+    <nav class="inline-flex h-9 w-fit flex-wrap items-center rounded-lg bg-muted p-[3px] text-muted-foreground" aria-label="Email status">
       <?php foreach (['failed' => "Failed ($failedCount)", 'done' => 'Sent or skipped'] as $key => $label): $on = $key === $tab; ?>
       <a href="<?= $self . ($key === 'done' ? '?show=done' : '') ?>" <?= $on ? 'aria-current="page"' : '' ?>
-         class="inline-flex h-9 items-center rounded-full border px-4 text-sm font-semibold <?= $on ? 'border-transparent bg-linear-to-br from-blue-600 to-blue-400' : 'border-white/10 bg-[#262626] text-neutral-300 hover:bg-white/5' ?> focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"><?= e($label) ?></a>
+         class="inline-flex h-[calc(100%-1px)] items-center gap-1.5 rounded-md border border-transparent px-3 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 <?= $on ? 'bg-background text-foreground shadow-sm dark:border-border dark:bg-muted' : 'hover:text-foreground' ?>"><?= e($label) ?></a>
       <?php endforeach ?>
     </nav>
 
@@ -107,15 +107,15 @@ require __DIR__ . '/_head.php';
         'tries' => (int)$m['attempts'],
     ], $rows);
     ?>
-    <ui-table label="Emails" bordered striped gridlines responsive columns="<?= e(json_encode($columns)) ?>" rows="<?= e(json_encode($tableRows)) ?>">
+    <ui-table label="Emails" plain responsive columns="<?= e(json_encode($columns)) ?>" rows="<?= e(json_encode($tableRows)) ?>">
       <span slot="empty"><?= $tab === 'failed' ? 'No failed emails. Everything was sent.' : 'Nothing here yet.' ?></span>
       <?php foreach ($rows as $m): $id = (int)$m['id']; ?>
       <span slot="<?= $id ?>.result" class="block max-w-80 text-xs leading-5">
         <?php if ($tab === 'failed'): ?>
-        <span class="text-[var(--ui-danger)]"><?= e((string)$m['error']) ?></span><span class="block text-[var(--ui-muted)]">Last try <?= $when($m['last_attempt_at']) ?></span>
+        <span class="text-destructive"><?= e((string)$m['error']) ?></span><span class="block text-muted-foreground">Last try <?= $when($m['last_attempt_at']) ?></span>
         <?php else: ?>
         <ui-badge tone="<?= $m['status'] === 'sent' ? 'success' : 'neutral' ?>" pill><?= $m['status'] === 'sent' ? 'Sent' : 'Skipped' ?></ui-badge>
-        <span class="mt-1 block text-[var(--ui-muted)]"><?= $when($m['resolved_at']) ?><?= $m['resolved_by_name'] ? ' · ' . e($m['resolved_by_name']) : ($m['status'] === 'sent' ? ' · sent again by the site' : '') ?></span>
+        <span class="mt-1 block text-muted-foreground"><?= $when($m['resolved_at']) ?><?= $m['resolved_by_name'] ? ' · ' . e($m['resolved_by_name']) : ($m['status'] === 'sent' ? ' · sent again by the site' : '') ?></span>
         <?php if ($m['note']): ?><span class="block"><?= e($m['note']) ?></span><?php endif ?>
         <?php endif ?>
       </span>
@@ -123,7 +123,7 @@ require __DIR__ . '/_head.php';
       <div slot="<?= $id ?>.actions" class="flex flex-wrap justify-end gap-1.5">
         <form method="post" action="<?= $self ?>" data-confirm-title="Dismiss this email?" data-confirm="It will not be sent or retried. Contact the guest another way if needed." data-confirm-label="Dismiss">
           <?= $hidden('dismiss', $id) ?>
-          <ui-button type="submit" size="sm" variant="secondary" outline>Dismiss</ui-button>
+          <ui-button type="submit" size="sm" variant="secondary">Dismiss</ui-button>
         </form>
         <form method="post" action="<?= $self ?>">
           <?= $hidden('retry', $id) ?>

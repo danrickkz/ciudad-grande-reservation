@@ -8,7 +8,7 @@ $dz = $proofName ?? 'proof';
         <div class="flex flex-col gap-3">
           <ui-dropzone id="<?= $dz ?>-drop" name="<?= $dz ?>" <?= $proofRequired ? 'required' : '' ?> accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" max-size="5242880"
             heading="<?= e($proofLabel ?? 'Proof of payment') ?>: drop it here, click to choose, or paste a screenshot (Ctrl+V)" hint="Receipt or screenshot: JPG, PNG or PDF, up to 5 MB"></ui-dropzone>
-          <img id="<?= $dz ?>-preview" alt="Preview of the chosen file" class="max-h-56 max-w-full self-center rounded-xl border border-[var(--ui-border)] object-contain" hidden>
+          <img id="<?= $dz ?>-preview" alt="Preview of the chosen file" class="max-h-56 max-w-full self-center rounded-lg border border-border object-contain" hidden>
         </div>
 <script type="module"> // module: runs after ui.js has defined ui-dropzone
       (() => {

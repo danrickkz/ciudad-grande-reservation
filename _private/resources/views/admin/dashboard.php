@@ -119,19 +119,19 @@ $statusTones = array_combine(array_map(fn($s) => ucfirst(str_replace('_', ' ', $
     <ui-page-header>
       <span slot="heading">Dashboard</span>
       Here is what is happening with the amenities.
-      <a slot="actions" href="<?= url('/admin/reservations') ?>" class="inline-flex h-10 items-center rounded-xl border border-white/10 bg-[#262626] px-4 text-sm font-semibold text-neutral-200 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">Open schedule</a>
+      <a slot="actions" href="<?= url('/admin/reservations') ?>" class="btn btn-outline">Open schedule</a>
     </ui-page-header>
 
     <section class="grid grid-cols-2 gap-3.5 lg:grid-cols-4" aria-label="Key numbers">
       <?php foreach ($kpis as [$label, $value, $note]): ?>
-      <ui-card><ui-stat label="<?= e($label) ?>" value="<?= e($value) ?>" caption="<?= e($note) ?>" size="lg"></ui-stat></ui-card>
+      <ui-card><ui-stat label="<?= e($label) ?>" value="<?= e($value) ?>" caption="<?= e($note) ?>"></ui-stat></ui-card>
       <?php endforeach ?>
     </section>
 
     <section class="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]" aria-label="Charts">
       <ui-card>
         <span slot="heading">Approved revenue · 14 days</span>
-        <ui-stat value="₱<?= number_format($revTotal) ?>" size="lg"></ui-stat>
+        <ui-stat value="₱<?= number_format($revTotal) ?>"></ui-stat>
         <ui-chart class="mt-4" style="height:14rem" type="area" label="Approved revenue per day over the last 14 days" locale="en-PH"
           labels="<?= e(json_encode(array_column($rev, 'l'))) ?>"
           series="<?= e(json_encode([['label' => 'Revenue (₱)', 'values' => array_column($rev, 'v')]])) ?>"></ui-chart>
@@ -139,7 +139,7 @@ $statusTones = array_combine(array_map(fn($s) => ucfirst(str_replace('_', ' ', $
       </ui-card>
       <ui-card>
         <span slot="heading">Bookings this week</span>
-        <ui-stat value="<?= $weekTotal ?>" caption="<?= e($weekDelta) ?>" size="lg"></ui-stat>
+        <ui-stat value="<?= $weekTotal ?>" caption="<?= e($weekDelta) ?>"></ui-stat>
         <ui-bar-chart class="mt-4" style="height:12rem" label="Bookings Monday to Sunday"
           highlight="<?= (int)array_search(true, array_column($week, 2), true) ?>"
           data="<?= e(json_encode(array_map(fn($d) => ['label' => substr($d[0], 0, 1), 'value' => $d[1]], $week))) ?>"></ui-bar-chart>
@@ -147,7 +147,7 @@ $statusTones = array_combine(array_map(fn($s) => ucfirst(str_replace('_', ' ', $
     </section>
 
     <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-      <ui-table label="Recent reservations" bordered striped gridlines responsive
+      <ui-table label="Recent reservations" plain responsive
         columns="<?= e(json_encode([
             ['key' => 'reference', 'label' => 'Reference', 'type' => 'link', 'href' => 'view'],
             ['key' => 'guest', 'label' => 'Guest', 'sub' => 'resident'],
@@ -158,7 +158,7 @@ $statusTones = array_combine(array_map(fn($s) => ucfirst(str_replace('_', ' ', $
         ])) ?>"
         rows="<?= e(json_encode($tableRows)) ?>">
         <span slot="heading">Recent reservations</span>
-        <a slot="actions" href="<?= url('/admin/reservations/all') ?>" class="text-sm font-semibold text-[var(--ui-primary)] hover:underline">View all</a>
+        <a slot="actions" href="<?= url('/admin/reservations/all') ?>" class="text-sm font-semibold text-primary underline-offset-4 hover:underline">View all</a>
         <span slot="empty">No reservations yet.</span>
       </ui-table>
 
@@ -167,7 +167,7 @@ $statusTones = array_combine(array_map(fn($s) => ucfirst(str_replace('_', ' ', $
         <div class="space-y-5">
           <?php foreach ($schedule as [$amenity, $slots]): ?>
           <div>
-            <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500"><?= e($amenity) ?></p>
+            <p class="text-sm font-medium text-muted-foreground"><?= e($amenity) ?></p>
             <div class="mt-2 space-y-2">
               <?php foreach ($slots as [$from, $to, $who, $status]): ?>
               <ui-list-item variant="detail" icon-tone="none" description="<?= e($who) ?>">
@@ -175,7 +175,7 @@ $statusTones = array_combine(array_map(fn($s) => ucfirst(str_replace('_', ' ', $
                 <ui-badge slot="end" tone="<?= $tone[$status] ?>" pill><?= e(ucfirst(str_replace('_', ' ', $status))) ?></ui-badge>
               </ui-list-item>
               <?php endforeach ?>
-              <?php if (!$slots): ?><p class="text-sm text-neutral-500">Free all day</p><?php endif ?>
+              <?php if (!$slots): ?><p class="text-sm text-muted-foreground">Free all day</p><?php endif ?>
             </div>
           </div>
           <?php endforeach ?>

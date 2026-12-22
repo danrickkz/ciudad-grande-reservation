@@ -249,7 +249,7 @@ $sel = fn(string $a, string $b) => $a === $b ? 'selected' : '';
         <span slot="heading">Status</span>
         <div class="grid gap-4 sm:grid-cols-2">
           <ui-select name="status" id="status" label="Status"<?= $err('status') ?>><?php foreach (EDIT_STATUSES as $k => $t): ?><option value="<?= $k ?>" <?= $sel($v['status'], $k) ?>><?= e($t) ?></option><?php endforeach ?></ui-select>
-          <p class="self-end text-xs leading-5 text-[var(--ui-muted)]">Late or cancelled can be set back to Approved or Paid if the time is still free. Approved and unpaid gets a fresh pay-by time if the old one has passed.</p>
+          <p class="self-end text-xs leading-5 text-muted-foreground">Late or cancelled can be set back to Approved or Paid if the time is still free. Approved and unpaid gets a fresh pay-by time if the old one has passed.</p>
           <ui-input class="sm:col-span-2" data-cancelled name="cancel_reason" label="Reason for cancelling" description="Required, shown to the guest in the cancellation email" maxlength="255" value="<?= e($v['cancel_reason']) ?>"<?= $err('cancel_reason') ?>></ui-input>
         </div>
       </ui-card>
@@ -286,8 +286,8 @@ $sel = fn(string $a, string $b) => $a === $b ? 'selected' : '';
           <ui-input name="fee" id="fee" label="Reservation fee (₱)" inputmode="decimal" value="<?= e($v['fee']) ?>"<?= $err('fee') ?>></ui-input>
           <ui-stat id="total" label="Total" value="₱0.00"></ui-stat>
           <div class="flex flex-wrap items-center gap-3 sm:col-span-3">
-            <ui-button id="recalc" variant="secondary" outline size="sm">Use current rates</ui-button>
-            <span id="recalc-note" class="text-xs text-[var(--ui-muted)]">Fills the amounts from Rates for the amenity, time, hours and resident status above. The fee is only for advance bookings (date after <?= e(date('M j', strtotime($bookedOn))) ?>, the day it was booked).</span>
+            <ui-button id="recalc" variant="secondary" size="sm">Use current rates</ui-button>
+            <span id="recalc-note" class="text-xs text-muted-foreground">Fills the amounts from Rates for the amenity, time, hours and resident status above. The fee is only for advance bookings (date after <?= e(date('M j', strtotime($bookedOn))) ?>, the day it was booked).</span>
           </div>
         </div>
       </ui-card>
@@ -300,18 +300,18 @@ $sel = fn(string $a, string $b) => $a === $b ? 'selected' : '';
           <ui-select name="payment_method" label="Payment method"<?= $err('payment_method') ?>><option value="">—</option><?php foreach (PAYMENT_METHOD_LABELS as $k => $t): ?><option value="<?= $k ?>" <?= $sel($v['payment_method'], $k) ?>><?= e($t) ?></option><?php endforeach ?></ui-select>
           <ui-input name="payment_account_name" label="Account name" maxlength="150" value="<?= e($v['payment_account_name']) ?>"<?= $err('payment_account_name') ?>></ui-input>
           <ui-input name="payment_reference" label="Reference no." maxlength="60" value="<?= e($v['payment_reference']) ?>"<?= $err('payment_reference') ?>></ui-input>
-          <div class="flex flex-col justify-end gap-1 text-xs text-[var(--ui-muted)]">Current proof
+          <div class="flex flex-col justify-end gap-1 text-xs text-muted-foreground">Current proof
             <?php if ($r['payment_proof_path']): ?>
-            <a href="<?= url('/admin/file') . '?id=' . $id . '&kind=payment' ?>" target="_blank" rel="noopener" class="flex h-10 items-center gap-2 text-sm font-semibold text-[var(--ui-primary)] hover:underline">
-              View file<span class="font-normal text-[var(--ui-muted)]">· uploaded by <?= $r['payment_added_by'] ? 'an admin' : 'the guest' ?></span></a>
+            <a href="<?= url('/admin/file') . '?id=' . $id . '&kind=payment' ?>" target="_blank" rel="noopener" class="flex h-10 items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline">
+              View file<span class="font-normal text-muted-foreground">· uploaded by <?= $r['payment_added_by'] ? 'an admin' : 'the guest' ?></span></a>
             <?php else: ?><span class="flex h-10 items-center text-sm">None yet</span><?php endif ?>
           </div>
           <div class="sm:col-span-2">
-            <?php if (isset($errors['proof'])): ?><p class="mb-1 text-xs text-[var(--ui-danger)]"><?= e($errors['proof']) ?></p><?php endif ?>
-            <?php if ($errors && !isset($errors['proof']) && !empty($hasProof)): ?><p class="mb-1 text-xs text-[var(--ui-warning)]">Choose the file again: browsers drop it when the form is sent back with an error.</p><?php endif ?>
+            <?php if (isset($errors['proof'])): ?><p class="mb-1 text-xs text-destructive"><?= e($errors['proof']) ?></p><?php endif ?>
+            <?php if ($errors && !isset($errors['proof']) && !empty($hasProof)): ?><p class="mb-1 text-xs text-warning">Choose the file again: browsers drop it when the form is sent back with an error.</p><?php endif ?>
             <?php $proofRequired = false; $proofLabel = $r['payment_proof_path'] ? 'Replace proof of payment (optional)' : 'Upload proof of payment (optional)';
                   require __DIR__ . '/_proof-dropzone.php'; ?>
-            <p class="mt-1 text-xs text-[var(--ui-muted)]">Saved as uploaded by you<?= $r['payment_proof_path'] ? '. The current file is kept on the server and the replacement is shown in the edit history' : '' ?>. Set the status to Paid above if this payment is confirmed.</p>
+            <p class="mt-1 text-xs text-muted-foreground">Saved as uploaded by you<?= $r['payment_proof_path'] ? '. The current file is kept on the server and the replacement is shown in the edit history' : '' ?>. Set the status to Paid above if this payment is confirmed.</p>
           </div>
         </div>
       </ui-card>
@@ -323,7 +323,7 @@ $sel = fn(string $a, string $b) => $a === $b ? 'selected' : '';
           <ui-checkbox name="notify" value="1" <?= $v['notify'] ? 'checked' : '' ?> label="Email the guest about this change"
             description="Approved and unpaid: payment email with a new pay link. Set to Paid: confirmation. Set to Cancelled: cancellation. Otherwise: &quot;Reservation updated&quot; with the current details."></ui-checkbox>
           <div class="flex justify-end gap-2">
-            <a href="<?= $viewUrl ?>" class="inline-flex h-10 items-center rounded-xl border border-[var(--ui-border)] px-4 text-sm font-semibold text-[var(--ui-text)] hover:bg-[var(--off)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-primary)]">Cancel</a>
+            <a href="<?= $viewUrl ?>" class="btn btn-outline">Cancel</a>
             <ui-button type="submit">Save changes</ui-button>
           </div>
         </div>

@@ -1,18 +1,116 @@
-/* Admin pages: theme of the component library (assets/vendor/ui/ui.js, built by _private/tools/build-ui.sh).
-   The library reads these --ui-* variables; values follow color-scheme.css (sage, off white, terracotta). */
+/* Admin pages: shadcn/ui "neutral" look for the component library (assets/vendor/ui/ui.js, built by _private/tools/build-ui.sh).
+   Raw tokens (--background, --muted ...) follow shadcn's names; the page's Tailwind maps them to classes (bg-card,
+   text-muted-foreground ...) in admin/_theme.php. The library reads only the --ui-* variables below.
+   Dark mode: data-theme="dark" on <html>, set before paint by admin/_theme.php. */
 :root {
-  --off: #F7F5EF; --pale: #EEF1E9; --light: #DCE4D5; --sand: #E9E3D6; --forest: #26372A;
-  --ui-primary: #C47A55;
-  --ui-primary-hover: #A85F40;
-  --ui-border: var(--sand);
-  --ui-surface: #fff;
-  --ui-text: var(--forest);
-  --ui-muted: #806A59;
-  --ui-success: #4E7A55;
-  --ui-warning: #A66A1F;
-  --ui-danger: #B4443C;
-  --ui-info: #3F6E8C;
-  --ui-radius: .75rem;
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #f5f5f5;
+  --border: #e5e5e5;
+  --primary: #171717;
+  --primary-hover: #262626;
+  --primary-foreground: #fafafa;
+  --destructive: #dc2626;
+  --success: #16a34a;
+  --warning: #d97706;
+  --info: #2563eb;
+  --ring: #a3a3a3;
+  --radius: .625rem;
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / .05);
 }
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #171717;
+  --muted: #262626;
+  --muted-foreground: #a3a3a3;
+  --accent: #262626;
+  --border: #2e2e2e;
+  --primary: #e5e5e5;
+  --primary-hover: #d4d4d4;
+  --primary-foreground: #171717;
+  --destructive: #ef4444;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --info: #60a5fa;
+  --ring: #737373;
+  --shadow-xs: none;
+}
+:root, [data-theme="dark"] {
+  --ui-primary: var(--primary);
+  --ui-primary-hover: var(--primary-hover);
+  --ui-border: var(--border);
+  --ui-surface: var(--card);
+  --ui-text: var(--foreground);
+  --ui-muted: var(--muted-foreground);
+  --ui-success: var(--success);
+  --ui-warning: var(--warning);
+  --ui-danger: var(--destructive);
+  --ui-info: var(--info);
+  --ui-radius: calc(var(--radius) - 2px);
+}
+
+html { background: var(--background); color: var(--foreground); font-family: Geist, ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 /* ui-* tags stay hidden until ui.js has defined them */
 :not(:defined) { visibility: hidden; }
+
+/* ---------- Library parts, shadcn proportions ---------- */
+ui-card::part(card) { border-radius: calc(var(--radius) + 4px); box-shadow: var(--shadow-xs); }
+ui-card::part(heading) { font-size: 1rem; font-weight: 600; letter-spacing: -.01em; }
+ui-stat::part(label) { text-transform: none; letter-spacing: 0; font-size: .875rem; font-weight: 500; opacity: 1; color: var(--muted-foreground); }
+ui-stat::part(value) { letter-spacing: -.025em; }
+ui-stat::part(caption) { font-size: .8125rem; color: var(--muted-foreground); }
+ui-data-grid-item::part(label) { text-transform: none; letter-spacing: 0; font-size: .8125rem; font-weight: 400; color: var(--muted-foreground); }
+ui-table { display: block; overflow: hidden; border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); background: var(--card); box-shadow: var(--shadow-xs); }
+ui-table::part(table) { font-size: .875rem; }
+ui-table::part(head) { background: transparent; }
+ui-table::part(row) { transition: background-color .15s; }
+ui-table::part(row):hover { background: color-mix(in srgb, var(--muted) 50%, transparent); }
+ui-bar-chart { --ui-info: var(--primary); } /* solid highlighted bar, no gradient */
+ui-navbar::part(link) { font-size: .875rem; }
+ui-page-header::part(heading) { font-size: 1.875rem; line-height: 1.2; font-weight: 600; letter-spacing: -.025em; }
+ui-page-header::part(description) { color: var(--muted-foreground); }
+ui-input::part(label), ui-select::part(label) { font-size: .875rem; font-weight: 500; }
+
+/* ---------- partials/modal.php, as a shadcn alert dialog (admin only: this file is not on the public form) ---------- */
+.cg-modal { padding: 1.5rem !important; width: min(32rem, calc(100% - 2rem)) !important; border: 1px solid var(--border) !important; border-radius: var(--radius) !important;
+  background: var(--background) !important; color: var(--foreground) !important; box-shadow: 0 10px 38px -10px rgb(0 0 0 / .35) !important; text-align: left !important; }
+.cg-modal::backdrop { background: rgb(0 0 0 / .5) !important; backdrop-filter: none !important; }
+.cg-modal[open] { animation: cg-zoom .15s ease-out !important; }
+@keyframes cg-zoom { from { opacity: 0; transform: scale(.96); } }
+.cg-modal-icon { display: none !important; }
+.cg-modal h2 { font-size: 1.125rem !important; color: var(--foreground) !important; }
+.cg-modal p { font-size: .875rem !important; color: var(--muted-foreground) !important; }
+.cg-modal-field { color: var(--foreground) !important; font-weight: 500 !important; }
+.cg-modal-field textarea { border-color: var(--border) !important; border-radius: calc(var(--radius) - 2px) !important; background: transparent !important; color: var(--foreground) !important; }
+.cg-modal-field textarea:focus { outline: 3px solid color-mix(in srgb, var(--ring) 50%, transparent) !important; outline-offset: 0 !important; border-color: var(--ring) !important; }
+.cg-modal-actions { justify-content: flex-end !important; }
+.cg-btn { flex: none !important; height: 2.25rem !important; padding: 0 1rem !important; border-radius: calc(var(--radius) - 2px) !important; font-size: .875rem !important; font-weight: 500 !important; }
+.cg-btn:active { transform: none !important; }
+.cg-btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--ring) 50%, transparent) !important; }
+.cg-btn-ghost { background: var(--background) !important; border-color: var(--border) !important; color: var(--foreground) !important; box-shadow: var(--shadow-xs); }
+.cg-btn-ghost:hover { background: var(--accent) !important; }
+.cg-modal[data-type] .cg-btn-main { background: var(--primary) !important; color: var(--primary-foreground) !important; }
+.cg-modal[data-type] .cg-btn-main:hover { background: var(--primary-hover) !important; }
+.cg-modal[data-type=danger] .cg-btn-main { background: var(--destructive) !important; color: #fff !important; }
+.cg-modal[data-type=danger] .cg-btn-main:hover { background: color-mix(in srgb, var(--destructive) 90%, #000) !important; }
+
+/* ---------- Toasts (window.toast in admin/_menu.php), sonner-style ---------- */
+.toaster { position: fixed; z-index: 100; right: 1.5rem; bottom: 1.5rem; display: flex; flex-direction: column; gap: .5rem; width: min(22rem, calc(100% - 2rem)); pointer-events: none; }
+.toast { pointer-events: auto; display: flex; align-items: flex-start; gap: .625rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card); color: var(--foreground); font-size: .875rem; line-height: 1.4; box-shadow: 0 4px 12px rgb(0 0 0 / .1);
+  animation: toast-in .3s cubic-bezier(.21, 1.02, .73, 1); transition: opacity .2s, transform .2s; }
+.toast[data-leaving] { opacity: 0; transform: translateY(.5rem); }
+.toast svg { flex: none; width: 1.125rem; height: 1.125rem; margin-top: .05rem; }
+.toast[data-type=success] svg { color: var(--success); }
+.toast[data-type=danger] svg { color: var(--destructive); }
+.toast p { margin: 0; flex: 1; white-space: pre-line; }
+.toast button { flex: none; margin: -.25rem -.25rem 0 0; padding: .25rem; border: 0; border-radius: .375rem; background: none; color: var(--muted-foreground); cursor: pointer; }
+.toast button:hover { background: var(--accent); color: var(--foreground); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .toast, .cg-modal[open] { animation: none !important; transition: none; } }

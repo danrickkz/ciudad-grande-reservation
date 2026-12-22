@@ -36,11 +36,11 @@ $details = [
     ...($purpose ? [['Purpose', e($purpose)]] : []),
     ...((float)$r['reservation_fee'] > 0 ? [
         ['Court rate', e($pesoText((float)$r['total_amount'] - (float)$r['reservation_fee']))],
-        ['Reservation fee', e($pesoText((float)$r['reservation_fee'])) . ' <span class="text-xs font-normal text-[var(--ui-muted)]">non-refundable</span>'],
+        ['Reservation fee', e($pesoText((float)$r['reservation_fee'])) . ' <span class="text-xs font-normal text-muted-foreground">non-refundable</span>'],
         ['Total', e($pesoText((float)$r['total_amount']))],
     ] : [['Rate', e($pesoText((float)$r['total_amount']))]]),
-    ['Email', '<a class="text-[var(--ui-primary)] hover:underline" href="mailto:' . e($r['email']) . '">' . e($r['email']) . '</a>'],
-    ['Contact no.', '<a class="text-[var(--ui-primary)] hover:underline" href="tel:' . e($r['contact_no']) . '">' . e($r['contact_no']) . '</a>'],
+    ['Email', '<a class="text-primary underline-offset-4 hover:underline" href="mailto:' . e($r['email']) . '">' . e($r['email']) . '</a>'],
+    ['Contact no.', '<a class="text-primary underline-offset-4 hover:underline" href="tel:' . e($r['contact_no']) . '">' . e($r['contact_no']) . '</a>'],
     ['Address', e($r['address'] ?? '—')],
     ['Submitted', e(date('M j, Y g:i A', strtotime($r['created_at'])))],
     ...($r['status'] === 'cancel_requested' || $r['cancel_reason'] ? [['Cancel reason', e($r['cancel_reason'] ?: '—')]] : []),
@@ -107,15 +107,15 @@ $files = [['validId', 'Valid ID', $r['valid_id_path']], ['selfie', 'Selfie', $r[
 // Labelled values (values are HTML, escaped above) as a ui-data-grid
 $grid = function (array $rows): string {
     $out = '';
-    foreach ($rows as [$k, $v]) $out .= '<ui-data-grid-item label="' . e($k) . '"><span class="font-semibold text-[var(--ui-text)]">' . $v . '</span></ui-data-grid-item>';
+    foreach ($rows as [$k, $v]) $out .= '<ui-data-grid-item label="' . e($k) . '"><span class="font-medium text-foreground">' . $v . '</span></ui-data-grid-item>';
     return '<ui-data-grid>' . $out . '</ui-data-grid>';
 };
 // A file shown as a picture, or a link when it is a PDF
 $figure = function (string $src, string $path, string $alt, string $caption): string {
     $body = str_ends_with($path, '.pdf')
-        ? '<a href="' . e($src) . '" target="_blank" rel="noopener" class="grid h-72 place-items-center text-sm font-semibold text-[var(--ui-primary)] hover:underline">Open PDF</a>'
-        : '<a href="' . e($src) . '" target="_blank" rel="noopener" class="block bg-[var(--off)]"><img src="' . e($src) . '" alt="' . e($alt) . '" class="h-72 w-full object-contain" loading="lazy"></a>';
-    return '<figure class="overflow-hidden rounded-2xl border border-[var(--sand)] bg-white">' . $body . '<figcaption class="border-t border-[var(--sand)] px-4 py-2.5 text-xs text-[var(--ui-muted)]">' . e($caption) . '</figcaption></figure>';
+        ? '<a href="' . e($src) . '" target="_blank" rel="noopener" class="grid h-72 place-items-center text-sm font-semibold text-primary underline-offset-4 hover:underline">Open PDF</a>'
+        : '<a href="' . e($src) . '" target="_blank" rel="noopener" class="block bg-muted"><img src="' . e($src) . '" alt="' . e($alt) . '" class="h-72 w-full object-contain" loading="lazy"></a>';
+    return '<figure class="overflow-hidden rounded-lg border border-border bg-card">' . $body . '<figcaption class="border-t border-border px-4 py-2.5 text-xs text-muted-foreground">' . e($caption) . '</figcaption></figure>';
 };
 // Hidden fields of a POST to /admin/reservations/action
 $actionFields = fn(string $action) => '<input type="hidden" name="csrf" value="' . e(csrf_token()) . '"><input type="hidden" name="id" value="' . (int)$r['id'] . '"><input type="hidden" name="action" value="' . $action . '"><input type="hidden" name="back" value="view">';
@@ -130,7 +130,7 @@ $auditTone = ['verified' => 'success', 'flagged' => 'danger', 'clear' => 'neutra
       </ui-breadcrumbs>
       <div class="flex items-center gap-2">
       <?php if ($canEdit): ?>
-      <a href="<?= url('/admin/reservations/edit') . '?id=' . (int)$r['id'] ?>" class="inline-flex h-9 items-center gap-2 rounded-xl border border-white/10 bg-[#262626] px-4 text-sm font-semibold text-[var(--ui-text)] hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">
+      <a href="<?= url('/admin/reservations/edit') . '?id=' . (int)$r['id'] ?>" class="btn btn-outline">
         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
         Edit
       </a>
@@ -158,7 +158,7 @@ $auditTone = ['verified' => 'success', 'flagged' => 'danger', 'clear' => 'neutra
         </form>
       <?php elseif ($r['status'] === 'cancel_requested'): ?>
         <form method="post" action="<?= url('/admin/reservations/action') ?>">
-          <?= $actionFields('deny_cancel') ?><ui-button type="submit" variant="secondary" outline>Keep booking</ui-button>
+          <?= $actionFields('deny_cancel') ?><ui-button type="submit" variant="secondary">Keep booking</ui-button>
         </form>
         <form method="post" action="<?= url('/admin/reservations/action') ?>" data-confirm-title="Approve this cancellation?" data-confirm="The time slot will open up for others and the guest will be emailed." data-confirm-label="Approve cancellation">
           <?= $actionFields('approve_cancel') ?><ui-button type="submit" variant="danger">Approve cancellation</ui-button>
@@ -170,7 +170,7 @@ $auditTone = ['verified' => 'success', 'flagged' => 'danger', 'clear' => 'neutra
         <?php if ($canResend): ?>
         <form method="post" action="<?= url('/admin/reservations/action') ?>" data-confirm-title="Send the payment email again?"
               data-confirm="The guest gets a new pay link and a fresh deadline (24 hours for advance bookings, 1 hour for same-day, never past the start time). The old link stops working." data-confirm-label="Send payment email">
-          <?= $actionFields('resend_payment') ?><ui-button type="submit" variant="secondary" outline>Resend payment email</ui-button>
+          <?= $actionFields('resend_payment') ?><ui-button type="submit" variant="secondary">Resend payment email</ui-button>
         </form>
         <?php endif ?>
         <?php if ($r['status'] === 'approved'): ?>
@@ -182,7 +182,7 @@ $auditTone = ['verified' => 'success', 'flagged' => 'danger', 'clear' => 'neutra
       <?php elseif ($canResend): // late: deadline passed without payment ?>
         <form method="post" action="<?= url('/admin/reservations/action') ?>" data-confirm-title="Bring back this reservation and resend the payment email?"
               data-confirm="Only works if nobody has booked that time since. It goes back to Approved with a fresh deadline, and the guest gets a new pay link." data-confirm-label="Send payment email">
-          <?= $actionFields('resend_payment') ?><ui-button type="submit" variant="secondary" outline>Resend payment email</ui-button>
+          <?= $actionFields('resend_payment') ?><ui-button type="submit" variant="secondary">Resend payment email</ui-button>
         </form>
       <?php endif ?>
       </div>
@@ -192,7 +192,7 @@ $auditTone = ['verified' => 'success', 'flagged' => 'danger', 'clear' => 'neutra
 
     <?php if ($showPayment): ?>
     <section aria-label="Payment" class="space-y-3">
-      <h2 class="font-semibold text-white">Payment</h2>
+      <h2 class="font-semibold text-foreground">Payment</h2>
       <div class="grid gap-4 sm:grid-cols-2">
         <ui-card><?= $grid($payment) ?></ui-card>
         <?php $src = url('/admin/file') . '?id=' . (int)$r['id'] . '&kind=payment'; ?>
@@ -208,7 +208,7 @@ $auditTone = ['verified' => 'success', 'flagged' => 'danger', 'clear' => 'neutra
       <span slot="heading">Add proof of payment</span>
       <form method="post" action="<?= url('/admin/reservations/payment') ?>" enctype="multipart/form-data" class="space-y-4"
             data-confirm-title="Add this proof of payment?" data-confirm="<?= $r['status'] === 'approved' ? 'If “Mark as paid” is ticked, the guest gets the confirmation email right away.' : 'It will be saved under your name.' ?>" data-confirm-label="Add proof">
-        <p class="text-sm text-[var(--ui-muted)]">For a guest who paid but couldn't upload it (cash, receipt sent by Viber or email). It is saved as added by you, and the auditor sees that.</p>
+        <p class="text-sm text-muted-foreground">For a guest who paid but couldn't upload it (cash, receipt sent by Viber or email). It is saved as added by you, and the auditor sees that.</p>
         <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
         <div class="grid gap-4 sm:grid-cols-3">
           <ui-select name="method" label="Payment method" required>
@@ -230,7 +230,7 @@ $auditTone = ['verified' => 'success', 'flagged' => 'danger', 'clear' => 'neutra
 
     <?php if ($showReceipt): $src = url('/admin/file') . '?id=' . (int)$r['id'] . '&kind=receipt'; ?>
     <section aria-labelledby="receipt-h" class="space-y-3">
-      <h2 id="receipt-h" class="font-semibold text-white">Official receipt</h2>
+      <h2 id="receipt-h" class="font-semibold text-foreground">Official receipt</h2>
       <?php if ($r['receipt_path']): ?>
       <div class="grid gap-4 sm:grid-cols-2">
         <ui-card><?= $grid([['OR number', '<span class="font-mono">' . e($r['receipt_number']) . '</span>'], ['Uploaded by', e($r['receipt_added_by_name'] ?? 'Removed user')], ['Uploaded', $when($r['receipt_added_at'])]]) ?></ui-card>
@@ -241,7 +241,7 @@ $auditTone = ['verified' => 'success', 'flagged' => 'danger', 'clear' => 'neutra
       <ui-card>
         <form method="post" action="<?= url('/admin/reservations/receipt') ?>" enctype="multipart/form-data" class="space-y-4"
               data-confirm-title="<?= $r['receipt_path'] ? 'Replace the official receipt?' : 'Upload this official receipt?' ?>" data-confirm="It will be saved under your name and shown in the edit history." data-confirm-label="<?= $r['receipt_path'] ? 'Replace' : 'Upload' ?>">
-          <p class="text-sm text-[var(--ui-muted)]"><?= $r['receipt_path'] ? 'Uploaded the wrong file? Upload the correct one. The current file is kept on the server.' : 'The payment is confirmed. Upload the official receipt (OR) issued for this reservation.' ?></p>
+          <p class="text-sm text-muted-foreground"><?= $r['receipt_path'] ? 'Uploaded the wrong file? Upload the correct one. The current file is kept on the server.' : 'The payment is confirmed. Upload the official receipt (OR) issued for this reservation.' ?></p>
           <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
           <ui-input class="block max-w-xs" name="or_number" label="OR number" required maxlength="60" pattern="[A-Za-z0-9 \-]{1,60}" autocomplete="off" value="<?= e($r['receipt_number'] ?? '') ?>"></ui-input>
           <?php $proofRequired = true; $proofName = 'receipt'; $proofLabel = 'Official receipt'; require __DIR__ . '/_proof-dropzone.php'; ?>
@@ -260,23 +260,23 @@ $auditTone = ['verified' => 'success', 'flagged' => 'danger', 'clear' => 'neutra
       <p class="flex flex-wrap items-center gap-2 text-sm">
         <?php if ($r['audit_result']): ?>
         <ui-badge tone="<?= $auditTone[$r['audit_result']] ?>" pill><?= e(AUDIT_RESULTS[$r['audit_result']]) ?></ui-badge>
-        <span class="text-[var(--ui-muted)]">by <?= e($r['audited_by_name'] ?? 'a removed user') ?> on <?= $when($r['audited_at']) ?></span>
+        <span class="text-muted-foreground">by <?= e($r['audited_by_name'] ?? 'a removed user') ?> on <?= $when($r['audited_at']) ?></span>
         <?php elseif ($inAudit): ?>
         <ui-badge tone="warning" pill>Not audited</ui-badge>
-        <span class="text-[var(--ui-muted)]"><?= $audits ? 'Its last audit was cleared because the reservation or its payment changed.' : 'No one has audited this reservation yet.' ?></span>
+        <span class="text-muted-foreground"><?= $audits ? 'Its last audit was cleared because the reservation or its payment changed.' : 'No one has audited this reservation yet.' ?></span>
         <?php else: ?>
-        <span class="text-[var(--ui-muted)]">This reservation is <?= e(str_replace('_', ' ', $r['status'])) ?>, so it is no longer in the audit list.</span>
+        <span class="text-muted-foreground">This reservation is <?= e(str_replace('_', ' ', $r['status'])) ?>, so it is no longer in the audit list.</span>
         <?php endif ?>
       </p>
-      <?php if ($r['audit_note']): ?><p class="mt-3 rounded-xl bg-[var(--off)] px-4 py-3 text-sm text-[var(--ui-text)]"><?= nl2br(e($r['audit_note'])) ?></p><?php endif ?>
+      <?php if ($r['audit_note']): ?><p class="mt-3 rounded-lg bg-muted px-4 py-3 text-sm text-foreground"><?= nl2br(e($r['audit_note'])) ?></p><?php endif ?>
 
       <?php if ($auditor && $inAudit): ?>
-      <form method="post" action="<?= url('/admin/audit/action') ?>" class="mt-5 space-y-3 border-t border-[var(--ui-border)] pt-5">
+      <form method="post" action="<?= url('/admin/audit/action') ?>" class="mt-5 space-y-3 border-t border-border pt-5">
         <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><input type="hidden" name="back" value="view">
         <ui-input name="note" label="Note" description="Required to flag: say what doesn't match" multiline rows="2" maxlength="255" value="<?= e($r['audit_note'] ?? '') ?>"></ui-input>
         <div class="flex flex-wrap justify-end gap-2">
           <?php if ($r['audit_result']): ?>
-          <ui-button type="submit" name="result" value="clear" variant="secondary" outline>Clear audit</ui-button>
+          <ui-button type="submit" name="result" value="clear" variant="secondary">Clear audit</ui-button>
           <?php endif ?>
           <ui-button type="submit" name="result" value="flagged" variant="danger" outline>Flag</ui-button>
           <ui-button type="submit" name="result" value="verified" variant="success">Verify</ui-button>
@@ -285,8 +285,8 @@ $auditTone = ['verified' => 'success', 'flagged' => 'danger', 'clear' => 'neutra
       <?php endif ?>
 
       <?php if ($audits): ?>
-      <details class="mt-5 border-t border-[var(--ui-border)] pt-4 text-sm" <?= $auditor ? '' : 'open' ?>>
-        <summary class="cursor-pointer font-semibold text-[var(--ui-text)]">Audit history (<?= count($audits) ?>)</summary>
+      <details class="mt-5 border-t border-border pt-4 text-sm" <?= $auditor ? '' : 'open' ?>>
+        <summary class="cursor-pointer font-semibold text-foreground">Audit history (<?= count($audits) ?>)</summary>
         <ui-timeline class="mt-3 block" label="Audit history">
           <?php foreach ($audits as $a): $at = $auditTone[$a['result']] ?? 'neutral'; ?>
           <ui-timeline-item tone="<?= $at ?>">
@@ -309,10 +309,10 @@ $auditTone = ['verified' => 'success', 'flagged' => 'danger', 'clear' => 'neutra
         <ui-timeline-item tone="primary">
           <span slot="heading"><?= e($ed['editor_name'] ?? 'Removed user') ?></span>
           <span slot="meta"><?= $when($ed['created_at']) ?></span>
-          <p class="text-[var(--ui-text)]"><?= e($ed['reason']) ?></p>
-          <ul class="mt-2 space-y-0.5 text-xs text-[var(--ui-muted)]">
+          <p class="text-foreground"><?= e($ed['reason']) ?></p>
+          <ul class="mt-2 space-y-0.5 text-xs text-muted-foreground">
             <?php foreach (json_decode($ed['changes'], true) ?: [] as $k => [$old, $new]): ?>
-            <li><span class="text-[var(--ui-muted)]"><?= e(EDIT_FIELD_LABELS[$k] ?? $k) ?>:</span> <span class="line-through decoration-[var(--ui-muted)]"><?= e($editValue($k, $old)) ?></span> → <span class="text-[var(--ui-text)]"><?= e($editValue($k, $new)) ?></span></li>
+            <li><span class="text-muted-foreground"><?= e(EDIT_FIELD_LABELS[$k] ?? $k) ?>:</span> <span class="line-through decoration-muted-foreground"><?= e($editValue($k, $old)) ?></span> → <span class="text-foreground"><?= e($editValue($k, $new)) ?></span></li>
             <?php endforeach ?>
           </ul>
         </ui-timeline-item>
@@ -322,7 +322,7 @@ $auditTone = ['verified' => 'success', 'flagged' => 'danger', 'clear' => 'neutra
     <?php endif ?>
 
     <section aria-label="Verification" class="space-y-3">
-      <h2 class="font-semibold text-white">Verification</h2>
+      <h2 class="font-semibold text-foreground">Verification</h2>
       <div class="grid gap-4 sm:grid-cols-2">
         <?php foreach ($files as [$kind, $label, $path]): ?>
         <?= $figure(url('/admin/file') . '?id=' . (int)$r['id'] . '&kind=' . $kind, $path, "$label of {$r['full_name']}", $label) ?>

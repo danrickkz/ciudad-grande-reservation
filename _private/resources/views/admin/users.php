@@ -114,10 +114,10 @@ $hidden = fn(string $action, int $id) => '<input type="hidden" name="csrf" value
   <main class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-7">
     <ui-page-header>
       <span slot="heading">Users</span>
-      Who can sign in to the admin. <strong class="text-neutral-200">Admins</strong> can do everything, including Users, Rates and reading the Audit page. <strong class="text-neutral-200">Staff</strong> can do the daily work: approvals, schedule, reservations, payments and reports. <strong class="text-neutral-200">Auditors</strong> work from the Audit page: they check approved and paid reservations, mark them verified or flagged, and can edit a reservation's details and status (every edit is logged with a reason). Admins can edit reservations too. Disabled users can't sign in, and anyone signed in is signed out at once.
+      Who can sign in to the admin. <strong class="text-foreground">Admins</strong> can do everything, including Users, Rates and reading the Audit page. <strong class="text-foreground">Staff</strong> can do the daily work: approvals, schedule, reservations, payments and reports. <strong class="text-foreground">Auditors</strong> work from the Audit page: they check approved and paid reservations, mark them verified or flagged, and can edit a reservation's details and status (every edit is logged with a reason). Admins can edit reservations too. Disabled users can't sign in, and anyone signed in is signed out at once.
     </ui-page-header>
 
-    <ui-table label="Users" bordered striped gridlines responsive columns="<?= e(json_encode($columns)) ?>" rows="<?= e(json_encode($tableRows)) ?>">
+    <ui-table label="Users" plain responsive columns="<?= e(json_encode($columns)) ?>" rows="<?= e(json_encode($tableRows)) ?>">
       <?php foreach ($users as $u): $id = (int)$u['id']; $self = $id === $admin['id']; $lock = $self ? ' disabled title="You can\'t change your own access"' : ''; ?>
       <span slot="<?= $id ?>.name" class="flex items-center gap-2 font-semibold <?= $u['is_active'] ? '' : 'opacity-60' ?>">
         <ui-avatar size="sm" name="<?= e($u['full_name']) ?>"></ui-avatar><?= e($u['full_name']) ?><?= $self ? ' <ui-badge pill>You</ui-badge>' : '' ?>
@@ -132,7 +132,7 @@ $hidden = fn(string $action, int $id) => '<input type="hidden" name="csrf" value
           <?php foreach (ROLES as $key => $label): ?><option value="<?= $key ?>" <?= ($u['role'] ?? 'staff') === $key ? 'selected' : '' ?>><?= $label ?></option><?php endforeach ?>
         </ui-select>
       </form>
-      <a slot="<?= $id ?>.edit" href="<?= url('/admin/users') ?>?edit=<?= $id ?>#user-form" aria-label="Edit <?= e($u['full_name']) ?>" class="inline-flex h-8 items-center rounded-lg border border-[var(--ui-border)] px-3 text-xs font-semibold text-[var(--ui-text)] hover:bg-[var(--off)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-primary)]">Edit</a>
+      <a slot="<?= $id ?>.edit" href="<?= url('/admin/users') ?>?edit=<?= $id ?>#user-form" aria-label="Edit <?= e($u['full_name']) ?>" class="btn btn-outline btn-sm">Edit</a>
       <?php endforeach ?>
     </ui-table>
 
@@ -149,7 +149,7 @@ $hidden = fn(string $action, int $id) => '<input type="hidden" name="csrf" value
         </div>
         <div class="flex flex-wrap items-end justify-between gap-3">
           <?php if ($editing): ?>
-          <a href="<?= url('/admin/users') ?>" class="text-sm font-semibold text-[var(--ui-text)] underline underline-offset-4">Cancel</a>
+          <a href="<?= url('/admin/users') ?>" class="text-sm font-semibold text-foreground underline underline-offset-4">Cancel</a>
           <?php else: ?>
           <ui-select name="role" label="Role">
             <?php foreach (['staff' => 'Staff', 'admin' => 'Admin (manages users and rates)', 'auditor' => 'Auditor (Audit page, edits reservations)'] as $key => $label): ?>

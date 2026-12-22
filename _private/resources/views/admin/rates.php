@@ -69,7 +69,7 @@ require __DIR__ . '/_head.php';
           <ui-input type="number" inputmode="numeric" name="rates[<?= e($key) ?>][<?= $col ?>]" label="<?= e($label) ?>" value="<?= e($value($key, $col)) ?>"<?= isset($errors[$key]) ? ' status="error"' : '' ?>></ui-input>
           <?php endforeach ?>
         </div>
-        <?php if (isset($errors[$key])): ?><p class="mt-3 text-sm text-[var(--ui-danger)]"><?= e($errors[$key]) ?></p><?php endif ?>
+        <?php if (isset($errors[$key])): ?><p class="mt-3 text-sm text-destructive"><?= e($errors[$key]) ?></p><?php endif ?>
       </ui-card>
       <?php endforeach ?>
       <div class="flex justify-end">
