@@ -816,6 +816,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const body = await res.json().catch(() => ({}));
       if (res.status === 409) { bookedKey = ''; loadBooked(); } // someone took the slot meanwhile: show it as booked
       if (!res.ok) throw new Error(body.error || 'We could not submit your reservation. Please try again.');
+      // A 200 that isn't our JSON (host error or security page) saved nothing: never show it as submitted
+      if (!body.reference) throw new Error('We could not confirm your reservation. Please reload the page and try again.');
       showDone(body.reference, body.cancelUrl);
     } catch (err) {
       modal(err instanceof TypeError ? 'Network error. Please check your connection and try again.' : err.message, { type: 'danger', title: 'Reservation not submitted' });

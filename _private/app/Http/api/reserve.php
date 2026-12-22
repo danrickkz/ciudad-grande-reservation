@@ -197,11 +197,29 @@ $release();
 
 // "Received" email with the guest's private cancel link (no account needed). A failed email never fails the booking.
 // shortcut: no admin notice for new bookings yet (spec section 8, step 5); they show up in Approvals
-require __DIR__ . '/../../mailer.php';
-require __DIR__ . '/../../reservation-mail.php';
-$cancelUrl = new_cancel_link($conn, $id, $reference);
-$q = $conn->prepare('SELECT * FROM reservations WHERE id = ?');
-$q->bind_param('i', $id);
-$q->execute();
-send_reservation_mail($q->get_result()->fetch_assoc(), 'received', $cancelUrl);
-respond(201, ['reference' => $reference, 'totalAmount' => $total, 'reservationFee' => $fee, 'status' => 'pending', 'cancelUrl' => $cancelUrl]);
+// The booking is already saved: nothing below may turn it into an error, or the guest retries and hits their own slot (409).
+$cancelUrl = null;
+try {
+    require __DIR__ . '/../../mailer.php';
+    require __DIR__ . '/../../reservation-mail.php';
+    $cancelUrl = new_cancel_link($conn, $id, $reference);
+} catch (Throwable $e) {
+    error_log("reserve: $reference saved, cancel link failed: " . $e->getMessage());
+}
+
+// Answer the guest first, then send the email, so a slow SMTP server can't hit the time limit before the reply
+http_response_code(201);
+echo json_encode(['reference' => $reference, 'totalAmount' => $total, 'reservationFee' => $fee, 'status' => 'pending', 'cancelUrl' => $cancelUrl]);
+ignore_user_abort(true);
+if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+// shortcut: without PHP-FPM the email still runs before the reply is sent; move it to a queue if timeouts show up
+if ($cancelUrl) {
+    try {
+        $q = $conn->prepare('SELECT * FROM reservations WHERE id = ?');
+        $q->bind_param('i', $id);
+        $q->execute();
+        send_reservation_mail($q->get_result()->fetch_assoc(), 'received', $cancelUrl);
+    } catch (Throwable $e) {
+        error_log("reserve: $reference saved, received email failed: " . $e->getMessage());
+    }
+}
