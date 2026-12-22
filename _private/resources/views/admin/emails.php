@@ -72,9 +72,8 @@ require __DIR__ . '/_head.php';
 ?>
   <main class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-7">
     <ui-page-header>
-      <span slot="heading">Failed emails</span>
-      Emails that could not be sent. A retry sends the email as the reservation is <em>now</em>: a payment email gets a new pay link and a fresh deadline,
-          and an email that no longer fits (for example a payment email for a reservation that was since cancelled) is skipped instead of sent.
+      <span slot="heading">Failed emails <?= $info('How retrying works', '<p>A retry sends the email as the reservation is <em>now</em>:</p><ul><li>A payment email gets a new pay link and a fresh deadline.</li><li>An email that no longer fits (for example a payment email for a reservation that was since cancelled) is skipped instead of sent.</li></ul>') ?></span>
+      Emails that could not be sent.
       <?php if ($tab === 'failed' && $failedCount): ?>
       <form slot="actions" method="post" action="<?= $self ?>" data-confirm-title="Retry all failed emails?" data-confirm="Sends up to <?= RETRY_BATCH ?> at a time, oldest first. Payment emails get a fresh deadline." data-confirm-label="Retry all">
         <?= $hidden('retry_all') ?>

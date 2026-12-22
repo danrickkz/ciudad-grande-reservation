@@ -6,6 +6,14 @@ if (!isset($admin, $title)) { http_response_code(404); exit; } // not a page of 
 $tone = ['pending' => 'warning', 'approved' => 'info', 'paid' => 'success', 'late' => 'warning', 'rejected' => 'danger', 'cancelled' => 'neutral', 'cancel_requested' => 'danger'];
 $hourText = fn(int $h) => date('g:i A', mktime($h, 0));
 $pesoText = fn(float $n) => $n > 0 ? '₱' . number_format($n) : 'Free';
+// Tap-to-open help next to a page title: an (i) button and its popover (placed under the button by _menu.php).
+// $html is markup written in the page itself, never user input.
+$info = function (string $label, string $html): string {
+    static $n = 0;
+    $id = 'info-' . ++$n;
+    return '<button type="button" class="info-btn" popovertarget="' . $id . '" aria-label="' . e($label) . '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>'
+        . '<span popover id="' . $id . '" class="info-pop" role="note"><b>' . e($label) . '</b>' . $html . '</span>';
+};
 // Navbar links as [route, label]. Auditors only get Audit; staff get everything but Audit, Rates and Users.
 $navLinks = $admin['is_auditor'] ? [['/admin/audit', 'Audit']] : [
     ['/admin', 'Dashboard'], ['/admin/approvals', 'Approvals'], ['/admin/reservations', 'Schedule'], ['/admin/reservations/all', 'All reservations'],

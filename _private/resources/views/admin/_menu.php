@@ -28,6 +28,14 @@ require ROOT . '/resources/views/partials/modal.php';
   toast(<?= json_encode((string)$toast['text'], JSON_HEX_TAG) ?>, { type: <?= json_encode($toast['ok'] ? 'success' : 'danger') ?> });
 <?php endif ?>
 
+  // Info popovers ($info in _head.php): open under their (i) button, kept inside the screen; scrolling closes them
+  document.querySelectorAll('.info-pop').forEach(p => p.addEventListener('toggle', e => {
+    if (e.newState !== 'open') return;
+    const b = document.querySelector(`[popovertarget="${p.id}"]`).getBoundingClientRect();
+    p.style.left = Math.max(8, Math.min(b.left, innerWidth - p.offsetWidth - 8)) + 'px';
+    p.style.top = Math.min(b.bottom + 8, innerHeight - p.offsetHeight - 8) + 'px';
+  }));
+  addEventListener('scroll', () => document.querySelectorAll('.info-pop:popover-open').forEach(p => p.hidePopover()), { passive: true });
   // <ui-pagination data-server>: pages come from the server, so reload with ?page=N, keeping the filters
   document.querySelectorAll('ui-pagination[data-server]').forEach(p => p.addEventListener('page-change', e => {
     const u = new URL(location.href);

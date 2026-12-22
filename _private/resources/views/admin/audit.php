@@ -70,7 +70,7 @@ require __DIR__ . '/_head.php';
 ?>
   <main class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-7">
     <ui-page-header>
-      <span slot="heading">Audit</span>
+      <span slot="heading">Audit <?= $info('How auditing works', '<ol><li>Check each amount, payment method, account name and reference number against the bank or e-wallet records.</li><li>Mark it <strong>verified</strong>, or <strong>flag</strong> it with a note from the reservation page.</li><li>If a reservation\'s status or payment changes later, its audit is cleared and it comes back to <em>To audit</em>.</li></ol>') ?></span>
       <?php if (!$admin['is_auditor']): ?><ui-badge slot="meta" pill>Read-only for admins</ui-badge><?php endif ?>
       Check approved and paid reservations against the bank and e-wallet records.
       <a slot="actions" href="<?= url('/admin/reports') ?>?set=approved" download class="btn btn-outline">
@@ -89,19 +89,6 @@ require __DIR__ . '/_head.php';
       </a>
       <?php endforeach ?>
     </section>
-
-    <details class="card group px-5 py-4 text-sm">
-      <summary class="flex cursor-pointer list-none items-center gap-2 font-medium [&::-webkit-details-marker]:hidden">
-        <svg class="size-4 text-muted-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-        How auditing works
-        <svg class="ml-auto size-4 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </summary>
-      <ol class="mt-3 list-decimal space-y-1 pl-10 text-muted-foreground">
-        <li>Check each amount, payment method, account name and reference number against the bank or e-wallet records.</li>
-        <li>Mark it <strong class="font-medium text-foreground">verified</strong>, or <strong class="font-medium text-foreground">flag</strong> it with a note from the reservation page.</li>
-        <li>If a reservation's status or payment changes later, its audit is cleared and it comes back to <em>To audit</em>.</li>
-      </ol>
-    </details>
 
     <form method="get" action="<?= $self ?>" class="flex flex-wrap items-end gap-3">
       <input type="hidden" name="show" value="<?= e($tab) ?>">

@@ -55,8 +55,8 @@ require __DIR__ . '/_head.php';
 ?>
   <main class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-7">
     <ui-page-header>
-      <span slot="heading">Rates</span>
-      Rates are pesos per hour. The reservation fee is charged once per booking, by the period the booking starts in, and is waived for same-day bookings. Day is 8:00 AM – 6:00 PM, night is after 6:00 PM. Enter 0 for free. Leave a whole row blank to show that amenity as “Coming soon”. Changes apply to new reservations only.
+      <span slot="heading">Rates <?= $info('How rates work', '<ul><li>Rates are pesos per hour. Day is 8:00 AM – 6:00 PM, night is after 6:00 PM.</li><li>The reservation fee is charged once per booking, by the period the booking starts in, and is waived for same-day bookings.</li><li>Enter 0 for free. Leave a whole row blank to show that amenity as “Coming soon”.</li><li>Changes apply to new reservations only.</li></ul>') ?></span>
+      Pesos per hour and the reservation fee, per amenity.
     </ui-page-header>
 
     <form method="post" action="<?= url('/admin/rates') ?>" class="space-y-4">
