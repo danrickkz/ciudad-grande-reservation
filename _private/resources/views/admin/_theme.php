@@ -7,7 +7,7 @@ if (!defined('ROOT')) { http_response_code(404); exit; } // not a page of its ow
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
-  <link rel="stylesheet" href="<?= url('/css/admin-theme.css') ?>">
+  <link rel="stylesheet" href="<?= url('/css/admin-theme.css') ?>?v=<?= @filemtime(dirname(ROOT) . '/css/admin-theme.css') ?: 1 ?>"><!-- ?v: a new file after each deploy, never a cached old one -->
   <script>
     // Saved choice (theme toggle in _head.php), else the device setting
     (() => {
