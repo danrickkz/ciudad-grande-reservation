@@ -165,7 +165,8 @@ require __DIR__ . '/_head.php';
       const hrs = Array.from({ length: COLS }, (_, c) => FIRST + c);
       const counts = hrs.map(h => view.day.filter(b => b.start <= h && h < b.start + b.hours).length);
       const peak = Math.max(...counts);
-      $('#hours-chart').data = hrs.map((h, i) => ({ label: hourLabel(h, true), value: counts[i] }));
+      const narrow = matchMedia('(max-width: 40rem)').matches; // 15 hour labels don't fit a phone: label every other one
+      $('#hours-chart').data = hrs.map((h, i) => ({ label: narrow && i % 2 ? '' : hourLabel(h, true), value: counts[i] }));
       $('#hours-chart').highlight = peak ? counts.indexOf(peak) : -1;
       $('#h-chip').textContent = peak ? `Peak ${hourLabel(hrs[counts.indexOf(peak)])}` : 'No bookings';
 

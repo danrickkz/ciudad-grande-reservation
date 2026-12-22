@@ -74,7 +74,7 @@ $perRev = array_column(one($conn,
 $rev = [];
 for ($i = 0; $i < 14; $i++) {
     $d = $from->modify("+$i days");
-    $rev[] = ['l' => $d->format('M j'), 'v' => (float)($perRev[$d->format('Y-m-d')] ?? 0)];
+    $rev[] = ['l' => $d->format($d->format('j') === '1' ? 'M j' : 'j'), 'v' => (float)($perRev[$d->format('Y-m-d')] ?? 0)];
 }
 $revTotal = array_sum(array_column($rev, 'v'));
 

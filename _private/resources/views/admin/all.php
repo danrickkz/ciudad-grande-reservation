@@ -118,7 +118,7 @@ require __DIR__ . '/_head.php';
       </a>
       <span slot="empty"><?= $approvals ? 'Nothing waiting for review.' : 'No reservations found.' ?></span>
       <?php foreach ($rows as $r): $id = (int)$r['id']; ?>
-      <span slot="<?= $id ?>.status" class="text-center">
+      <span slot="<?= $id ?>.status" class="text-center max-sm:text-left">
         <ui-badge tone="<?= $tone[$r['status']] ?>" pill><?= e(ucfirst(str_replace('_', ' ', $r['status']))) ?></ui-badge>
         <?php if ($r['status'] === 'approved' && $r['payment_submitted_at']): ?><span class="mt-1 block text-xs text-info">Payment to check</span><?php endif ?>
       </span>

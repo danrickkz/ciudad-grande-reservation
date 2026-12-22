@@ -24,99 +24,77 @@ $rates = load_rates($conn);
     }
   </style>
 
-<!-- ============================================================
-  Paste this whole block just before </head> in your reservation form.
-  It leaves your HTML and JavaScript untouched and layers on:
-  sage/terracotta theme, a large hero heading, smooth animations.
-============================================================ -->
-
-<!-- 1. Remap Tailwind's colours to the sage palette (white = forest text, blue = terracotta) -->
+<!-- shadcn-style theme in the brand's terracotta (the admin uses the neutral version, css/admin-theme.css) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
 <style type="text/tailwindcss">
-  @theme {
-    --color-white: #26372A;
-    --color-neutral-100: #26372A;
-    --color-neutral-200: #26372A;
-    --color-neutral-300: #4F5C4C;
-    --color-neutral-400: #806A59;
-    --color-neutral-500: #8F7B6A;
-    --color-neutral-600: #B9BFB2;
-    --color-blue-300: #A85F40;
-    --color-blue-400: #D18B68;
-    --color-blue-500: #A85F40;
-    --color-blue-600: #C47A55;
-    --color-red-400: #B4443C;
-    --color-red-500: #B4443C;
-    --color-green-400: #4E7A55;
-    --color-green-500: #5E8A62;
-    --color-green-600: #4E7A55;
-    --color-amber-300: #A66A1F;
+  @theme inline {
+    --font-sans: Geist, ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, monospace;
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-border: var(--border);
+    --color-primary: var(--primary);
+    --color-primary-hover: var(--primary-hover);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-destructive: var(--destructive);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-ring: var(--ring);
   }
 </style>
-
-<!-- 2. Surfaces, hero and motion -->
 <style>
-  :root{--sage:#9CAF88;--off:#F7F5EF;--pale:#EEF1E9;--light:#DCE4D5;--sand:#E9E3D6;--forest:#26372A;--terra:#C47A55;--ease:cubic-bezier(.22,1,.36,1)}
-  html{scroll-behavior:smooth}
+  :root{--background:#fafaf9;--foreground:#1c1917;--card:#fff;--muted:#f5f5f4;--muted-foreground:#78716c;--accent:#f5f5f4;--border:#e7e5e4;
+    --primary:#C47A55;--primary-hover:#A85F40;--primary-foreground:#fff;--destructive:#dc2626;--success:#16a34a;--warning:#b45309;--ring:#C47A55;
+    --ease:cubic-bezier(.22,1,.36,1)}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
 
-  /* Surfaces: replace the hard-coded dark greys */
-  body{background:linear-gradient(180deg,var(--off),var(--pale) 60%,var(--light))!important;background-attachment:fixed!important;color:#4F5C4C!important}
-  [class*="bg-[#262626]"]{background:#fff!important;border-color:var(--sand)!important;box-shadow:0 18px 48px rgba(38,55,42,.12)!important}
-  [class*="bg-[#212121]"]{background:var(--pale)!important}
-  [class*="bg-[#1f1f1f]"],.field{background:#fff!important}
-  .field{border-color:#D9DFD2!important}
-  .zone:not([data-active=true]){background:var(--off)!important;border-color:#C9D2C0!important}
-  .zone{transition:transform .4s var(--ease),border-color .3s,background .3s!important}
-  .zone:hover{transform:translateY(-2px)}
-  /* Anything that sits on terracotta or a selected state keeps white text */
-  [aria-pressed=true],#submit,#bar-submit,.pick,header span.grid{color:#fff!important}
   /* Phone total bar: slides away while the real Submit button is on screen and after submitting */
-  #mobile-bar{transition:transform .35s var(--ease);box-shadow:0 -8px 24px rgba(38,55,42,.12)!important}
+  #mobile-bar{transition:transform .35s var(--ease);box-shadow:0 -4px 16px rgb(0 0 0 / .06)}
   #mobile-bar[data-off]{transform:translateY(110%)}
   body:has(#reserve[hidden]) #mobile-bar{display:none}
-  [data-added=true]{color:#fff!important}
 
-  /* Larger hero heading (injected by the script below) */
-  .rs-hero{max-width:72rem;margin:0 auto;padding:clamp(2.5rem,7vw,5.5rem) .5rem clamp(2rem,5vw,3.5rem)}
-  .rs-hero small{display:inline-block;font-size:.85rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
-  .rs-hero h1{margin:.75rem 0 0;font-size:clamp(2.75rem,7vw,5.75rem);line-height:1;font-weight:600;letter-spacing:-.045em;color:var(--forest)}
-  .rs-hero p{margin:1.25rem 0 0;max-width:36rem;font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.7;color:#4F5C4C}
+  /* Hero heading (injected by the script below) */
+  .rs-hero{padding:clamp(1rem,5vw,3rem) 0 clamp(1.5rem,4vw,2.5rem)}
+  .rs-hero h1{margin:0;font-size:clamp(1.875rem,5vw,3rem);line-height:1.1;font-weight:600;letter-spacing:-.035em;color:var(--foreground);text-wrap:balance}
+  .rs-hero p{margin:.75rem 0 0;max-width:36rem;font-size:clamp(.95rem,1.4vw,1.075rem);line-height:1.6;color:var(--muted-foreground)}
   main:has(#reserve[hidden]) .rs-hero{display:none}
 
   /* Entrance animations */
-  @keyframes rs-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @keyframes rs-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
   @keyframes rs-pop{50%{transform:scale(1.06)}}
-  header,.rs-hero small,.rs-hero h1,.rs-hero p{animation:rs-rise .9s var(--ease) both}
-  .rs-hero small{animation-delay:.1s}.rs-hero h1{animation-delay:.2s}.rs-hero p{animation-delay:.3s}
-  #reserve{animation:rs-rise 1s .4s var(--ease) both}
-  #reserve>div>fieldset{animation:rs-rise .8s var(--ease) both}
-  #reserve>div>fieldset:nth-child(1){animation-delay:.55s}
-  #reserve>div>fieldset:nth-child(2){animation-delay:.65s}
-  #reserve>div>fieldset:nth-child(3){animation-delay:.75s}
-  #reserve>div>fieldset:nth-child(4){animation-delay:.85s}
-  #reserve>div>fieldset:nth-child(n+5){animation-delay:.95s}
-  #reserve>aside{animation:rs-rise .9s .7s var(--ease) both}
+  .rs-hero h1,.rs-hero p{animation:rs-rise .7s var(--ease) both}
+  .rs-hero p{animation-delay:.08s}
+  #reserve{animation:rs-rise .8s .15s var(--ease) both}
 
-  /* Interactions */
-  button,.choice,.field,a{transition:background-color .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease)}
-  .choice:hover{transform:translateY(-2px)}
-  #days button:enabled:hover{transform:scale(1.1)}
-  #days button[aria-pressed=true]{transform:scale(1.08)}
-  #slots button:enabled:hover{transform:translateY(-2px)}
   /* Slot status: green = available, red = already reserved */
-  #slots button:enabled:not([aria-pressed=true]):not([data-range]){background:#E3EEDF;border-color:#5E8A62;color:#3F6B45}
-  #slots button:enabled:not([aria-pressed=true]):not([data-range]):hover{background:#D2E4CC}
-  #slots button[data-taken]{background:#F6E1DE;border-color:#D9A39D;color:#B4443C;text-decoration:line-through}
-  #submit:enabled:hover,.pick:hover{transform:translateY(-2px)}
-  #submit:enabled:hover{box-shadow:0 12px 28px rgba(196,122,85,.4)}
-  .field:focus{box-shadow:0 0 0 4px rgba(196,122,85,.15)}
+  #slots button:enabled:not([aria-pressed=true]):not([data-range]){background:color-mix(in srgb,var(--success) 8%,#fff);border-color:color-mix(in srgb,var(--success) 45%,#fff);color:#166534}
+  #slots button:enabled:not([aria-pressed=true]):not([data-range]):hover{background:color-mix(in srgb,var(--success) 14%,#fff)}
+  #slots button[data-taken]{background:color-mix(in srgb,var(--destructive) 7%,#fff);border-color:color-mix(in srgb,var(--destructive) 35%,#fff);color:var(--destructive);text-decoration:line-through}
 
   /* Re-played only when the date or month changes (script toggles these) */
-  #slots[data-enter] button{animation:rs-rise .5s var(--ease) both}
-  #slots[data-enter] button:nth-child(3n+2){animation-delay:60ms}
-  #slots[data-enter] button:nth-child(3n){animation-delay:120ms}
-  #days[data-enter] button{animation:rs-rise .45s var(--ease) both}
+  #slots[data-enter] button{animation:rs-rise .4s var(--ease) both}
+  #slots[data-enter] button:nth-child(3n+2){animation-delay:40ms}
+  #slots[data-enter] button:nth-child(3n){animation-delay:80ms}
+  #days[data-enter] button{animation:rs-rise .35s var(--ease) both}
   #total.rs-bump{display:inline-block;animation:rs-pop .45s var(--ease)}
-  .err:not(:empty){animation:rs-rise .35s var(--ease)}
+
+  /* partials/modal.php dialogs (policy, errors) as shadcn alert dialogs in the brand colour */
+  .cg-modal{padding:1.5rem!important;border:1px solid var(--border)!important;border-radius:.75rem!important;color:var(--foreground)!important;box-shadow:0 10px 38px -10px rgb(0 0 0 / .3)!important;text-align:left!important}
+  .cg-modal::backdrop{background:rgb(0 0 0 / .45)!important;backdrop-filter:none!important}
+  .cg-modal-icon{margin:0 0 .75rem!important;width:2.5rem!important;height:2.5rem!important}
+  .cg-modal-icon svg{width:1.25rem!important;height:1.25rem!important}
+  .cg-modal h2{font-size:1.125rem!important;color:var(--foreground)!important}
+  .cg-modal > p{font-size:.875rem!important;color:var(--muted-foreground)!important}
+  .cg-modal-actions{justify-content:flex-end!important}
+  .cg-btn{flex:none!important;height:2.5rem!important;padding:0 1.1rem!important;border-radius:.5rem!important;font-size:.875rem!important;font-weight:500!important}
+  .cg-btn-ghost{border-color:var(--border)!important}
+  .cg-btn-ghost:hover{background:var(--accent)!important}
 
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -149,28 +127,28 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 
 </head>
-<body class="min-h-screen bg-[#141414] px-4 py-8 text-neutral-300">
+<body class="min-h-screen bg-background px-4 pt-6 pb-28 font-sans text-foreground antialiased sm:pt-8 md:pb-10">
 
   <!-- Header -->
   <header class="mx-auto mb-6 flex max-w-6xl items-center justify-between gap-4">
     <div class="flex items-center gap-3">
       <img src="<?= url('/assets/logo/ciudad-logo.png') ?>" alt="" class="size-10 object-contain" />
-      <div class="leading-tight"><b class="block text-lg font-semibold tracking-tight text-white">Ciudad Grande</b><span class="text-sm text-neutral-400">Court reservation</span></div>
+      <div class="leading-tight"><b class="block text-lg font-semibold tracking-tight text-foreground">Ciudad Grande</b><span class="text-sm text-muted-foreground">Court reservation</span></div>
     </div>
-    <a href="<?= url('/') ?>" class="text-sm text-neutral-400 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">Back to home</a>
+    <a href="<?= url('/') ?>" class="text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Back to home</a>
   </header>
 
   <main class="mx-auto max-w-6xl">
-    <form id="reserve" novalidate class="grid overflow-hidden rounded-2xl border border-white/10 bg-[#262626] shadow-2xl shadow-black/40 md:grid-cols-[minmax(0,1fr)_20rem]">
+    <form id="reserve" novalidate class="grid overflow-hidden rounded-xl border border-border bg-card shadow-sm md:grid-cols-[minmax(0,1fr)_20rem]">
 
       <div class="space-y-8 p-5 sm:p-8">
 
         <!-- Amenity -->
         <fieldset>
-          <legend class="text-sm font-semibold text-white">Amenity</legend>
+          <legend class="text-sm font-semibold text-foreground">Amenity</legend>
           <div id="amenities" class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3"></div>
           <div id="court-group" class="mt-4" role="radiogroup" aria-labelledby="court-label">
-            <p id="court-label" class="text-sm font-medium">Court <span class="text-red-400">*</span></p>
+            <p id="court-label" class="text-sm font-medium">Court <span class="text-destructive">*</span></p>
             <div class="mt-2 grid grid-cols-3 gap-2">
               <label class="choice justify-center"><input type="radio" name="court" value="pickleball" class="sr-only" checked /><span>Court 1</span></label>
               <label class="choice justify-center"><input type="radio" name="court" value="pickleball_2" class="sr-only" /><span>Court 2</span></label>
@@ -178,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <div class="mt-3 grid grid-cols-3 gap-2">
               <?php foreach ([1, 2, 3] as $n): $src = url("/assets/pickleballCourt/pickleball-court-$n.jfif"); ?>
-                <a href="<?= $src ?>" target="_blank" rel="noopener" class="block overflow-hidden rounded-xl border border-white/10 focus-visible:outline-2 focus-visible:outline-blue-400">
+                <a href="<?= $src ?>" target="_blank" rel="noopener" class="block overflow-hidden rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-ring">
                   <img src="<?= $src ?>" alt="Pickleball court photo <?= $n ?>" loading="lazy" class="aspect-[4/3] w-full object-cover transition hover:scale-105" />
                 </a>
               <?php endforeach; ?>
@@ -186,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           <div id="basketball-photos" hidden class="mt-4 grid grid-cols-3 gap-2">
             <?php foreach ([1, 2, 3] as $n): $src = url("/assets/basketballCourt/BASKETBALL-COURT-$n.jfif"); ?>
-              <a href="<?= $src ?>" target="_blank" rel="noopener" class="block overflow-hidden rounded-xl border border-white/10 focus-visible:outline-2 focus-visible:outline-blue-400">
+              <a href="<?= $src ?>" target="_blank" rel="noopener" class="block overflow-hidden rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-ring">
                 <img src="<?= $src ?>" alt="Basketball court photo <?= $n ?>" loading="lazy" class="aspect-[4/3] w-full object-cover transition hover:scale-105" />
               </a>
             <?php endforeach; ?>
@@ -195,24 +173,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <!-- Personal details -->
         <fieldset class="grid gap-5 sm:grid-cols-2">
-          <legend class="mb-3 text-sm font-semibold text-white">Your details</legend>
+          <legend class="mb-3 text-sm font-semibold text-foreground">Your details</legend>
           <div class="sm:col-span-2">
-            <label for="fullName" class="mb-1.5 block text-sm font-medium">Full name <span class="text-red-400">*</span></label>
+            <label for="fullName" class="mb-1.5 block text-sm font-medium">Full name <span class="text-destructive">*</span></label>
             <input id="fullName" name="fullName" type="text" autocomplete="name" required class="field" />
             <p class="err" data-for="fullName"></p>
           </div>
           <div>
-            <label for="email" class="mb-1.5 block text-sm font-medium">Email <span class="text-red-400">*</span></label>
+            <label for="email" class="mb-1.5 block text-sm font-medium">Email <span class="text-destructive">*</span></label>
             <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@email.com" class="field" />
             <p class="err" data-for="email"></p>
           </div>
           <div>
-            <label for="contactNo" class="mb-1.5 block text-sm font-medium">Contact no. <span class="text-red-400">*</span></label>
+            <label for="contactNo" class="mb-1.5 block text-sm font-medium">Contact no. <span class="text-destructive">*</span></label>
             <input id="contactNo" name="contactNo" type="tel" autocomplete="tel" inputmode="tel" required placeholder="09XXXXXXXXX" class="field" />
             <p class="err" data-for="contactNo"></p>
           </div>
           <div class="sm:col-span-2">
-            <label for="address" class="mb-1.5 block text-sm font-medium">Address <span class="text-red-400">*</span></label>
+            <label for="address" class="mb-1.5 block text-sm font-medium">Address <span class="text-destructive">*</span></label>
             <input id="address" name="address" type="text" autocomplete="street-address" required maxlength="255" placeholder="House no., street, barangay, city" class="field" />
             <p class="err" data-for="address"></p>
           </div>
@@ -220,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <!-- Resident status -->
         <fieldset>
-          <legend class="text-sm font-semibold text-white">Resident status <span class="text-red-400">*</span></legend>
+          <legend class="text-sm font-semibold text-foreground">Resident status <span class="text-destructive">*</span></legend>
           <div class="mt-3 grid gap-2 sm:grid-cols-2">
             <label class="choice"><input type="radio" name="residentStatus" value="homeowner" class="sr-only" /><span>Ciudad Grande Homeowner (HOA)</span></label>
             <label class="choice"><input type="radio" name="residentStatus" value="non_member" class="sr-only" /><span>Non-Member (Outside Guest)</span></label>
@@ -230,22 +208,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <!-- Schedule -->
         <fieldset>
-          <legend class="mb-3 text-sm font-semibold text-white">Reservation date <span class="text-red-400">*</span></legend>
+          <legend class="mb-3 text-sm font-semibold text-foreground">Reservation date <span class="text-destructive">*</span></legend>
           <input type="hidden" id="reservationDate" name="reservationDate" />
           <input type="hidden" id="startTime" name="startTime" />
           <input type="hidden" id="durationHours" name="durationHours" />
 
-          <div class="grid overflow-hidden rounded-xl border border-white/10 bg-[#212121] sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+          <div class="grid overflow-hidden rounded-xl border border-border bg-muted/60 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
             <!-- Calendar -->
             <div class="p-4 sm:p-5">
               <div class="flex items-center justify-between">
-                <p id="month" class="text-base font-semibold tracking-tight text-white"></p>
+                <p id="month" class="text-base font-semibold tracking-tight text-foreground"></p>
                 <div class="flex gap-1.5">
-                  <button id="prev" type="button" aria-label="Previous month" class="grid size-8 place-items-center rounded-lg bg-white/5 text-neutral-300 hover:bg-white/10 disabled:cursor-default disabled:opacity-40 disabled:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-blue-400"><svg class="size-4 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-                  <button id="next" type="button" aria-label="Next month" class="grid size-8 place-items-center rounded-lg bg-white/5 text-neutral-300 hover:bg-white/10 disabled:cursor-default disabled:opacity-40 disabled:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-blue-400"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+                  <button id="prev" type="button" aria-label="Previous month" class="grid size-8 place-items-center rounded-lg bg-card text-foreground hover:bg-accent disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-ring"><svg class="size-4 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+                  <button id="next" type="button" aria-label="Next month" class="grid size-8 place-items-center rounded-lg bg-card text-foreground hover:bg-accent disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-ring"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
                 </div>
               </div>
-              <div class="mt-4 grid grid-cols-7 gap-1 text-center text-[11px] font-semibold tracking-wide text-neutral-500" aria-hidden="true">
+              <div class="mt-4 grid grid-cols-7 gap-1 text-center text-[11px] font-semibold tracking-wide text-muted-foreground" aria-hidden="true">
                 <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
               </div>
               <div id="days" class="mt-2 grid grid-cols-7 gap-1" role="group" aria-label="Choose a date"></div>
@@ -253,11 +231,11 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
 
             <!-- Start time slots -->
-            <div class="flex flex-col border-t border-white/10 p-4 sm:border-l sm:border-t-0 sm:p-5">
-              <p id="slot-date" class="text-sm font-semibold text-white"></p>
-              <p id="slot-hint" class="mt-0.5 text-xs text-neutral-400" aria-live="polite"></p>
+            <div class="flex flex-col border-t border-border p-4 sm:border-l sm:border-t-0 sm:p-5">
+              <p id="slot-date" class="text-sm font-semibold text-foreground"></p>
+              <p id="slot-hint" class="mt-0.5 text-xs text-muted-foreground" aria-live="polite"></p>
               <div id="slots" class="mt-3 grid grid-cols-3 gap-2" role="group" aria-label="Choose a start time, then an end time"></div>
-              <p class="mt-2 flex gap-4 text-xs text-neutral-400"><span class="flex items-center gap-1.5"><i class="size-3 rounded border border-[#5E8A62] bg-[#E3EEDF]"></i>Available</span><span class="flex items-center gap-1.5"><i class="size-3 rounded border border-[#D9A39D] bg-[#F6E1DE]"></i>Reserved</span></p>
+              <p class="mt-2 flex gap-4 text-xs text-muted-foreground"><span class="flex items-center gap-1.5"><i class="size-3 rounded border border-success/50 bg-success/10"></i>Available</span><span class="flex items-center gap-1.5"><i class="size-3 rounded border border-destructive/40 bg-destructive/10"></i>Reserved</span></p>
               <p class="err" data-for="startTime"></p>
               <p class="err" data-for="durationHours"></p>
             </div>
@@ -266,9 +244,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <!-- Purpose (basketball only) -->
         <fieldset id="purpose-group" hidden class="grid gap-5 sm:grid-cols-2">
-          <legend class="mb-3 text-sm font-semibold text-white">Purpose</legend>
+          <legend class="mb-3 text-sm font-semibold text-foreground">Purpose</legend>
           <div>
-            <label for="purpose" class="mb-1.5 block text-sm font-medium">Purpose <span class="text-red-400">*</span></label>
+            <label for="purpose" class="mb-1.5 block text-sm font-medium">Purpose <span class="text-destructive">*</span></label>
             <select id="purpose" name="purpose" class="field">
               <option value="">Select a purpose</option>
               <option>Basketball</option>
@@ -279,7 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <p class="err" data-for="purpose"></p>
           </div>
           <div id="purpose-other-wrap" hidden>
-            <label for="purposeOther" class="mb-1.5 block text-sm font-medium">Please specify <span class="text-red-400">*</span></label>
+            <label for="purposeOther" class="mb-1.5 block text-sm font-medium">Please specify <span class="text-destructive">*</span></label>
             <input id="purposeOther" name="purposeOther" type="text" maxlength="120" class="field" />
             <p class="err" data-for="purposeOther"></p>
           </div>
@@ -287,62 +265,62 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <!-- Attachments -->
         <fieldset class="grid gap-5 sm:grid-cols-2">
-          <legend class="mb-3 text-sm font-semibold text-white">Verification</legend>
+          <legend class="mb-3 text-sm font-semibold text-foreground">Verification</legend>
           <!-- Each card: heading + instructions on top, drop zone pushed to the bottom so both zones line up -->
           <div class="upload flex flex-col">
-            <label for="validId" class="block text-base font-semibold text-white">Valid ID <span class="text-red-400">*</span></label>
-            <div id="validId-help" class="mb-5 mt-2 space-y-2 text-sm text-neutral-400">
-              <p data-status="homeowner" hidden class="rounded-lg bg-[#212121] px-3 py-2"><span class="block font-semibold text-neutral-200">CGEV Homeowner / Resident</span>Upload a valid ID showing your current address within Ciudad Grande Executive Village (CGEV), or another acceptable document that can verify your CGEV residency.</p>
-              <p data-status="non_member" hidden class="rounded-lg bg-[#212121] px-3 py-2"><span class="block font-semibold text-neutral-200">Non-Homeowner / Guest</span>Upload a valid government-issued ID for identity verification. A CGEV address is not required.</p>
+            <label for="validId" class="block text-base font-semibold text-foreground">Valid ID <span class="text-destructive">*</span></label>
+            <div id="validId-help" class="mb-5 mt-2 space-y-2 text-sm text-muted-foreground">
+              <p data-status="homeowner" hidden class="rounded-lg bg-muted/60 px-3 py-2"><span class="block font-semibold text-foreground">CGEV Homeowner / Resident</span>Upload a valid ID showing your current address within Ciudad Grande Executive Village (CGEV), or another acceptable document that can verify your CGEV residency.</p>
+              <p data-status="non_member" hidden class="rounded-lg bg-muted/60 px-3 py-2"><span class="block font-semibold text-foreground">Non-Homeowner / Guest</span>Upload a valid government-issued ID for identity verification. A CGEV address is not required.</p>
             </div>
             <div class="zone mt-auto">
-              <svg class="mx-auto size-10 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.9-8.91A6 6 0 0 1 17.7 8.5 4 4 0 0 1 17 18"/><path d="M12 21V12M8.5 15.5L12 12l3.5 3.5"/></svg>
-              <p class="hint mt-3 text-sm text-neutral-400">Drag'n'drop your ID here. We accept <i>.jpg</i>, <i>.png</i> or <i>.pdf</i> files under 5 MB.</p>
+              <svg class="mx-auto size-10 text-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.9-8.91A6 6 0 0 1 17.7 8.5 4 4 0 0 1 17 18"/><path d="M12 21V12M8.5 15.5L12 12l3.5 3.5"/></svg>
+              <p class="hint mt-3 text-sm text-muted-foreground">Drag'n'drop your ID here. We accept <i>.jpg</i>, <i>.png</i> or <i>.pdf</i> files under 5 MB.</p>
               <div class="preview mt-3 hidden"></div>
               <input id="validId" name="validId" type="file" aria-describedby="validId-help" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" class="sr-only" />
               <button type="button" class="pick">Select file</button>
             </div>
             <div class="mt-9 flex items-start justify-between gap-3">
               <p class="err !mt-0" data-for="validId"></p>
-              <button type="button" class="remove ml-auto hidden text-xs text-neutral-400 underline hover:text-white">Remove</button>
+              <button type="button" class="remove ml-auto hidden text-xs text-muted-foreground underline hover:text-foreground">Remove</button>
             </div>
           </div>
           <div class="upload flex flex-col">
-            <label for="selfie" class="block text-base font-semibold text-white">Selfie <span class="text-red-400">*</span></label>
-            <p id="selfie-help" class="mb-5 mt-2 text-sm text-neutral-400">Upload a recent photo of yourself for identity verification and reservation records.</p>
+            <label for="selfie" class="block text-base font-semibold text-foreground">Selfie <span class="text-destructive">*</span></label>
+            <p id="selfie-help" class="mb-5 mt-2 text-sm text-muted-foreground">Upload a recent photo of yourself for identity verification and reservation records.</p>
             <div class="zone mt-auto">
-              <svg class="mx-auto size-10 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.9-8.91A6 6 0 0 1 17.7 8.5 4 4 0 0 1 17 18"/><path d="M12 21V12M8.5 15.5L12 12l3.5 3.5"/></svg>
-              <p class="hint mt-3 text-sm text-neutral-400">Drag'n'drop a photo of yourself here, or take one. We accept <i>.jpg</i> or <i>.png</i> files under 5 MB.</p>
+              <svg class="mx-auto size-10 text-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.9-8.91A6 6 0 0 1 17.7 8.5 4 4 0 0 1 17 18"/><path d="M12 21V12M8.5 15.5L12 12l3.5 3.5"/></svg>
+              <p class="hint mt-3 text-sm text-muted-foreground">Drag'n'drop a photo of yourself here, or take one. We accept <i>.jpg</i> or <i>.png</i> files under 5 MB.</p>
               <div class="preview mt-3 hidden"></div>
               <input id="selfie" name="selfie" type="file" aria-describedby="selfie-help" accept=".jpg,.jpeg,.png,image/jpeg,image/png" capture="user" class="sr-only" />
               <button type="button" class="pick">Take or select photo</button>
             </div>
             <div class="mt-9 flex items-start justify-between gap-3">
               <p class="err !mt-0" data-for="selfie"></p>
-              <button type="button" class="remove ml-auto hidden text-xs text-neutral-400 underline hover:text-white">Remove</button>
+              <button type="button" class="remove ml-auto hidden text-xs text-muted-foreground underline hover:text-foreground">Remove</button>
             </div>
           </div>
-          <p class="rounded-lg border border-white/10 px-3 py-2 text-xs text-neutral-500 sm:col-span-2"><span class="font-semibold text-neutral-400">Privacy / Purpose Note:</span> Your submitted ID and selfie will be used by the CGEV Administrator to verify resident status, validate reservations, and resolve reservation-related concerns when necessary.</p>
+          <p class="rounded-lg border border-border px-3 py-2 text-xs text-muted-foreground sm:col-span-2"><span class="font-semibold text-muted-foreground">Privacy / Purpose Note:</span> Your submitted ID and selfie will be used by the CGEV Administrator to verify resident status, validate reservations, and resolve reservation-related concerns when necessary.</p>
         </fieldset>
       </div>
 
       <!-- Rate summary -->
-      <aside class="flex flex-col border-t border-white/10 bg-[#212121] p-5 sm:p-8 md:border-l md:border-t-0">
-        <p class="text-sm font-semibold text-white">Rate</p>
-        <p class="mt-2 text-4xl font-semibold tracking-tight text-white tabular-nums" aria-live="polite"><span id="total">—</span></p>
-        <ul id="breakdown" class="mt-4 space-y-2 text-sm text-neutral-400"></ul>
-        <p class="mt-4 text-xs text-neutral-500">Daytime 8:00 AM to 6:00 PM, nighttime 6:00 PM to 10:00 PM. Court rates are charged per hour.</p>
+      <aside class="flex flex-col border-t border-border bg-muted/60 p-5 sm:p-8 md:border-l md:border-t-0">
+        <p class="text-sm font-semibold text-foreground">Rate</p>
+        <p class="mt-2 text-4xl font-semibold tracking-tight text-foreground tabular-nums" aria-live="polite"><span id="total">—</span></p>
+        <ul id="breakdown" class="mt-4 space-y-2 text-sm text-muted-foreground"></ul>
+        <p class="mt-4 text-xs text-muted-foreground">Daytime 8:00 AM to 6:00 PM, nighttime 6:00 PM to 10:00 PM. Court rates are charged per hour.</p>
 
         <!-- Hourly rate reference for the chosen amenity (filled by syncRate) -->
         <table class="mt-4 w-full text-left text-xs tabular-nums">
-          <caption id="rate-table-title" class="mb-2 text-left text-sm font-semibold text-white"></caption>
-          <thead class="text-neutral-500"><tr><th class="py-1 font-medium">Per hour</th><th class="whitespace-nowrap py-1 pl-3 text-right font-medium">Homeowner</th><th class="whitespace-nowrap py-1 pl-3 text-right font-medium">Non-member</th></tr></thead>
-          <tbody id="rate-table" class="text-neutral-300"></tbody>
+          <caption id="rate-table-title" class="mb-2 text-left text-sm font-semibold text-foreground"></caption>
+          <thead class="text-muted-foreground"><tr><th class="py-1 font-medium">Per hour</th><th class="whitespace-nowrap py-1 pl-3 text-right font-medium">Homeowner</th><th class="whitespace-nowrap py-1 pl-3 text-right font-medium">Non-member</th></tr></thead>
+          <tbody id="rate-table" class="text-foreground"></tbody>
         </table>
 
-        <div class="mt-5 space-y-2 text-xs text-neutral-400">
-          <p><span class="font-semibold text-neutral-200">Reservation Fee:</span> Non-refundable. Required to secure advance reservations.</p>
-          <p class="font-semibold text-neutral-200">Important Notes</p>
+        <div class="mt-5 space-y-2 text-xs text-muted-foreground">
+          <p><span class="font-semibold text-foreground">Reservation Fee:</span> Non-refundable. Required to secure advance reservations.</p>
+          <p class="font-semibold text-foreground">Important Notes</p>
           <ol class="list-decimal space-y-1 pl-4">
             <li>Homeowners may use the court for free when it is not exclusively reserved. Reservations made to secure exclusive use of the court are subject to the applicable rental fee.</li>
             <li>Reservation fees apply to advance bookings and are non-refundable.</li>
@@ -351,44 +329,44 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
 
         <div class="mt-8 md:mt-auto">
-          <button id="submit" type="submit" class="h-12 w-full rounded-xl bg-linear-to-br from-blue-600 to-blue-400 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition active:scale-95 disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">Submit reservation</button>
-          <p class="mt-3 text-xs text-neutral-500">Reservations stay pending until the admin approves them.</p>
+          <button id="submit" type="submit" class="h-11 w-full rounded-md bg-primary text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Submit reservation</button>
+          <p class="mt-3 text-xs text-muted-foreground">Reservations stay pending until the admin approves them.</p>
         </div>
       </aside>
     </form>
 
     <!-- Success (resources/templates/States/Success/SuccessState.html); data-play flips to true to run the animations -->
     <section id="done" hidden data-play="false" aria-live="polite"
-      class="group mx-auto w-full max-w-xl rounded-2xl border border-white/10 bg-[#262626] px-5 pb-6 pt-8 shadow-2xl shadow-black/40 sm:px-9 sm:pb-8 sm:pt-10">
+      class="group mx-auto w-full max-w-xl rounded-xl border border-border bg-card px-5 pb-6 pt-8 shadow-sm sm:px-9 sm:pb-8 sm:pt-10">
       <div class="flex flex-col items-center text-center">
 
         <!-- Check -->
-        <div class="relative mb-5 grid size-[76px] place-items-center rounded-full bg-green-500/15 text-green-500">
-          <span class="absolute inset-0 rounded-full opacity-0 ring-2 ring-green-500/40 motion-safe:group-data-[play=true]:animate-ring"></span>
+        <div class="relative mb-5 grid size-[76px] place-items-center rounded-full bg-success/15 text-success">
+          <span class="absolute inset-0 rounded-full opacity-0 ring-2 ring-success/40 motion-safe:group-data-[play=true]:animate-ring"></span>
           <svg class="size-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path pathLength="1" d="M20 6 9 17l-5-5" class="[stroke-dasharray:1] motion-safe:group-data-[play=true]:animate-draw" />
           </svg>
         </div>
 
-        <h1 class="text-3xl font-semibold tracking-tight text-white motion-safe:group-data-[play=true]:animate-rise [animation-delay:300ms]">Reservation submitted</h1>
-        <p class="mt-2 max-w-sm text-neutral-400 motion-safe:group-data-[play=true]:animate-rise [animation-delay:360ms]">It is pending review. We emailed you the details and a private link to cancel if your plans change. Keep your reference number.</p>
+        <h1 class="text-3xl font-semibold tracking-tight text-foreground motion-safe:group-data-[play=true]:animate-rise [animation-delay:300ms]">Reservation submitted</h1>
+        <p class="mt-2 max-w-sm text-muted-foreground motion-safe:group-data-[play=true]:animate-rise [animation-delay:360ms]">It is pending review. We emailed you the details and a private link to cancel if your plans change. Keep your reference number.</p>
 
         <!-- Summary (filled by script) -->
-        <dl id="done-summary" class="mt-7 w-full rounded-xl border border-white/10 bg-white/5 px-5 py-1 text-left"></dl>
+        <dl id="done-summary" class="mt-7 w-full rounded-xl border border-border bg-card px-5 py-1 text-left"></dl>
 
-        <a id="again" href="<?= url('/reserve') ?>" class="mt-6 text-sm font-semibold text-blue-400 hover:underline motion-safe:group-data-[play=true]:animate-rise [animation-delay:820ms]">Make another reservation</a>
-        <a id="cancel-link" href="<?= url('/cancel') ?>" class="mt-2 text-sm text-neutral-400 hover:underline motion-safe:group-data-[play=true]:animate-rise [animation-delay:860ms]">Need to cancel? Request cancellation</a>
+        <a id="again" href="<?= url('/reserve') ?>" class="mt-6 text-sm font-semibold text-primary hover:underline motion-safe:group-data-[play=true]:animate-rise [animation-delay:820ms]">Make another reservation</a>
+        <a id="cancel-link" href="<?= url('/cancel') ?>" class="mt-2 text-sm text-muted-foreground hover:underline motion-safe:group-data-[play=true]:animate-rise [animation-delay:860ms]">Need to cancel? Request cancellation</a>
       </div>
     </section>
   </main>
 
   <!-- Phone-only total + submit, always in reach while scrolling the form -->
-  <div id="mobile-bar" class="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-white/10 bg-[#262626] px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden">
+  <div id="mobile-bar" class="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-border bg-card px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden">
     <div class="min-w-0">
-      <p class="text-xs text-neutral-400">Total</p>
-      <p id="bar-total" class="text-xl font-semibold tracking-tight text-white tabular-nums" aria-hidden="true">—</p>
+      <p class="text-xs text-muted-foreground">Total</p>
+      <p id="bar-total" class="text-xl font-semibold tracking-tight text-foreground tabular-nums" aria-hidden="true">—</p>
     </div>
-    <button id="bar-submit" type="submit" form="reserve" class="h-11 shrink-0 rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">Submit reservation</button>
+    <button id="bar-submit" type="submit" form="reserve" class="h-10 shrink-0 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary-hover disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Submit reservation</button>
   </div>
 
   <!-- Terms acknowledgement before submit (styled by partials/modal.php) -->
@@ -436,29 +414,29 @@ document.addEventListener('DOMContentLoaded', () => {
   <style>
     #terms{width:min(44rem,calc(100% - 2rem));padding:1.75rem 1.5rem 1.25rem;text-align:left}
     #terms-text{margin-top:.35rem}
-    #terms .terms-body{margin-top:1rem;max-height:min(55vh,32rem);overflow-y:auto;padding:0 1rem 1rem;border:1px solid #D9DFD2;border-radius:.75rem;background:#F7F5EF;font-size:.875rem;line-height:1.55}
-    #terms .terms-body:focus-visible{outline:none;border-color:#718568;box-shadow:0 0 0 3px rgba(113,133,104,.25)}
-    #terms h3{margin:1.1rem 0 .35rem;font-size:.95rem;font-weight:600;color:#26372A}
-    #terms h4{margin:.75rem 0 .35rem;font-size:.85rem;font-weight:600;color:#26372A}
+    #terms .terms-body{margin-top:1rem;max-height:min(55vh,32rem);overflow-y:auto;padding:0 1rem 1rem;border:1px solid var(--border);border-radius:.5rem;background:var(--muted);font-size:.875rem;line-height:1.55}
+    #terms .terms-body:focus-visible{outline:none;border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 25%,transparent)}
+    #terms h3{margin:1.1rem 0 .35rem;font-size:.95rem;font-weight:600;color:var(--foreground)}
+    #terms h4{margin:.75rem 0 .35rem;font-size:.85rem;font-weight:600;color:var(--foreground)}
     #terms .terms-body p{margin:.35rem 0 0;font-size:.875rem;white-space:normal}
     #terms ul{margin:.35rem 0 0;padding-left:1.1rem;list-style:disc}
     #terms li+li{margin-top:.25rem}
     #terms .terms-table{margin-top:.5rem;overflow-x:auto}
     #terms table{width:100%;min-width:30rem;border-collapse:collapse;font-size:.8rem;background:#fff}
-    #terms th,#terms td{padding:.4rem .55rem;border:1px solid #D9DFD2;text-align:left;vertical-align:top}
-    #terms th{background:#EEF1E9;color:#26372A;font-weight:600}
-    #terms .terms-accept{margin-top:1rem;display:flex;align-items:flex-start;gap:.6rem;font-weight:600;color:#26372A;cursor:pointer;line-height:1.4}
-    #terms .terms-accept input{flex:none;margin-top:.15rem;width:1.1rem;height:1.1rem;accent-color:#C47A55}
+    #terms th,#terms td{padding:.4rem .55rem;border:1px solid var(--border);text-align:left;vertical-align:top}
+    #terms th{background:var(--muted);color:var(--foreground);font-weight:600}
+    #terms .terms-accept{margin-top:1rem;display:flex;align-items:flex-start;gap:.6rem;font-weight:500;color:var(--foreground);cursor:pointer;line-height:1.4}
+    #terms .terms-accept input{flex:none;margin-top:.15rem;width:1.1rem;height:1.1rem;accent-color:var(--primary)}
   </style>
 
   <style type="text/tailwindcss">
-    .field { @apply h-11 w-full rounded-lg border border-white/10 bg-[#1f1f1f] px-3 text-sm text-white placeholder:text-neutral-500 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 aria-invalid:border-red-500 disabled:opacity-50; }
-    .err { @apply mt-1.5 min-h-4 text-xs text-red-400 empty:hidden; }
-    .choice { @apply flex cursor-pointer items-center rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-neutral-200 transition hover:border-blue-400/50 has-[input:checked]:border-blue-500 has-[input:checked]:bg-blue-500/15 has-[input:checked]:text-blue-300 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-blue-400 has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-40 has-[input:disabled]:hover:border-white/10; }
+    .field { @apply h-10 w-full rounded-md border border-border bg-card px-3 text-base text-foreground shadow-xs placeholder:text-muted-foreground outline-none transition-[border-color,box-shadow] focus:border-ring focus:ring-[3px] focus:ring-ring/25 sm:text-sm aria-invalid:border-destructive disabled:opacity-50; }
+    .err { @apply mt-1.5 min-h-4 text-xs text-destructive empty:hidden; }
+    .choice { @apply flex min-h-11 cursor-pointer items-center rounded-md border border-border bg-card px-3 py-2.5 text-sm font-medium text-foreground shadow-xs transition-colors hover:bg-accent sm:px-4 has-[input:checked]:border-primary has-[input:checked]:bg-primary/10 has-[input:checked]:text-primary has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-40 has-[input:disabled]:hover:border-border; }
     /* Dropzone (resources/templates/Forms/Dropzone.html): button sits on the bottom edge */
-    .zone { @apply relative rounded-xl border border-dashed border-white/20 bg-[#2e2e2e] px-6 pb-12 pt-6 text-center transition data-[active=true]:border-blue-500 data-[active=true]:bg-blue-500/10; }
-    .pick { @apply absolute bottom-0 left-1/2 h-11 w-56 max-w-[calc(100%-2rem)] -translate-x-1/2 translate-y-1/2 rounded-full bg-blue-600 text-sm font-semibold text-white hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400; }
-    .upload:has([aria-invalid=true]) .zone { @apply border-red-500; }
+    .zone { @apply relative rounded-lg border border-dashed border-border bg-muted/40 px-4 pb-12 pt-6 sm:px-6 text-center transition data-[active=true]:border-primary data-[active=true]:bg-primary/10; }
+    .pick { @apply absolute bottom-0 left-1/2 h-10 w-56 max-w-[calc(100%-2rem)] -translate-x-1/2 translate-y-1/2 rounded-md bg-primary text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring; }
+    .upload:has([aria-invalid=true]) .zone { @apply border-destructive; }
   </style>
 
   <script>
@@ -511,7 +489,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ready = offered(id);
     return `<label class="choice flex-col gap-0.5 ${ready ? 'justify-center text-center' : '!items-start'}">
       <input type="radio" name="amenity" value="${id}" class="sr-only" ${ready ? '' : 'disabled'} ${id === (wanted === 'basketball' && offered(wanted) ? wanted : 'pickleball') ? 'checked' : ''} />
-      <span>${label}</span>${ready ? '' : '<small class="text-xs font-normal text-neutral-500">Coming soon</small>'}
+      <span>${label}</span>${ready ? '' : '<small class="text-xs font-normal text-muted-foreground">Coming soon</small>'}
     </label>`;
   }).join('');
 
@@ -535,9 +513,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const longDate = d => d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 
   const dayBase = 'relative aspect-square rounded-full text-sm font-medium tabular-nums transition duration-200 motion-reduce:transition-none ' +
-    'enabled:text-neutral-100 enabled:hover:bg-blue-500/15 disabled:cursor-default disabled:text-neutral-600 ' +
-    'aria-pressed:bg-blue-600 aria-pressed:text-white aria-pressed:shadow-lg aria-pressed:shadow-blue-600/30 aria-pressed:hover:bg-blue-600 ' +
-    'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-400';
+    'enabled:text-foreground enabled:hover:bg-primary/10 disabled:cursor-default disabled:text-muted-foreground/50 ' +
+    'aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary ' +
+    'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring';
 
   function drawCalendar() {
     const y = view.getFullYear(), m = view.getMonth(), picked = pickedDate();
@@ -548,17 +526,17 @@ document.addEventListener('DOMContentLoaded', () => {
     for (let n = 1; n <= count; n++) {
       const d = new Date(y, m, n), ok = bookable(d), sel = picked && +picked === +d;
       html += `<button type="button" data-d="${n}" ${ok ? '' : 'disabled'} aria-pressed="${!!sel}" aria-label="${longDate(d)}"
-        class="${dayBase} ${+d === +today ? 'ring-1 ring-inset ring-blue-400/50' : ''}">${n}${ok && !sel ? '<i class="absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-blue-400"></i>' : ''}</button>`;
+        class="${dayBase} ${+d === +today ? 'ring-1 ring-inset ring-primary/50' : ''}">${n}${ok && !sel ? '<i class="absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-primary"></i>' : ''}</button>`;
     }
     daysEl.innerHTML = html;
     $('#prev').disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
     $('#next').disabled = view >= new Date(lastDay.getFullYear(), lastDay.getMonth(), 1);
   }
 
-  const slotClass = 'h-10 rounded-xl border border-white/10 bg-white/5 text-[13px] font-semibold tabular-nums text-neutral-200 transition ' +
-    'hover:border-blue-400/50 hover:text-blue-300 disabled:border-transparent disabled:bg-white/[.03] disabled:text-neutral-600 disabled:line-through disabled:hover:text-neutral-600 ' +
-    'data-range:border-blue-500/30 data-range:bg-blue-500/10 data-range:text-blue-300 ' +
-    'aria-pressed:border-blue-500 aria-pressed:bg-blue-600 aria-pressed:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400';
+  const slotClass = 'h-10 rounded-xl border border-border bg-card text-[13px] font-semibold tabular-nums text-foreground transition ' +
+    'hover:border-primary/50 hover:text-primary disabled:border-transparent disabled:bg-muted disabled:text-muted-foreground/50 disabled:line-through disabled:hover:text-muted-foreground/50 ' +
+    'data-range:border-primary/30 data-range:bg-primary/10 data-range:text-primary ' +
+    'aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 
   // Two-step pick: 1st click = start time, 2nd click = end time (up to MAX_HOURS later, no later than closing).
   // Clicking an earlier time while choosing the end starts over from that time.
@@ -667,7 +645,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ref = RATES[a];
     $('#rate-table-title').textContent = ref ? `${NAMES[a]} rates` : '';
     $('#rate-table').innerHTML = ref ? [['Day', ref.day], ['Night', ref.night], ['Reservation fee, day', ref.fee.day], ['Reservation fee, night', ref.fee.night]].map(([k, r]) =>
-      `<tr class="border-t border-white/10"><td class="py-1.5">${k}</td><td class="py-1.5 text-right">${peso(r.homeowner)}</td><td class="py-1.5 text-right">${peso(r.non_member)}</td></tr>`).join('') : '';
+      `<tr class="border-t border-border"><td class="py-1.5">${k}</td><td class="py-1.5 text-right">${peso(r.homeowner)}</td><td class="py-1.5 text-right">${peso(r.non_member)}</td></tr>`).join('') : '';
     if (!(a in RATES) || !status || s === null || !d) {
       $('#total').textContent = '—';
       list.innerHTML = '<li>Choose your status, start time and duration to see the rate.</li>';
@@ -680,9 +658,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const fee = reservationFee(a, status, s, sameDay);
     $('#total').textContent = peso(computeTotal(a, status, s, d) + fee);
     list.innerHTML =
-      (day ? `<li class="flex justify-between gap-2"><span>${day} day ${day === 1 ? 'hour' : 'hours'} × ${peso(r.day[status])}</span><span class="text-neutral-200">${peso(day * r.day[status])}</span></li>` : '') +
-      (night ? `<li class="flex justify-between gap-2"><span>${night} night ${night === 1 ? 'hour' : 'hours'} × ${peso(r.night[status])}</span><span class="text-neutral-200">${peso(night * r.night[status])}</span></li>` : '') +
-      `<li class="flex justify-between gap-2"><span>Reservation fee${sameDay ? ' (same-day)' : ', non-refundable'}</span><span class="text-neutral-200">${sameDay ? 'None' : peso(fee)}</span></li>`;
+      (day ? `<li class="flex justify-between gap-2"><span>${day} day ${day === 1 ? 'hour' : 'hours'} × ${peso(r.day[status])}</span><span class="text-foreground">${peso(day * r.day[status])}</span></li>` : '') +
+      (night ? `<li class="flex justify-between gap-2"><span>${night} night ${night === 1 ? 'hour' : 'hours'} × ${peso(r.night[status])}</span><span class="text-foreground">${peso(night * r.night[status])}</span></li>` : '') +
+      `<li class="flex justify-between gap-2"><span>Reservation fee${sameDay ? ' (same-day)' : ', non-refundable'}</span><span class="text-foreground">${sameDay ? 'None' : peso(fee)}</span></li>`;
   }
 
   // ---------- Files: type, size, preview, remove ----------
@@ -718,7 +696,7 @@ document.addEventListener('DOMContentLoaded', () => {
           preview.append(img);
         }
         const name = document.createElement('p');
-        name.className = 'mt-2 truncate text-sm text-green-400';
+        name.className = 'mt-2 truncate text-sm text-success';
         name.textContent = `${f.name} (${(f.size / 1024 / 1024).toFixed(1)} MB)`;
         preview.append(name);
       }
@@ -864,9 +842,9 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
     const list = $('#done-summary');
     list.innerHTML = rows.map(([k], i) => `
-      <div class="flex items-center justify-between gap-4 border-b border-white/10 py-3 last:border-b-0 motion-safe:group-data-[play=true]:animate-rise" style="animation-delay:${420 + i * 50}ms">
-        <dt class="text-sm text-neutral-400">${k}</dt>
-        <dd class="text-right text-sm font-semibold ${k === 'Reference' ? 'font-mono text-[13px] text-white' : k === 'Status' ? 'text-amber-300' : 'text-white'}"></dd>
+      <div class="flex items-center justify-between gap-4 border-b border-border py-3 last:border-b-0 motion-safe:group-data-[play=true]:animate-rise" style="animation-delay:${420 + i * 50}ms">
+        <dt class="text-sm text-muted-foreground">${k}</dt>
+        <dd class="text-right text-sm font-semibold ${k === 'Reference' ? 'font-mono text-[13px] text-foreground' : k === 'Status' ? 'text-warning' : 'text-foreground'}"></dd>
       </div>`).join('');
     list.querySelectorAll('dd').forEach((dd, i) => dd.textContent = rows[i][1]);
 

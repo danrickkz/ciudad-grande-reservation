@@ -130,7 +130,7 @@ require __DIR__ . '/_head.php';
       <span slot="empty"><?= $tab === 'todo' ? 'Nothing left to audit.' : 'No reservations found.' ?></span>
       <?php foreach ($rows as $r): $id = (int)$r['id'];
         $proofBy = !$r['payment_proof_path'] ? 'No proof yet' : ($r['payment_added_by'] ? 'Proof added by ' . ($r['payment_added_by_name'] ?? 'a removed user') : 'Proof from guest'); ?>
-      <span slot="<?= $id ?>.status" class="text-center">
+      <span slot="<?= $id ?>.status" class="text-center max-sm:text-left">
         <ui-badge tone="<?= $tone[$r['status']] ?>" pill><?= e(ucfirst($r['status'])) ?></ui-badge>
         <span class="mt-1 block text-xs text-muted-foreground"><?= $r['status'] === 'paid' ? e('Paid ' . date('M j, g:i A', strtotime((string)$r['paid_at']))) : ($r['payment_submitted_at'] ? 'Payment to check' : 'Awaiting payment') ?></span>
       </span>
@@ -140,7 +140,7 @@ require __DIR__ . '/_head.php';
         <?php if ($r['payment_account_name']): ?><span class="block text-muted-foreground"><?= e($r['payment_account_name']) ?></span><?php endif ?>
         <span class="block text-muted-foreground"><?= e($proofBy) ?></span>
       </span>
-      <span slot="<?= $id ?>.audit" class="block text-center text-xs leading-5">
+      <span slot="<?= $id ?>.audit" class="block text-center text-xs leading-5 max-sm:text-left">
         <?php if ($r['audit_result']): ?>
         <ui-badge tone="<?= $auditTone[$r['audit_result']] ?>" pill><?= e(AUDIT_RESULTS[$r['audit_result']]) ?></ui-badge>
         <span class="mt-1 block text-muted-foreground"><?= e(($r['audited_by_name'] ?? 'Removed user') . ' · ' . date('M j, g:i A', strtotime((string)$r['audited_at']))) ?></span>

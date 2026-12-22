@@ -36,9 +36,9 @@ $navCurrent = in_array($path, ['/admin/reservations/view', '/admin/reservations/
 
 
   <ui-navbar inline label="Admin" class="z-30 flex-none border-b border-border" style="--ui-navbar-max-width:80rem">
-    <a slot="brand" href="<?= url($admin['is_auditor'] ? '/admin/audit' : '/admin') ?>" class="mr-4 flex items-center gap-2 text-sm font-semibold text-foreground">
+    <a slot="brand" href="<?= url($admin['is_auditor'] ? '/admin/audit' : '/admin') ?>" class="flex items-center gap-2 text-sm font-semibold text-foreground sm:mr-4" aria-label="Ciudad Grande">
       <img src="<?= url('/assets/logo/ciudad-logo.png') ?>" alt="" class="size-7 object-contain">
-      Ciudad Grande
+      <span class="max-sm:hidden">Ciudad Grande</span>
     </a>
     <button slot="actions" type="button" id="theme-toggle" class="btn btn-ghost btn-icon" aria-label="Switch to dark mode">
       <svg class="dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
