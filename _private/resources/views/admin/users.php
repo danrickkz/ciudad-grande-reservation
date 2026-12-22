@@ -122,9 +122,9 @@ $hidden = fn(string $action, int $id) => '<input type="hidden" name="csrf" value
       <span slot="heading">Users</span>
       Who can sign in to the admin, and what they can do.
       <?php if (!$editing): ?>
-      <a slot="actions" href="#user-form" class="btn btn-primary">
+      <button slot="actions" type="button" id="add-user" class="btn btn-primary" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>Add user
-      </a>
+      </button>
       <?php endif ?>
     </ui-page-header>
 
@@ -159,47 +159,46 @@ $hidden = fn(string $action, int $id) => '<input type="hidden" name="csrf" value
           <?php foreach (ROLES as $key => $label): ?><option value="<?= $key ?>" <?= ($u['role'] ?? 'staff') === $key ? 'selected' : '' ?>><?= $label ?></option><?php endforeach ?>
         </ui-select>
       </form>
-      <a slot="<?= $id ?>.edit" href="<?= url('/admin/users') ?>?edit=<?= $id ?>#user-form" aria-label="Edit <?= e($u['full_name']) ?>" class="btn btn-outline btn-sm">Edit</a>
+      <a slot="<?= $id ?>.edit" href="<?= url('/admin/users') ?>?edit=<?= $id ?>" aria-label="Edit <?= e($u['full_name']) ?>" class="btn btn-outline btn-sm">Edit</a>
       <?php endforeach ?>
     </ui-table>
     <p class="-mt-3 text-xs text-muted-foreground">Disabled users can't sign in, and anyone signed in is signed out at once.</p>
 
-    <section id="user-form" class="grid scroll-mt-24 gap-6 border-t border-border pt-8 lg:grid-cols-[18rem_minmax(0,1fr)]" aria-labelledby="user-form-h">
-      <div>
-        <h2 id="user-form-h" class="text-base font-semibold"><?= $editing ? 'Edit ' . e($editing['full_name']) : 'Add user' ?></h2>
-        <p class="mt-1 text-sm text-muted-foreground"><?= $editing ? 'Change their name, email or password. Their role and access are set in the table above.' : 'They sign in with this email and password. Share the password with them yourself.' ?></p>
-      </div>
-    <ui-card class="block">
-      <form method="post" action="<?= url('/admin/users') ?>" class="space-y-4" novalidate>
-        <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
-        <input type="hidden" name="action" value="<?= $editing ? 'edit' : 'add' ?>">
-        <?php if ($editing): ?><input type="hidden" name="id" value="<?= (int)$editing['id'] ?>"><?php endif ?>
-        <div class="grid gap-4 sm:grid-cols-2">
-          <ui-input name="full_name" label="Full name" value="<?= e($old['full_name']) ?>" maxlength="150" required autocomplete="off" <?= $editing ? 'autofocus' : '' ?><?= $err('full_name') ?>></ui-input>
-          <ui-input type="email" name="email" label="Email" value="<?= e($old['email']) ?>" maxlength="254" required autocomplete="off"<?= $err('email') ?>></ui-input>
-          <ui-input type="password" name="password" label="<?= $editing ? 'New password' : 'Password' ?>" description="<?= $editing ? 'Leave blank to keep' : '12+ characters' ?>" maxlength="72" <?= $editing ? '' : 'required' ?> autocomplete="new-password" revealable<?= $err('password') ?>></ui-input>
-        </div>
-        <div class="flex flex-wrap items-end justify-between gap-3">
-          <?php if ($editing): ?>
-          <a href="<?= url('/admin/users') ?>" class="btn btn-ghost">Cancel</a>
-          <?php else: ?>
-          <ui-select name="role" label="Role">
-            <?php foreach (['staff' => 'Staff', 'admin' => 'Admin (manages users and rates)', 'auditor' => 'Auditor (Audit page, edits reservations)'] as $key => $label): ?>
-            <option value="<?= $key ?>" <?= $old['role'] === $key ? 'selected' : '' ?>><?= $label ?></option>
-            <?php endforeach ?>
-          </ui-select>
-          <?php endif ?>
-          <ui-button type="submit"><?= $editing ? 'Save changes' : 'Add user' ?></ui-button>
-        </div>
-      </form>
-    </ui-card>
-    </section>
   </main>
+
+  <!-- Add / edit user. Opens from "Add user", from an Edit link (?edit=N), and again when the form comes back with errors. -->
+  <ui-modal id="user-form" size="md" closable heading="<?= $editing ? 'Edit ' . e($editing['full_name']) : 'Add user' ?>"
+    description="<?= $editing ? 'Change their name, email or password. Their role and access are set in the table.' : 'They sign in with this email and password. Share the password with them yourself.' ?>"<?= $editing || $errors ? ' open' : '' ?>>
+    <form method="post" action="<?= url('/admin/users') ?>" class="space-y-4" novalidate>
+      <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+      <input type="hidden" name="action" value="<?= $editing ? 'edit' : 'add' ?>">
+      <?php if ($editing): ?><input type="hidden" name="id" value="<?= (int)$editing['id'] ?>"><?php endif ?>
+      <ui-input name="full_name" label="Full name" value="<?= e($old['full_name']) ?>" maxlength="150" required autocomplete="off"<?= $err('full_name') ?>></ui-input>
+      <ui-input type="email" name="email" label="Email" value="<?= e($old['email']) ?>" maxlength="254" required autocomplete="off"<?= $err('email') ?>></ui-input>
+      <ui-input type="password" name="password" label="<?= $editing ? 'New password' : 'Password' ?>" description="<?= $editing ? 'Leave blank to keep' : '12+ characters' ?>" maxlength="72" <?= $editing ? '' : 'required' ?> autocomplete="new-password" revealable<?= $err('password') ?>></ui-input>
+      <?php if (!$editing): ?>
+      <ui-select name="role" label="Role">
+        <?php foreach (['staff' => 'Staff', 'admin' => 'Admin (manages users and rates)', 'auditor' => 'Auditor (Audit page, edits reservations)'] as $key => $label): ?>
+        <option value="<?= $key ?>" <?= $old['role'] === $key ? 'selected' : '' ?>><?= $label ?></option>
+        <?php endforeach ?>
+      </ui-select>
+      <?php endif ?>
+      <div class="flex justify-end gap-2 pt-2">
+        <ui-button variant="secondary" data-modal-close>Cancel</ui-button>
+        <ui-button type="submit"><?= $editing ? 'Save changes' : 'Add user' ?></ui-button>
+      </div>
+    </form>
+  </ui-modal>
 
   <style>.row-role::part(label){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} /* label kept for screen readers */</style>
   <script>
     // Active switch and role select save at once. The switch flips back until the page reloads with the saved state,
     // so cancelling the "Disable this user?" question leaves it as it was.
+    // User modal: "Add user" opens it; closing an edit goes back to the plain page so a reload doesn't reopen it
+    const userForm = document.getElementById('user-form');
+    document.getElementById('add-user')?.addEventListener('click', () => userForm.show());
+    <?php if ($editing): ?>userForm.addEventListener('close', e => e.target === userForm && location.assign(<?= json_encode(url('/admin/users')) ?>));<?php endif ?>
+
     document.addEventListener('change', async e => {
       const el = e.target.closest?.('[data-submit]');
       if (!el) return;

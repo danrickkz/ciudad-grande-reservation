@@ -5,8 +5,9 @@ if (!isset($admin)) { http_response_code(404); exit; } // not a page of its own
 $toast = $flash ?? $_SESSION['flash'] ?? null;
 unset($_SESSION['flash']);
 $flash = false; // shown as a toast below instead of partials/modal.php's dialog
-require ROOT . '/resources/views/partials/modal.php';
 ?>
+  </div><!-- #page, opened in _head.php -->
+<?php require ROOT . '/resources/views/partials/modal.php'; ?>
 <section class="toaster" aria-label="Notifications" aria-live="polite"></section>
 <script>
   // Sonner-style toast: toast('Saved.') or toast('Could not save.', { type: 'danger' }). Errors stay until closed.
@@ -35,7 +36,7 @@ require ROOT . '/resources/views/partials/modal.php';
     p.style.left = Math.max(8, Math.min(b.left, innerWidth - p.offsetWidth - 8)) + 'px';
     p.style.top = Math.min(b.bottom + 8, innerHeight - p.offsetHeight - 8) + 'px';
   }));
-  addEventListener('scroll', () => document.querySelectorAll('.info-pop:popover-open').forEach(p => p.hidePopover()), { passive: true });
+  addEventListener('scroll', () => document.querySelectorAll('.info-pop:popover-open').forEach(p => p.hidePopover()), { passive: true, capture: true }); // capture: #page scrolls, not the window
   // <ui-pagination data-server>: pages come from the server, so reload with ?page=N, keeping the filters
   document.querySelectorAll('ui-pagination[data-server]').forEach(p => p.addEventListener('page-change', e => {
     const u = new URL(location.href);

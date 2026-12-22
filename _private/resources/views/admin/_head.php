@@ -30,10 +30,12 @@ $navCurrent = in_array($path, ['/admin/reservations/view', '/admin/reservations/
   <title><?= e($title) ?> · Ciudad Grande Admin</title>
 <?php require __DIR__ . '/_theme.php'; ?>
 </head>
-<body class="min-h-screen bg-background font-sans text-foreground antialiased">
+<!-- Fixed frame: the navbar stays put and only #page scrolls (closed in _menu.php), so the scrollbar starts under the
+     navbar and its reserved gutter keeps every page the same width, scrollbar or not -->
+<body class="flex h-dvh flex-col overflow-hidden bg-background font-sans text-foreground antialiased">
 
 
-  <ui-navbar inline label="Admin" class="sticky top-0 z-30 border-b border-border" style="--ui-navbar-max-width:80rem">
+  <ui-navbar inline label="Admin" class="z-30 flex-none border-b border-border" style="--ui-navbar-max-width:80rem">
     <a slot="brand" href="<?= url($admin['is_auditor'] ? '/admin/audit' : '/admin') ?>" class="mr-4 flex items-center gap-2 text-sm font-semibold text-foreground">
       <img src="<?= url('/assets/logo/ciudad-logo.png') ?>" alt="" class="size-7 object-contain">
       Ciudad Grande
@@ -56,6 +58,7 @@ $navCurrent = in_array($path, ['/admin/reservations/view', '/admin/reservations/
     <ui-navbar-link href="<?= url($route) ?>"<?= $route === $navCurrent ? ' active' : '' ?>><?= e($label) ?></ui-navbar-link>
     <?php endforeach ?>
   </ui-navbar>
+  <div id="page" class="min-h-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]">
   <form id="logout-form" method="post" action="<?= url('/admin/logout') ?>" hidden><input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"></form>
   <script>
     // ui-button submits with requestSubmit(), which leaves out its name/value. Copy them into the form first, as a native
